@@ -10,6 +10,24 @@ Python A2A crew lives in `retrieva-assessment-crew`. Each source repo builds and
 artifact; none deploy directly. Deployment config lives in `minicloud-gitops/services/retrieva*/`
 as GAP wrapper Helm charts.
 
+<!-- OPENWIKI:START -->
+## Project wiki (read first)
+
+Agent wiki at [`openwiki/`](./openwiki/index.md) (OpenWiki / OKF v0.2) — **the frontend + crew, plus the
+workspace tying all three repos into one searchable wiki.** Consult it before grepping the codebase.
+
+- **Frontend** — [overview](./openwiki/frontend/overview.md) · [feature surfaces ↔ endpoints](./openwiki/frontend/feature-surfaces.md)
+- **Crew** — [A2A overview](./openwiki/crew/overview.md) · [agents & prompts](./openwiki/crew/agents-and-prompts.md)
+- **Workspace / tooling** — [search & link (MCP)](./openwiki/workspace.md) · [visualize (concept graph)](./openwiki/visualize.md)
+- **Backend wiki** — lives in the `retrieva-backend` repo at `openwiki/` (same workspace).
+
+Invariants this wiki enforces: the crew's output is **proposed, not authoritative** (human gate decides);
+the A2A contract's source of truth is the **backend** (`contracts/a2a/assessArrangement.contract.ts`); the
+frontend is **env-agnostic** (runtime config, no baked `NEXT_PUBLIC`). Scope/maintenance:
+`openwiki/INSTRUCTIONS.md`. Auto-refresh: `.github/workflows/openwiki-update.yml`.
+<!-- OPENWIKI:END -->
+
+
 ## Source of truth / state
 `git log` / `git status` + the **Retrieva GitHub Project board (#2)**. No CURRENT-STATE/HANDOFF doc —
 verify any handoff against the repo (the repo wins). A local `CLAUDE.md`, if present, is **never committed**.
