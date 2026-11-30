@@ -47,6 +47,15 @@ Browser ─▶ Frontend (Next.js BFF, retrieva/frontend)
 The frontend never calls the crew directly; it calls the backend, which orchestrates the crew over A2A at
 the assessment `gap` node (`backend → openwiki/workflows/assessment-pipeline.md`).
 
+## Grounded Claims
+
+Material facts are tracked to **versioned git blobs** in [`.claims/`](./.claims/README.md) (cross-repo:
+frontend → this repo, crew → `retrieva-assessment-crew`), so source drift is detectable:
+
+```bash
+python3 openwiki/.claims/claims.py check      # flag STALE claims; generate to re-ground
+```
+
 ## Capabilities wired on this wiki
 
 - **Search & link** — grouped into the `Retrieva` workspace; agents query it via the OpenWiki MCP tools

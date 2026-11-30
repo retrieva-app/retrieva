@@ -1,0 +1,47 @@
+{
+  "page": "frontend/overview.md",
+  "okf_version": "0.2",
+  "recordedCommit": {
+    "self": "a9a8e84",
+    "crew": "23edc3c"
+  },
+  "recordedAt": "2026-11-30",
+  "claims": [
+    {
+      "id": "frontend.runtime-config",
+      "statement": "The frontend is env-agnostic: config is read at RUNTIME (getApiUrl/getRuntimeEnv over a server-injected window.__ENV__), with no NEXT_PUBLIC baked at build — so one image runs in any environment.",
+      "evidence": [
+        {
+          "repo": "self",
+          "path": "frontend/src/lib/runtime-env.ts",
+          "blob": "c4153e01e378",
+          "note": "getRuntimeEnv/getApiUrl"
+        }
+      ]
+    },
+    {
+      "id": "frontend.feature-sliced",
+      "statement": "The UI is feature-sliced: each product surface is one slice under src/features/<name>/ with api/ (backend calls), queries/ (React Query), components/.",
+      "evidence": [
+        {
+          "repo": "self",
+          "path": "frontend/src/features",
+          "blob": "61ef49473ef4",
+          "note": "the feature slices (tree)"
+        }
+      ]
+    },
+    {
+      "id": "frontend.shared-api-client",
+      "statement": "A single shared HTTP client (base URL from getApiUrl, {status,message,data} envelope) backs the typed per-feature api modules.",
+      "evidence": [
+        {
+          "repo": "self",
+          "path": "frontend/src/shared/api/client.ts",
+          "blob": "b8ff603a362f",
+          "note": "the client"
+        }
+      ]
+    }
+  ]
+}
