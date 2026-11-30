@@ -10,22 +10,15 @@ Python A2A crew lives in `retrieva-assessment-crew`. Each source repo builds and
 artifact; none deploy directly. Deployment config lives in `minicloud-gitops/services/retrieva*/`
 as GAP wrapper Helm charts.
 
-<!-- OPENWIKI:START -->
 ## Project wiki (read first)
 
-Agent wiki at [`openwiki/`](./openwiki/index.md) (OpenWiki / OKF v0.2) — **the frontend + crew, plus the
-workspace tying all three repos into one searchable wiki.** Consult it before grepping the codebase.
+The OpenWiki (AI-maintained, source-grounded), the product docs, and the BMAD stories were **moved out of
+this repo** into the **retrieva-app workspace** at `../documentation/{openwiki, traditional-docs, bmad}`.
+Consult the OpenWiki there before grepping the codebase.
 
-- **Frontend** — [overview](./openwiki/frontend/overview.md) · [feature surfaces ↔ endpoints](./openwiki/frontend/feature-surfaces.md)
-- **Crew** — [A2A overview](./openwiki/crew/overview.md) · [agents & prompts](./openwiki/crew/agents-and-prompts.md)
-- **Workspace / tooling** — [search & link (MCP)](./openwiki/workspace.md) · [visualize (concept graph)](./openwiki/visualize.md)
-- **Backend wiki** — lives in the `retrieva-backend` repo at `openwiki/` (same workspace).
-
-Invariants this wiki enforces: the crew's output is **proposed, not authoritative** (human gate decides);
-the A2A contract's source of truth is the **backend** (`contracts/a2a/assessArrangement.contract.ts`); the
-frontend is **env-agnostic** (runtime config, no baked `NEXT_PUBLIC`). Scope/maintenance:
-`openwiki/INSTRUCTIONS.md`. Auto-refresh: `.github/workflows/openwiki-update.yml`.
-<!-- OPENWIKI:END -->
+Invariants it enforces: the crew's output is **proposed, not authoritative** (human gate decides); the
+A2A contract's source of truth is the **backend** (`contracts/a2a/assessArrangement.contract.ts`); the
+frontend is **env-agnostic** (runtime config, no baked `NEXT_PUBLIC`).
 
 
 ## Source of truth / state
@@ -56,4 +49,5 @@ verify any handoff against the repo (the repo wins). A local `CLAUDE.md`, if pre
 `git status` → smallest safe change → run the repo's tests/lint/build → PR (CI + CODEOWNERS do the
 rest; **don't touch the gitops repo** — Kargo promotes). Pick a **BMAD delivery path** by size
 (A/B/C/E) — a one-line fix needs no PRD. Full model: `minicloud-gitops/.claude/rules/bmad*.md` + the
-docs-site **BMAD Operating Model** page. (Retrieva docs + DORA cert evidence live in `docs/`.)
+docs-site **BMAD Operating Model** page. (Retrieva docs + BMAD stories now live in the retrieva-app
+workspace at `../documentation/`.)
