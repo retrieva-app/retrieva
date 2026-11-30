@@ -15,7 +15,7 @@ an AI copilot grounded on your documents and the built-in DORA knowledge base.
 
 ---
 
-## 🚀 Run the whole application locally (reviewers / certification jury)
+## 🚀 Run the whole application locally
 
 This is the recommended way to evaluate Retrieva: **one command, zero config, no API key, no cluster.**
 Everything (database, vector store, queue, AI models, backend, frontend) runs in Docker on your machine.
@@ -65,9 +65,9 @@ upload a vendor document (PDF/DOCX) to run your first DORA gap analysis, or ask 
 
 ### AI model — keyless by default, optional override for speed
 
-The backend reaches the chat LLM through an **OpenAI-compatible AI gateway** — in production the
-self-hosted **minicloud LiteLLM gateway** (provider routing, key rotation, retries, PII masking,
-budgets, EU governance). For this local run it points at the **local Ollama** OpenAI-compatible
+The backend reaches the chat LLM through an **OpenAI-compatible AI gateway** — a **LiteLLM gateway**
+(provider routing, key rotation, retries, PII masking, budgets, EU governance). For this local run it
+points at the **local Ollama** OpenAI-compatible
 endpoint, so the copilot runs **keyless and offline**. On a modest laptop the local model can be slow.
 **For faster answers (optional)**, point it at a real gateway or a free provider via a `.env` next to
 `docker-compose.yml` (`retrieva/.env`), then `docker compose up` again:
@@ -135,8 +135,9 @@ docker compose down -v && docker compose up   # full clean reset (wipes volumes)
 **Gap analysis:** `upload → BullMQ worker → parse → chunk → embed (bge-m3) → Qdrant → LLM gap analysis → structured report`
 **RAG Q&A:** `question → multi-query + HyDE → Qdrant (k=15) → cross-encoder re-rank (RRF) → LLM answer + citations`
 
-> **Production** runs on the self-hosted **minicloud k3s** cluster via **GitOps (ArgoCD + Kargo)** —
-> not via this compose (which is for local evaluation/dev only).
+> **Deployment:** the **one-command `docker-compose` stack** above is the reference / self-host path.
+> The **managed deployment target** is **Vercel** (frontend) + **Fly.io** (backend) + **Neon**
+> (PostgreSQL) — the same env-agnostic image, config injected at runtime. Live at **retrieva.online**.
 
 ---
 
@@ -149,11 +150,11 @@ docker compose down -v && docker compose up   # full clean reset (wipes volumes)
 | Database | **PostgreSQL + Drizzle ORM** |
 | Vector store | Qdrant |
 | Cache / queue | Redis, BullMQ |
-| LLM (chat) | via an OpenAI-compatible **AI gateway** (prod: self-hosted **LiteLLM** — routing, key rotation, PII masking, budgets, EU governance); local run points it at Ollama |
-| Embeddings | self-hosted Ollama `bge-m3` (1024-dim), OpenAI fallback |
+| LLM (chat) | via an OpenAI-compatible **AI gateway** (a **LiteLLM** gateway — routing, key rotation, PII masking, budgets, EU governance); local run points it at Ollama |
+| Embeddings | Ollama `bge-m3` (1024-dim), OpenAI fallback |
 | Auth | JWT (httpOnly cookies), bcrypt, AES-256 field encryption |
-| Observability | Langfuse (LLM traces + cost) · Prometheus / Grafana |
-| Delivery | Docker, GHCR, GitHub Actions CI/CD, ArgoCD + Kargo (GitOps on minicloud k3s) |
+| Observability | Langfuse (LLM traces + cost) |
+| Delivery | Docker / `docker-compose` (self-host), GHCR images, GitHub Actions CI/CD; managed target: Vercel + Fly.io + Neon |
 
 ---
 
@@ -198,7 +199,7 @@ Backend development lives in **[retrieva-backend](https://github.com/andrelair-p
 
 ## Documentation
 
-Full documentation (architecture, security, API reference, and the **RNCP39583 certification** dossier)
+Full documentation (architecture, security, strategy, and the API reference)
 is published at **[andrelair-platform.github.io/retrieva](https://andrelair-platform.github.io/retrieva/)**.
 
 ## License
