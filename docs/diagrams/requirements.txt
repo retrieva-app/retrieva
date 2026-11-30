@@ -1,1 +1,2 @@
 diagrams>=0.24,<0.25
+# system dep: graphviz (brew install graphviz / apt-get install -y graphviz)
