@@ -374,6 +374,25 @@
     "badge": "DORA Regulation (EU) 2022/2554",
     "heroTitle": "Your DORA third-party risk, run by AI agents — signed off by you.",
     "heroSubtitle": "You bring your ICT vendors and the evidence you hold; AI agents assess them against DORA, chase the missing evidence, watch for incidents, and draft the Register, contract amendments and exit plans. Your risk officer reviews each draft and signs off — Retrieva never connects to your systems, you keep accountability, and you get an audit-ready outcome instead of another tool to fill in.",
+    "lifecycle": {
+      "heading": "Wherever you are in the DORA lifecycle",
+      "subtitle": "Three jobs, one platform — onboard a new provider, bring the estate you already run, or keep it all compliant.",
+      "a": {
+        "tag": "A · New provider",
+        "title": "Before you sign",
+        "desc": "Drop in the draft ICT contract. Retrieva gap-checks it against the Article 30 clauses, runs due diligence on the vendor, and gives your risk officer a go/no-go — before you commit a single field."
+      },
+      "b": {
+        "tag": "B · Existing estate",
+        "title": "Assess what you already run",
+        "desc": "Bulk-import your vendors and assess each against DORA from the evidence you hold — the Register of Information and the concentration map fall straight out of the graph."
+      },
+      "c": {
+        "tag": "C · Ongoing & exit",
+        "title": "Keep it compliant, plan the exit",
+        "desc": "Continuous surveillance watches provider incidents and CVEs, a material change reopens the assessment automatically, and every critical-or-important provider gets a tested exit blueprint."
+      }
+    },
     "featuresHeading": "Every DORA capability — run by the agents, supervised by you",
     "features": {
       "gapAnalysis": {
@@ -446,8 +465,8 @@
     "howItWorksHeading": "How It Works",
     "steps": {
       "index": {
-        "title": "Hand over your data",
-        "desc": "Connect your source systems or drop in contracts and evidence. No spreadsheets, no data entry — the agents take it from here."
+        "title": "Bring your evidence",
+        "desc": "Drop in your ICT contracts and the evidence you hold — SOC 2, ISO, DPAs. No spreadsheets, no data entry, and no integration into your systems; the agents take it from here."
       },
       "assess": {
         "title": "Agents go to work",
@@ -590,7 +609,7 @@
       "tag": "Always on",
       "roi": {
         "title": "Autonomous Register engine",
-        "desc": "Discovers the ICT third parties across your source systems and keeps the EBA Register of Information (RT.01–RT.04) current — it falls out of the graph, no spreadsheet to maintain."
+        "desc": "Builds the EBA Register of Information (RT.01–RT.04) from the contracts and estate you bring, and keeps it current — it falls out of the graph, no spreadsheet to maintain."
       },
       "dd": {
         "title": "Intelligent due diligence & DDQs",

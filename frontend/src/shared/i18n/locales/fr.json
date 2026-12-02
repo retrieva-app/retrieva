@@ -374,6 +374,25 @@
     "badge": "Règlement DORA (UE) 2022/2554",
     "heroTitle": "Votre risque tiers DORA, piloté par des agents IA — validé par vous.",
     "heroSubtitle": "Vous apportez vos prestataires TIC et les preuves que vous détenez ; des agents IA les évaluent au regard de DORA, récupèrent les preuves manquantes, surveillent les incidents et rédigent le registre, les avenants et les plans de sortie. Votre responsable des risques examine chaque brouillon et le valide — Retrieva ne se connecte jamais à vos systèmes, vous gardez la responsabilité, et vous obtenez un résultat prêt pour l’audit plutôt qu’un outil de plus à remplir.",
+    "lifecycle": {
+      "heading": "Quel que soit votre stade dans le cycle DORA",
+      "subtitle": "Trois usages, une seule plateforme — intégrer un nouveau prestataire, reprendre le parc existant, ou tout maintenir en conformité.",
+      "a": {
+        "tag": "A · Nouveau prestataire",
+        "title": "Avant de signer",
+        "desc": "Déposez le projet de contrat TIC. Retrieva le confronte aux clauses de l’article 30, mène la due diligence du prestataire et donne à votre risk officer un feu vert/rouge — avant le moindre engagement."
+      },
+      "b": {
+        "tag": "B · Parc existant",
+        "title": "Évaluez ce que vous exploitez déjà",
+        "desc": "Importez vos prestataires en masse et évaluez chacun face à DORA à partir des preuves que vous détenez — le registre d’information et la carte de concentration découlent directement du graphe."
+      },
+      "c": {
+        "tag": "C · Suivi & sortie",
+        "title": "Rester conforme, préparer la sortie",
+        "desc": "La surveillance continue suit incidents et CVE des prestataires, un changement significatif rouvre automatiquement l’évaluation, et chaque prestataire critique-ou-important obtient un plan de sortie testé."
+      }
+    },
     "featuresHeading": "Chaque capacité DORA — pilotée par les agents, supervisée par vous",
     "features": {
       "gapAnalysis": {
@@ -446,8 +465,8 @@
     "howItWorksHeading": "Comment ça marche",
     "steps": {
       "index": {
-        "title": "Confiez vos données",
-        "desc": "Connectez vos systèmes sources ou déposez contrats et preuves. Pas de tableur, pas de saisie — les agents prennent le relais."
+        "title": "Apportez vos preuves",
+        "desc": "Déposez vos contrats TIC et les preuves que vous détenez — SOC 2, ISO, DPA. Pas de tableur, pas de saisie, et aucune connexion à vos systèmes ; les agents prennent le relais."
       },
       "assess": {
         "title": "Les agents se mettent au travail",
@@ -590,7 +609,7 @@
       "tag": "Actif en continu",
       "roi": {
         "title": "Moteur de registre autonome",
-        "desc": "Découvre les prestataires TIC dans vos systèmes sources et maintient à jour le registre d’information EBA (RT.01–RT.04) — il découle du graphe, sans tableur à entretenir."
+        "desc": "Construit le registre d’information EBA (RT.01–RT.04) à partir des contrats et du parc que vous apportez, et le maintient à jour — il découle du graphe, sans tableur à entretenir."
       },
       "dd": {
         "title": "Due diligence & DDQ intelligentes",
