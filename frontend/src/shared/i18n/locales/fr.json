@@ -449,7 +449,7 @@
       },
       "selfHost": {
         "title": "Auto-hébergeable",
-        "desc": "Exécutez Retrieva dans votre propre environnement — images signées, bases de données à votre choix. Vos contrats et preuves ne quittent jamais votre périmètre."
+        "desc": "Exécutez Retrieva dans votre propre environnement — images signées, bases de données et modèles à votre choix. En auto-hébergement avec modèles locaux, aucun texte de contrat ou de preuve ne quitte votre périmètre."
       }
     },
     "ingestionHeading": "Obtenez les preuves — même quand les fournisseurs ne les fournissent pas",
@@ -513,7 +513,7 @@
           "signoff": "Revue expert & piste d'audit de validation",
           "portfolio": "Vue portefeuille complète",
           "esaReady": "Passe les contrôles qualité du registre (ESA)",
-          "noNewVendor": "N'ajoute aucun nouveau tiers critique",
+          "noNewVendor": "Transparent sur ses propres fournisseurs ICT (auto-hébergeable)",
           "fastDeploy": "Opérationnel en jours, pas en mois",
           "lowCost": "Sans licence entreprise"
         }
@@ -537,8 +537,8 @@
           "desc": "Les documents de chaque fournisseur sont cloisonnés — appliqué à la fois côté base de données et côté vecteurs, rien ne fuit entre espaces."
         },
         "selfHosted": {
-          "title": "Embeddings auto-hébergés",
-          "desc": "Vos documents sont vectorisés en interne par un modèle auto-hébergé (bge-m3), et non par une API d'embeddings tierce."
+          "title": "Modèles EU, gateway gouverné",
+          "desc": "Embeddings et appels LLM tournent sur des modèles EU-region derrière un gateway gouverné — PII masquée, budgets — et tout le stack est auto-hébergeable avec vos propres modèles pour un egress tiers nul."
         },
         "encryption": {
           "title": "Chiffré & durci",
@@ -555,7 +555,7 @@
       "items": {
         "data": {
           "q": "Mes données sont-elles en sécurité ?",
-          "a": "Les documents fournisseurs sont isolés par espace, chiffrés au repos, et vectorisés en interne (jamais envoyés à une API d'embeddings tierce). Supprimer un fournisseur efface ses données."
+          "a": "Les documents fournisseurs sont isolés par espace, chiffrés au repos, et vectorisés via un modèle EU-region derrière un gateway gouverné (auto-hébergeable avec vos propres modèles pour un egress tiers nul). Supprimer un fournisseur efface ses données."
         },
         "replace": {
           "q": "Dois-je remplacer mon outil GRC ?",
@@ -621,7 +621,7 @@
       },
       "exit": {
         "title": "Stratégie de sortie dynamique",
-        "desc": "Propose des fournisseurs de substitution vérifiés et rédige des plans de sortie et modèles de réinternalisation testés pour vos fonctions critiques ou importantes."
+        "desc": "Rédige des plans de sortie testés (DORA Art. 28(8)) pour chaque fonction critique ou importante — le plan documenté pour changer de prestataire sans rupture."
       },
       "surveillance": {
         "title": "Surveillance TIC critiques continue",

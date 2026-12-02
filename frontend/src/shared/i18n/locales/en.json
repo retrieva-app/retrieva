@@ -449,7 +449,7 @@
       },
       "selfHost": {
         "title": "Self-hostable",
-        "desc": "Run Retrieva inside your own environment — signed images, bring-your-own datastores. Your contracts and evidence never leave your perimeter."
+        "desc": "Run Retrieva inside your own environment — signed images, bring-your-own datastores and models. Self-hosted with local models, no contract or evidence text leaves your perimeter."
       }
     },
     "ingestionHeading": "Get the evidence — even when vendors won’t hand it over",
@@ -513,7 +513,7 @@
           "signoff": "Expert review & sign-off audit trail",
           "portfolio": "Whole-portfolio view",
           "esaReady": "Survives the ESA register data-quality checks",
-          "noNewVendor": "Adds no new critical third-party of its own",
+          "noNewVendor": "Transparent about its own ICT providers (self-hostable)",
           "fastDeploy": "Live in days, not months",
           "lowCost": "No enterprise licence fee"
         }
@@ -537,8 +537,8 @@
           "desc": "Each vendor's documents are walled off — enforced at both the database and the vector layers, so nothing leaks across workspaces."
         },
         "selfHosted": {
-          "title": "Self-hosted embeddings",
-          "desc": "Your documents are vectorised in-house by a self-hosted model (bge-m3), not a third-party embedding API."
+          "title": "EU-region models, gateway-governed",
+          "desc": "Embeddings and LLM calls run on EU-region models behind a governed gateway — PII masked, budgeted — and the whole stack is self-hostable with your own models for zero third-party egress."
         },
         "encryption": {
           "title": "Encrypted & hardened",
@@ -555,7 +555,7 @@
       "items": {
         "data": {
           "q": "Is my data safe?",
-          "a": "Vendor documents are isolated per workspace, encrypted at rest, and embedded in-house (never sent to a third-party embedding API). Deleting a vendor erases its data."
+          "a": "Vendor documents are isolated per workspace, encrypted at rest, and embedded via an EU-region model behind a governed gateway (self-hostable with your own models for zero third-party egress). Deleting a vendor erases its data."
         },
         "replace": {
           "q": "Do I have to replace my GRC tool?",
@@ -621,7 +621,7 @@
       },
       "exit": {
         "title": "Dynamic exit strategy",
-        "desc": "Proposes verified substitute providers and drafts tested exit blueprints and reintegration models for your critical-or-important functions."
+        "desc": "Drafts tested exit blueprints (DORA Art. 28(8)) for every critical-or-important function — the documented plan to switch providers without disruption."
       },
       "surveillance": {
         "title": "Continuous CTPP surveillance",
