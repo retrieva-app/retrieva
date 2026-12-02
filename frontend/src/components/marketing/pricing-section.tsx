@@ -81,7 +81,7 @@ const INCLUDED: { title: string; detail: string }[] = [
   { title: 'Autonomous discovery & assessment', detail: 'Agents find your ICT third parties and grade them against DORA' },
   { title: 'Register of Information', detail: 'EBA RT.01–RT.04, kept current from the live graph' },
   { title: 'Contract redlining (Art. 30)', detail: 'Draft amendment clauses for every missing obligation' },
-  { title: 'Exit strategies', detail: 'Substitute providers + tested exit blueprints for CIFs' },
+  { title: 'Exit strategies', detail: 'Tested exit blueprints (Art. 28(8)) for CIFs' },
   { title: 'Continuous CTPP surveillance', detail: 'Provider incidents + CVEs, blast-radius mapped' },
   { title: 'Vendor due-diligence & DDQs', detail: 'Tokenized questionnaires, scored — no vendor account' },
   { title: 'Nth-party & concentration graph', detail: 'Subcontractor chains and single points of failure' },
