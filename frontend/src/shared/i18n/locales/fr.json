@@ -1571,7 +1571,7 @@
       },
       "exit": {
         "name": "Stratégie de sortie",
-        "desc": "Propose des substituts, rédige des plans de sortie et modélise la réinternalisation des fonctions critiques."
+        "desc": "Rédige des plans de sortie testés (DORA Art. 28(8)) pour les fonctions critiques ou importantes."
       },
       "score": {
         "name": "Moteur de score DORA",

@@ -1571,7 +1571,7 @@
       },
       "exit": {
         "name": "Exit strategy",
-        "desc": "Proposes substitutes, drafts exit blueprints and models reintegration for critical functions."
+        "desc": "Drafts tested exit blueprints (DORA Art. 28(8)) for critical-or-important functions."
       },
       "score": {
         "name": "DORA score engine",

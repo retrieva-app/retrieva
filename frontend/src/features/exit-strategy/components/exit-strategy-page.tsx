@@ -3,8 +3,9 @@
 /**
  * Exit Strategy — live view of the exit-strategy agents' draft inbox (RTV-99/100/101/102).
  *
- * For each critical-or-important function the agents draft exit artefacts — substitute providers,
- * exit blueprints, reintegration models. Each row is a DRAFT; the human approves or rejects it (the
+ * For each critical-or-important function the agent drafts an exit blueprint (DORA Art. 28(8) — the
+ * core, always on); substitute-provider matches + reintegration models are optional enrichments, off
+ * by default (EXIT_ENRICHMENTS_ENABLED). Each row is a DRAFT; the human approves or rejects it (the
  * HITL boundary — nothing is applied automatically).
  */
 import Link from 'next/link';
@@ -67,7 +68,7 @@ export function ExitStrategyPage() {
       <PageHeader
         icon={DoorOpen}
         title="Exit Strategy"
-        description="Exit artefacts the agent drafted for your critical-or-important functions — substitutes, exit blueprints, reintegration models. Approve or reject each draft."
+        description="Exit blueprints the agent drafted for your critical-or-important functions (DORA Art. 28(8)). Approve or reject each draft."
         actions={draftCount > 0 ? <Badge variant="outline">{draftCount} drafts</Badge> : undefined}
       />
 
@@ -82,8 +83,8 @@ export function ExitStrategyPage() {
           <DoorOpen className="h-7 w-7 text-muted-foreground" />
           <p className="text-sm font-medium text-foreground">No exit artefacts yet</p>
           <p className="max-w-md text-sm text-muted-foreground">
-            When the exit-strategy agent drafts substitutes, exit blueprints, and reintegration models
-            for your critical-or-important functions, they will appear here for you to approve or reject.
+            When the exit-strategy agent drafts exit blueprints for your critical-or-important
+            functions, they will appear here for you to approve or reject.
           </p>
         </div>
       ) : (
