@@ -57,7 +57,7 @@ export function MobileSidebar() {
 
   return (
     <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-      <SheetContent side="left" className="w-72 p-0">
+      <SheetContent side="left" className="w-72 p-0 flex flex-col">
         <SheetHeader className="border-b px-4 py-3">
           <SheetTitle className="flex items-center gap-2">
             <MessageSquare className="h-5 w-5 text-primary" />
@@ -69,7 +69,7 @@ export function MobileSidebar() {
           <WorkspaceSwitcher />
         </div>
 
-        <ScrollArea className="flex-1 px-3">
+        <ScrollArea className="flex-1 min-h-0 px-3">
           <nav className="flex flex-col gap-1 py-2">
             {visibleMainNav.map((item) => {
               const isActive = pathname === item.href;

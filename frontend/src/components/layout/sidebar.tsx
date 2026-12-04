@@ -119,7 +119,10 @@ export function Sidebar() {
       )}
 
       {/* ── Main Navigation ── */}
-      <ScrollArea className="flex-1 py-3">
+      {/* min-h-0 is required: without it this flex-1 child grows to its content height instead of
+          being bounded, so the ScrollArea never scrolls and the pinned bottom nav (Settings) is
+          pushed off-screen on short viewports. */}
+      <ScrollArea className="flex-1 min-h-0 py-3">
         <nav className={cn('flex flex-col', cls.navPadding)}>
           {desktopNavSections.map((section, idx) => {
             const visibleItems = filterNavItems(section.items);
