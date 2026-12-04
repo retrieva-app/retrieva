@@ -69,7 +69,13 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Separator } from '@/components/ui/separator';
 import { useAuthStore } from '@/lib/stores/auth-store';
-import { organizationsApi, type OrgMember, type DomainRole } from '@/shared/api/organizations';
+import {
+  organizationsApi,
+  type OrgMember,
+  type DomainRole,
+  type DomainRoleAssignment,
+} from '@/shared/api/organizations';
+import { arrangementsApi, type LegalEntity } from '@/features/arrangements/api/arrangements';
 
 // ── Org-tier role config (coarse access tier — used for pending-invite badges) ──────────────────
 
@@ -217,19 +223,27 @@ function RoleBadge({ role }: { role: RoleKey }) {
   );
 }
 
+/** The human-readable perimeter suffix for a role badge/row (e.g. "· France" / "· All entities"). */
+function scopeSuffix(assignment: DomainRoleAssignment, t: (k: string) => string): string {
+  return assignment.scopeType === 'legal_entity' && assignment.legalEntityName
+    ? assignment.legalEntityName
+    : t('settings.team.scope.allBadge');
+}
+
 function DomainRoleBadge({
-  role,
+  assignment,
   onRemove,
 }: {
-  role: DomainRole;
+  assignment: DomainRoleAssignment;
   onRemove?: () => void;
 }) {
   const { t } = useTranslation();
-  const cfg = DOMAIN_ROLE_CONFIG[role];
+  const cfg = DOMAIN_ROLE_CONFIG[assignment.role];
   if (!cfg) return null;
   return (
     <Badge variant="outline" className={`text-xs gap-1 ${CATEGORY_BADGE[cfg.category]}`}>
       {t(cfg.labelKey)}
+      <span className="opacity-70">· {scopeSuffix(assignment, t)}</span>
       {onRemove && (
         <button
           type="button"
@@ -268,49 +282,222 @@ type InviteFormData = z.infer<typeof inviteSchema>;
 
 // ── Per-member role manager (admin only) ────────────────────────────────────────
 
+/** A unique key for a (role, perimeter) assignment — "role" org-wide, "role@entityId" scoped. */
+function assignmentKey(a: Pick<DomainRoleAssignment, 'role' | 'scopeType' | 'scopeId'>): string {
+  return a.scopeType === 'legal_entity' ? `${a.role}@${a.scopeId}` : a.role;
+}
+
+const SCOPE_ALL = '__all__';
+
 function MemberRoleManager({
   member,
+  legalEntities,
   onAssign,
   onRevoke,
   pending,
 }: {
   member: OrgMember;
-  onAssign: (userId: string, role: DomainRole) => void;
-  onRevoke: (userId: string, role: DomainRole) => void;
+  legalEntities: LegalEntity[];
+  onAssign: (userId: string, role: DomainRole, legalEntityId?: string) => void;
+  onRevoke: (userId: string, role: DomainRole, legalEntityId?: string) => void;
   pending: boolean;
 }) {
   const { t } = useTranslation();
   const userId = member.user?.id;
   const roles = member.domainRoles ?? [];
-  const assignable = DOMAIN_ROLE_ORDER.filter((r) => !roles.includes(r));
+
+  // Perimeter choice for the NEXT grant: org-wide (default) or one legal entity.
+  const [scopeEntityId, setScopeEntityId] = useState<string>(SCOPE_ALL);
+  const scopedLegalEntityId = scopeEntityId === SCOPE_ALL ? undefined : scopeEntityId;
 
   if (!userId) return null;
 
+  // A role is assignable at the chosen perimeter only if that exact (role, perimeter) pair is free.
+  const existing = new Set(roles.map(assignmentKey));
+  const prospectiveScope = scopedLegalEntityId
+    ? { scopeType: 'legal_entity' as const, scopeId: scopedLegalEntityId }
+    : { scopeType: 'entity' as const, scopeId: '' };
+  const assignable = DOMAIN_ROLE_ORDER.filter(
+    (r) => !existing.has(assignmentKey({ role: r, ...prospectiveScope }))
+  );
+
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      {roles.map((r) => (
-        <DomainRoleBadge key={r} role={r} onRemove={() => onRevoke(userId, r)} />
-      ))}
-      {assignable.length > 0 && (
-        <Select
-          onValueChange={(value) => onAssign(userId, value as DomainRole)}
-          disabled={pending}
-        >
-          <SelectTrigger className="h-6 w-auto gap-1 border-dashed px-2 text-xs text-muted-foreground">
-            <Plus className="h-3 w-3" />
-            {t('settings.team.addRole')}
+    <div className="space-y-1.5">
+      <div className="flex flex-wrap items-center gap-1.5">
+        {roles.map((a) => (
+          <DomainRoleBadge
+            key={assignmentKey(a)}
+            assignment={a}
+            onRemove={() => onRevoke(userId, a.role, a.scopeId && a.scopeType === 'legal_entity' ? a.scopeId : undefined)}
+          />
+        ))}
+      </div>
+      <div className="flex flex-wrap items-center gap-1.5">
+        {/* Perimeter picker — "All entities (group)" vs a specific legal entity. */}
+        <span className="text-xs text-muted-foreground">{t('settings.team.scope.label')}:</span>
+        <Select value={scopeEntityId} onValueChange={setScopeEntityId} disabled={pending}>
+          <SelectTrigger className="h-6 w-auto gap-1 px-2 text-xs">
+            <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            {assignable.map((r) => (
-              <SelectItem key={r} value={r} className="text-xs">
-                {t(DOMAIN_ROLE_CONFIG[r].labelKey)}
+            <SelectItem value={SCOPE_ALL} className="text-xs">
+              {t('settings.team.scope.all')}
+            </SelectItem>
+            {legalEntities.map((e) => (
+              <SelectItem key={e.id} value={e.id} className="text-xs">
+                {e.name}
               </SelectItem>
             ))}
           </SelectContent>
         </Select>
-      )}
+        {assignable.length > 0 ? (
+          <Select
+            onValueChange={(value) => onAssign(userId, value as DomainRole, scopedLegalEntityId)}
+            disabled={pending}
+          >
+            <SelectTrigger className="h-6 w-auto gap-1 border-dashed px-2 text-xs text-muted-foreground">
+              <Plus className="h-3 w-3" />
+              {t('settings.team.addRole')}
+            </SelectTrigger>
+            <SelectContent>
+              {assignable.map((r) => (
+                <SelectItem key={r} value={r} className="text-xs">
+                  {t(DOMAIN_ROLE_CONFIG[r].labelKey)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        ) : null}
+      </div>
     </div>
   );
+}
+
+// ── Active-member row (keeps TeamSettingsPage branch-light) ──────────────────────
+
+interface ActiveMemberRowProps {
+  member: OrgMember;
+  withSeparator: boolean;
+  ctx: MemberRowContext;
+  orgName: string;
+  legalEntities: LegalEntity[];
+  rolesPending: boolean;
+  onAssign: (userId: string, role: DomainRole, legalEntityId?: string) => void;
+  onRevoke: (userId: string, role: DomainRole, legalEntityId?: string) => void;
+  onBeginRemove: (memberId: string) => void;
+  onCancelRemove: () => void;
+  onConfirmRemove: (memberId: string) => void;
+}
+
+function ActiveMemberRow({
+  member,
+  withSeparator,
+  ctx,
+  orgName,
+  legalEntities,
+  rolesPending,
+  onAssign,
+  onRevoke,
+  onBeginRemove,
+  onCancelRemove,
+  onConfirmRemove,
+}: ActiveMemberRowProps) {
+  const { t } = useTranslation();
+  const { isSelf, roles, displayName, hasName, roleSection, canRemove, isRemoving } =
+    activeMemberView(member, ctx);
+  return (
+    <div>
+      {withSeparator && <Separator className="my-2" />}
+      <div className="flex items-start gap-3 py-2">
+        <Avatar className="h-8 w-8 mt-0.5">
+          <AvatarFallback className="text-xs">{memberInitials(member)}</AvatarFallback>
+        </Avatar>
+        <div className="flex-1 min-w-0 space-y-1.5">
+          <p className="text-sm font-medium truncate">
+            {displayName}
+            {isSelf && (
+              <span className="ml-1.5 text-xs text-muted-foreground">
+                {t('settings.team.you')}
+              </span>
+            )}
+          </p>
+          {hasName && <p className="text-xs text-muted-foreground truncate">{member.email}</p>}
+          {/* Domain roles: editable for admins, read-only badges otherwise */}
+          {roleSection === 'manager' ? (
+            <MemberRoleManager
+              member={member}
+              legalEntities={legalEntities}
+              onAssign={onAssign}
+              onRevoke={onRevoke}
+              pending={rolesPending}
+            />
+          ) : roleSection === 'badges' ? (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {roles.map((a) => (
+                <DomainRoleBadge key={assignmentKey(a)} assignment={a} />
+              ))}
+            </div>
+          ) : (
+            <RoleBadge role={member.role as RoleKey} />
+          )}
+        </div>
+        {member.joinedAt && (
+          <span className="text-xs text-muted-foreground shrink-0 hidden sm:block mt-0.5">
+            {t('settings.team.joined', {
+              date: format(new Date(member.joinedAt), 'dd MMM yyyy'),
+            })}
+          </span>
+        )}
+        {canRemove && (
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-7 w-7 text-muted-foreground hover:text-destructive shrink-0"
+                onClick={() => onBeginRemove(member.id)}
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>{t('settings.team.removeTitle')}</AlertDialogTitle>
+                <AlertDialogDescription>
+                  {t('settings.team.removeDesc1', { name: displayName })}
+                  <strong>{orgName}</strong>
+                  {t('settings.team.removeDesc2')}
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel onClick={onCancelRemove}>
+                  {t('common.cancel')}
+                </AlertDialogCancel>
+                <AlertDialogAction
+                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                  onClick={() => onConfirmRemove(member.id)}
+                  disabled={isRemoving}
+                >
+                  {isRemoving ? <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" /> : null}
+                  {t('settings.team.remove')}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** The org's legal entities (for the role-perimeter picker). Fetched only for an admin with an org. */
+function useOrgLegalEntities(hasOrg: boolean, isAdmin: boolean): LegalEntity[] {
+  const { data } = useQuery({
+    queryKey: ['legal-entities'],
+    queryFn: () => arrangementsApi.listLegalEntities(),
+    enabled: hasOrg && isAdmin,
+  });
+  return data?.data?.legalEntities ?? [];
 }
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -333,6 +520,9 @@ export function TeamSettingsPage() {
     queryFn: () => organizationsApi.getMembers(),
     enabled: !!org,
   });
+
+  // The org's legal entities feed the per-member role PERIMETER picker (admin only).
+  const legalEntities = useOrgLegalEntities(Boolean(org), isAdmin);
 
   const isLoading = anyPending(orgLoading, membersLoading);
 
@@ -374,7 +564,8 @@ export function TeamSettingsPage() {
   });
 
   const assignRoleMutation = useMutation({
-    mutationFn: (v: { userId: string; role: DomainRole }) => organizationsApi.assignRole(v),
+    mutationFn: (v: { userId: string; role: DomainRole; legalEntityId?: string }) =>
+      organizationsApi.assignRole(v),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['org-members'] });
       toast.success(t('settings.team.toastRoleAssigned'));
@@ -385,7 +576,8 @@ export function TeamSettingsPage() {
   });
 
   const revokeRoleMutation = useMutation({
-    mutationFn: (v: { userId: string; role: DomainRole }) => organizationsApi.revokeRole(v),
+    mutationFn: (v: { userId: string; role: DomainRole; legalEntityId?: string }) =>
+      organizationsApi.revokeRole(v),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['org-members'] });
       toast.success(t('settings.team.toastRoleRevoked'));
@@ -471,105 +663,26 @@ export function TeamSettingsPage() {
           {activeMembers.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t('settings.team.noActiveMembers')}</p>
           ) : (
-            activeMembers.map((member, idx) => {
-              const {
-                isSelf,
-                roles,
-                displayName,
-                hasName,
-                roleSection,
-                canRemove,
-                isRemoving,
-              } = activeMemberView(member, memberRowCtx);
-              return (
-                <div key={member.id}>
-                  {idx > 0 && <Separator className="my-2" />}
-                  <div className="flex items-start gap-3 py-2">
-                    <Avatar className="h-8 w-8 mt-0.5">
-                      <AvatarFallback className="text-xs">{memberInitials(member)}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1 min-w-0 space-y-1.5">
-                      <p className="text-sm font-medium truncate">
-                        {displayName}
-                        {isSelf && (
-                          <span className="ml-1.5 text-xs text-muted-foreground">
-                            {t('settings.team.you')}
-                          </span>
-                        )}
-                      </p>
-                      {hasName && (
-                        <p className="text-xs text-muted-foreground truncate">{member.email}</p>
-                      )}
-                      {/* Domain roles: editable for admins, read-only badges otherwise */}
-                      {roleSection === 'manager' ? (
-                        <MemberRoleManager
-                          member={member}
-                          onAssign={(userId, role) => assignRoleMutation.mutate({ userId, role })}
-                          onRevoke={(userId, role) => revokeRoleMutation.mutate({ userId, role })}
-                          pending={rolesPending}
-                        />
-                      ) : roleSection === 'badges' ? (
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          {roles.map((r) => (
-                            <DomainRoleBadge key={r} role={r} />
-                          ))}
-                        </div>
-                      ) : (
-                        <RoleBadge role={member.role as RoleKey} />
-                      )}
-                    </div>
-                    {member.joinedAt && (
-                      <span className="text-xs text-muted-foreground shrink-0 hidden sm:block mt-0.5">
-                        {t('settings.team.joined', {
-                          date: format(new Date(member.joinedAt), 'dd MMM yyyy'),
-                        })}
-                      </span>
-                    )}
-                    {canRemove && (
-                      <AlertDialog>
-                        <AlertDialogTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7 text-muted-foreground hover:text-destructive shrink-0"
-                            onClick={() => setRemovingId(member.id)}
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </Button>
-                        </AlertDialogTrigger>
-                        <AlertDialogContent>
-                          <AlertDialogHeader>
-                            <AlertDialogTitle>{t('settings.team.removeTitle')}</AlertDialogTitle>
-                            <AlertDialogDescription>
-                              {t('settings.team.removeDesc1', {
-                                name: displayName,
-                              })}
-                              <strong>{org.name}</strong>
-                              {t('settings.team.removeDesc2')}
-                            </AlertDialogDescription>
-                          </AlertDialogHeader>
-                          <AlertDialogFooter>
-                            <AlertDialogCancel onClick={() => setRemovingId(null)}>
-                              {t('common.cancel')}
-                            </AlertDialogCancel>
-                            <AlertDialogAction
-                              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                              onClick={() => removeMutation.mutate(member.id)}
-                              disabled={isRemoving}
-                            >
-                              {isRemoving ? (
-                                <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
-                              ) : null}
-                              {t('settings.team.remove')}
-                            </AlertDialogAction>
-                          </AlertDialogFooter>
-                        </AlertDialogContent>
-                      </AlertDialog>
-                    )}
-                  </div>
-                </div>
-              );
-            })
+            activeMembers.map((member, idx) => (
+              <ActiveMemberRow
+                key={member.id}
+                member={member}
+                withSeparator={idx > 0}
+                ctx={memberRowCtx}
+                orgName={org.name}
+                legalEntities={legalEntities}
+                rolesPending={rolesPending}
+                onAssign={(userId, role, legalEntityId) =>
+                  assignRoleMutation.mutate({ userId, role, legalEntityId })
+                }
+                onRevoke={(userId, role, legalEntityId) =>
+                  revokeRoleMutation.mutate({ userId, role, legalEntityId })
+                }
+                onBeginRemove={setRemovingId}
+                onCancelRemove={() => setRemovingId(null)}
+                onConfirmRemove={(memberId) => removeMutation.mutate(memberId)}
+              />
+            ))
           )}
         </CardContent>
       </Card>

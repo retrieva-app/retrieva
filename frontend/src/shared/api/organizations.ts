@@ -24,14 +24,26 @@ export type DomainRole =
   | 'auditor'
   | 'viewer';
 
+/** The perimeter a role is granted on: org/group-wide ('entity') or isolated to one legal entity. */
+export type RoleScopeType = 'entity' | 'legal_entity';
+
+/** A member's domain role plus its perimeter (what entities it applies to). */
+export interface DomainRoleAssignment {
+  role: DomainRole;
+  scopeType: RoleScopeType;
+  scopeId: string;
+  /** Resolved legal-entity name for a 'legal_entity' scope; null for org-wide. */
+  legalEntityName: string | null;
+}
+
 export interface OrgMember {
   id: string;
   email: string;
   role: 'org_admin' | 'analyst' | 'viewer';
   status: 'pending' | 'active' | 'revoked';
   joinedAt?: string;
-  /** Active entity-scope DORA roles this member holds (empty for pending invitees). */
-  domainRoles?: DomainRole[];
+  /** Active DORA roles this member holds, each with its perimeter (empty for pending invitees). */
+  domainRoles?: DomainRoleAssignment[];
   user?: { id: string; name: string; email: string } | null;
 }
 
@@ -73,14 +85,18 @@ export const organizationsApi = {
     return response.data;
   },
 
-  /** Grant a DORA domain role to an existing member. Gated server-side to entity_admin (user:manage). */
-  assignRole: async (data: { userId: string; role: DomainRole }) => {
+  /**
+   * Grant a DORA domain role to an existing member. Gated server-side to entity_admin (user:manage).
+   * Omit `legalEntityId` for an org/group-wide grant (all entities); pass it to scope the role to a
+   * single legal entity (local isolation).
+   */
+  assignRole: async (data: { userId: string; role: DomainRole; legalEntityId?: string }) => {
     const response = await apiClient.post<ApiResponse>('/organizations/role-assignments', data);
     return response.data;
   },
 
-  /** Revoke a member's DORA domain role. Gated server-side to entity_admin (user:manage). */
-  revokeRole: async (data: { userId: string; role: DomainRole }) => {
+  /** Revoke a member's DORA domain role at the matching perimeter. Gated server-side (user:manage). */
+  revokeRole: async (data: { userId: string; role: DomainRole; legalEntityId?: string }) => {
     const response = await apiClient.delete<ApiResponse>('/organizations/role-assignments', {
       data,
     });

@@ -1195,6 +1195,13 @@
       "toastMemberRemoved": "Membre retiré",
       "toastRemoveFailed": "Échec du retrait du membre",
       "addRole": "Ajouter un rôle",
+      "scope": {
+        "label": "Périmètre",
+        "all": "Toutes les entités (groupe)",
+        "entity": "Une entité précise",
+        "entityPlaceholder": "Choisir une entité",
+        "allBadge": "Toutes entités"
+      },
       "removeRole": "Retirer le rôle {{role}}",
       "manageRolesHint": "Attribuez à chaque membre son rôle dans le workflow DORA. Ajoutez ou retirez des rôles ci-dessous — vous seul (administrateur) le pouvez.",
       "inviteDoraDesc": "Ils reçoivent un lien par e-mail pour rejoindre {{org}}. Choisissez le rôle DORA qu’ils auront — modifiable à tout moment depuis la liste des membres.",

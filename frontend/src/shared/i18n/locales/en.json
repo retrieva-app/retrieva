@@ -1195,6 +1195,13 @@
       "toastMemberRemoved": "Member removed",
       "toastRemoveFailed": "Failed to remove member",
       "addRole": "Add role",
+      "scope": {
+        "label": "Perimeter",
+        "all": "All entities (group)",
+        "entity": "A specific entity",
+        "entityPlaceholder": "Select an entity",
+        "allBadge": "All entities"
+      },
       "removeRole": "Remove {{role}} role",
       "manageRolesHint": "Assign each member their DORA workflow role. Add or remove roles with the controls below — only you (an admin) can.",
       "inviteDoraDesc": "They get an email link to join {{org}}. Pick the DORA role they will hold — you can change it anytime from the members list.",
