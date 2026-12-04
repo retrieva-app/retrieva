@@ -228,7 +228,10 @@ export interface Source {
   /** False for unofficial working translations (e.g. the FR DORA text) — #424 */
   official?: boolean;
   pageId?: string;
+  /** Raw RRF fusion score (tiny by construction) — kept for debugging, not for display. */
   score?: number;
+  /** Rank-normalised 0-100 relevance — what the UI shows as "Relevance". */
+  relevance?: number;
 }
 
 export interface Conversation {

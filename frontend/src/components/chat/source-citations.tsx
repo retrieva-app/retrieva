@@ -158,11 +158,18 @@ function SourceCard({ source, index, isExpanded, onToggle, domId }: SourceCardPr
                   {t('chat.ui.sources.unofficial')}
                 </Badge>
               )}
-              {source.score !== undefined && (
-                <p className="text-xs text-muted-foreground">
-                  {t('chat.ui.sources.relevance', { pct: Math.round(source.score * 100) })}
-                </p>
-              )}
+              {(() => {
+                // Prefer the rank-normalised 0-100 `relevance` (meaningful); fall back to the raw RRF
+                // score×100 for messages persisted before relevance was added.
+                const pct =
+                  source.relevance ??
+                  (source.score !== undefined ? Math.round(source.score * 100) : undefined);
+                return pct === undefined ? null : (
+                  <p className="text-xs text-muted-foreground">
+                    {t('chat.ui.sources.relevance', { pct })}
+                  </p>
+                );
+              })()}
             </div>
             <div className="flex items-center gap-1 shrink-0">
               {/* ISSUE #51 FIX: Only render link if URL is valid (http/https) */}
