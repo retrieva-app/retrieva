@@ -268,7 +268,6 @@ export function LandingPageContent() {
           <FeatureCard icon={<UserCheck className="h-7 w-7" />} title={t('landing.features.humanReview.title')} description={t('landing.features.humanReview.desc')} />
           <FeatureCard icon={<ListChecks className="h-7 w-7" />} title={t('landing.features.riskRegister.title')} description={t('landing.features.riskRegister.desc')} />
           <FeatureCard icon={<ClipboardCheck className="h-7 w-7" />} title={t('landing.features.questionnaires.title')} description={t('landing.features.questionnaires.desc')} />
-          <FeatureCard icon={<Bot className="h-7 w-7" />} title={t('landing.features.copilot.title')} description={t('landing.features.copilot.desc')} />
           <FeatureCard icon={<Bell className="h-7 w-7" />} title={t('landing.features.monitoring.title')} description={t('landing.features.monitoring.desc')} />
           <FeatureCard icon={<FileText className="h-7 w-7" />} title={t('landing.features.reports.title')} description={t('landing.features.reports.desc')} />
           <FeatureCard icon={<Server className="h-7 w-7" />} title={t('landing.features.selfHost.title')} description={t('landing.features.selfHost.desc')} />

@@ -421,7 +421,7 @@
       },
       "reports": {
         "title": "Regulator-Ready Reports",
-        "desc": "Generate a downloadable Word (.docx) DORA gap-analysis report per vendor — formatted for review and submission."
+        "desc": "Generate a downloadable Word (.docx) DORA gap-analysis report per vendor — formatted for review and audit."
       },
       "security": {
         "title": "Enterprise-grade security",

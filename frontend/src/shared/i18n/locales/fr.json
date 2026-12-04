@@ -421,7 +421,7 @@
       },
       "reports": {
         "title": "Rapports prêts pour le régulateur",
-        "desc": "Générez par prestataire un rapport d'analyse d'écarts DORA téléchargeable au format Word (.docx) — mis en forme pour la revue et la soumission."
+        "desc": "Générez par prestataire un rapport d'analyse d'écarts DORA téléchargeable au format Word (.docx) — mis en forme pour la revue et l'audit."
       },
       "security": {
         "title": "Sécurité de niveau entreprise",
