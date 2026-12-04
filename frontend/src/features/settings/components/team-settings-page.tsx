@@ -273,10 +273,17 @@ function memberInitials(member: OrgMember): string {
 
 // ── Invite form schema ────────────────────────────────────────────────────────
 
+/** Sentinel value for the "All entities (group)" perimeter choice (no legal-entity scoping). */
+const SCOPE_ALL = '__all__';
+
 const DOMAIN_ROLE_VALUES = DOMAIN_ROLE_ORDER as [DomainRole, ...DomainRole[]];
 const inviteSchema = z.object({
   email: z.string().email('Enter a valid email address'),
   role: z.enum(DOMAIN_ROLE_VALUES),
+  // Perimeter the invitee joins on: SCOPE_ALL = org/group-wide, else a specific legal-entity id.
+  // Narrows every role provisioned on accept to that entity (mirrors the per-member picker).
+  // Default is applied via the form's defaultValues (kept required so input/output types match).
+  legalEntityId: z.string(),
 });
 type InviteFormData = z.infer<typeof inviteSchema>;
 
@@ -286,8 +293,6 @@ type InviteFormData = z.infer<typeof inviteSchema>;
 function assignmentKey(a: Pick<DomainRoleAssignment, 'role' | 'scopeType' | 'scopeId'>): string {
   return a.scopeType === 'legal_entity' ? `${a.role}@${a.scopeId}` : a.role;
 }
-
-const SCOPE_ALL = '__all__';
 
 function MemberRoleManager({
   member,
@@ -533,7 +538,7 @@ export function TeamSettingsPage() {
 
   const form = useForm<InviteFormData>({
     resolver: zodResolver(inviteSchema),
-    defaultValues: { email: '', role: 'analyst' },
+    defaultValues: { email: '', role: 'analyst', legalEntityId: SCOPE_ALL },
   });
 
   const inviteMutation = useMutation({
@@ -542,6 +547,8 @@ export function TeamSettingsPage() {
         email: data.email,
         role: tierForDomainRole(data.role),
         domainRole: data.role,
+        // SCOPE_ALL → org/group-wide (omit the field); otherwise scope the invitee to that entity.
+        legalEntityId: data.legalEntityId === SCOPE_ALL ? undefined : data.legalEntityId,
       }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['org-members'] });
@@ -806,6 +813,32 @@ export function TeamSettingsPage() {
                           {DOMAIN_ROLE_ORDER.map((r) => (
                             <SelectItem key={r} value={r}>
                               {t(DOMAIN_ROLE_CONFIG[r].labelKey)}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                {/* Perimeter — scope the invitee to one legal entity at invite time (else org-wide). */}
+                <FormField
+                  control={form.control}
+                  name="legalEntityId"
+                  render={({ field }) => (
+                    <FormItem className="w-full sm:w-56">
+                      <FormLabel className="sr-only">{t('settings.team.scope.label')}</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder={t('settings.team.scope.entityPlaceholder')} />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value={SCOPE_ALL}>{t('settings.team.scope.all')}</SelectItem>
+                          {legalEntities.map((e) => (
+                            <SelectItem key={e.id} value={e.id}>
+                              {e.name}
                             </SelectItem>
                           ))}
                         </SelectContent>

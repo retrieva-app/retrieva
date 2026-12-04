@@ -77,7 +77,16 @@ export const organizationsApi = {
     return response.data;
   },
 
-  invite: async (data: { email: string; role: string; domainRole?: DomainRole }) => {
+  /**
+   * Invite a member by email. Omit `legalEntityId` to join org/group-wide (all entities); pass it to
+   * scope the invitee to a single legal entity at invite time (every role they get is isolated to it).
+   */
+  invite: async (data: {
+    email: string;
+    role: string;
+    domainRole?: DomainRole;
+    legalEntityId?: string;
+  }) => {
     const response = await apiClient.post<ApiResponse<{ member: OrgMember }>>(
       '/organizations/invite',
       data
