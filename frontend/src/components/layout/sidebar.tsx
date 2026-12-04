@@ -8,7 +8,6 @@ import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { WorkspaceSwitcher } from './workspace-switcher';
 import { useUIStore } from '@/lib/stores/ui-store';
 import { useAuthStore } from '@/lib/stores/auth-store';
 import { usePermissions } from '@/lib/hooks/use-permissions';
@@ -106,15 +105,13 @@ export function Sidebar() {
         </Button>
       </div>
 
-      {/* ── Org label + workspace switcher ── */}
-      {expanded && (
-        <div className="px-4 pt-3 pb-3 border-b border-sidebar-border space-y-2">
-          {orgName && (
-            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-sidebar-foreground/70 truncate">
-              {orgName}
-            </p>
-          )}
-          <WorkspaceSwitcher />
+      {/* ── Org label ── (the per-vendor workspace switcher was retired: the product is org-wide;
+          vendor context now comes from the route — see useEffectiveWorkspace / the Vendors page) */}
+      {expanded && orgName && (
+        <div className="px-4 pt-3 pb-3 border-b border-sidebar-border">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-sidebar-foreground/70 truncate">
+            {orgName}
+          </p>
         </div>
       )}
 

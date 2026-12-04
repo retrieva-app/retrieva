@@ -40,15 +40,19 @@ interface WorkspaceAssessmentsCardProps {
   assessments: Assessment[];
   isLoading: boolean;
   isError: boolean;
+  workspaceId: string;
 }
 
 export function WorkspaceAssessmentsCard({
   assessments,
   isLoading,
   isError,
+  workspaceId,
 }: WorkspaceAssessmentsCardProps) {
   const { t } = useTranslation();
   const router = useRouter();
+  // This card is scoped to one vendor — launch new-assessment with that vendor in the route.
+  const newHref = `/assessments/new?workspaceId=${workspaceId}`;
 
   return (
     <Card>
@@ -56,7 +60,7 @@ export function WorkspaceAssessmentsCard({
         <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wide">
           {t('workspaces.assessmentsCard.title')}
         </CardTitle>
-        <Button size="sm" onClick={() => router.push('/assessments/new')}>
+        <Button size="sm" onClick={() => router.push(newHref)}>
           <Plus className="h-3.5 w-3.5 mr-1.5" />
           {t('assessments.newButton')}
         </Button>
@@ -123,7 +127,7 @@ export function WorkspaceAssessmentsCard({
           <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
             <ShieldCheck className="h-10 w-10 text-muted-foreground/40" />
             <p className="text-sm text-muted-foreground">{t('workspaces.assessmentsCard.noneYet')}</p>
-            <Button size="sm" variant="outline" onClick={() => router.push('/assessments/new')}>
+            <Button size="sm" variant="outline" onClick={() => router.push(newHref)}>
               <Plus className="h-3.5 w-3.5 mr-1.5" />
               {t('assessments.newButton')}
             </Button>

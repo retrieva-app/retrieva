@@ -57,8 +57,9 @@ export function AssessmentsPage() {
   const activeWorkspace = useActiveWorkspace();
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
+  // Org-wide list: no workspace filter — the backend scopes to every workspace the user is
+  // authorised for (the global switcher was retired; vendor context is route-driven elsewhere).
   const { data, isLoading, isError } = useAssessmentListQuery({
-    workspaceId: activeWorkspace?.id,
     limit: 50,
     refetchWhileProcessing: true,
   });
@@ -79,17 +80,11 @@ export function AssessmentsPage() {
     onError: () => toast.error(t('assessments.toast.downloadFailed')),
   });
 
-  if (!activeWorkspace) {
-    return (
-      <div className="flex h-full items-center justify-center">
-        <p className="text-muted-foreground">{t('assessments.selectWorkspace')}</p>
-      </div>
-    );
-  }
-
-  // Carry the vendor (workspace) context in the route so /assessments/new is driven by the route,
-  // not the global switcher (Phase 2 — the switcher is retired in Phase 3).
-  const newHref = `/assessments/new?workspaceId=${activeWorkspace.id}`;
+  // Carry the vendor (workspace) context into the route-driven new-assessment flow. With the global
+  // switcher gone there may be no pinned vendor — new-assessment then prompts for one.
+  const newHref = activeWorkspace
+    ? `/assessments/new?workspaceId=${activeWorkspace.id}`
+    : '/assessments/new';
 
   return (
     <div className="page-container mx-auto max-w-7xl">

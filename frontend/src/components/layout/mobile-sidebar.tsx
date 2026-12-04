@@ -8,7 +8,6 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { WorkspaceSwitcher } from './workspace-switcher';
 import { useUIStore } from '@/lib/stores/ui-store';
 import { usePermissions } from '@/lib/hooks/use-permissions';
 import {
@@ -64,10 +63,6 @@ export function MobileSidebar() {
             Retrieva
           </SheetTitle>
         </SheetHeader>
-
-        <div className="p-3">
-          <WorkspaceSwitcher />
-        </div>
 
         <ScrollArea className="flex-1 min-h-0 px-3">
           <nav className="flex flex-col gap-1 py-2">

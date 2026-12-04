@@ -68,8 +68,9 @@ export function QuestionnairesPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
+  // Org-wide list: no workspace filter — the backend scopes to every workspace the user is
+  // authorised for (the global switcher was retired; vendor context is route-driven elsewhere).
   const { data, isLoading, isError } = useQuestionnaireListQuery({
-    workspaceId: activeWorkspace?.id,
     limit: 50,
     refetchWhileActive: true,
   });
@@ -106,17 +107,11 @@ export function QuestionnairesPage() {
     });
   };
 
-  if (!activeWorkspace) {
-    return (
-      <div className="flex h-full items-center justify-center">
-        <p className="text-muted-foreground">{t('questionnaires.selectWorkspace')}</p>
-      </div>
-    );
-  }
-
-  // Carry the vendor (workspace) context in the route (Phase 2 — the global switcher is retired
-  // in Phase 3, so /questionnaires/new is driven by the route, not the switcher).
-  const newHref = `/questionnaires/new?workspaceId=${activeWorkspace.id}`;
+  // Carry the vendor (workspace) context into the route-driven new-questionnaire flow. With the
+  // global switcher gone there may be no pinned vendor — new-questionnaire then prompts for one.
+  const newHref = activeWorkspace
+    ? `/questionnaires/new?workspaceId=${activeWorkspace.id}`
+    : '/questionnaires/new';
 
   return (
     <div className="page-container mx-auto max-w-7xl">

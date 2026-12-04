@@ -176,6 +176,7 @@ export function WorkspaceOverviewPage({ params }: WorkspaceOverviewPageProps) {
         assessments={assessments}
         isLoading={isAssessmentsLoading}
         isError={isAssessmentsError}
+        workspaceId={id}
       />
     </div>
   );
