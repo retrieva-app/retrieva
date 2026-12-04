@@ -17,9 +17,12 @@ export function ConcentrationGraphHero({ className }: { className?: string }) {
   const pv = [
     { id: 'p1', x: 40, y: 150, label: 'OpenAI' },
     { id: 'p2', x: 170, y: 140, label: 'Datadog' },
-    { id: 'p3', x: 300, y: 150, label: 'Azure' },
+    { id: 'p3', x: 300, y: 150, label: 'Snowflake' },
   ];
-  const sub = { id: 's1', x: 185, y: 262, label: 'Azure infra' }; // shared substrate = SPOF
+  // shared substrate = SPOF: a cloud REGION the three providers all run on (OpenAI is hosted on Azure;
+  // Datadog + Snowflake also offer Azure deployments) — a real hidden nth-party concentration, and kept
+  // distinct from the named provider nodes so the "everything converges on ONE substrate" reads clearly.
+  const sub = { id: 's1', x: 185, y: 262, label: 'Azure — West EU' };
   const edges = [
     ['f1', 'p1'], ['f1', 'p2'], ['f2', 'p2'], ['f2', 'p3'],
     ['p1', 's1'], ['p2', 's1'], ['p3', 's1'], // everything converges → concentration
