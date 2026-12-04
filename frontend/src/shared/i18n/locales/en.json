@@ -109,7 +109,7 @@
       "title": "Create your organization",
       "subtitle": "Set up your company account to manage DORA compliance for all vendors",
       "orgName": "Organization name",
-      "orgNamePlaceholder": "HDI Global SE",
+      "orgNamePlaceholder": "Acme Financial Services SE",
       "industry": "Industry",
       "industryPlaceholder": "Select industry",
       "industries": {
@@ -122,6 +122,22 @@
       "country": "Country",
       "optional": "optional",
       "countryPlaceholder": "Germany",
+      "structure": {
+        "label": "Structure",
+        "single": "Single financial entity",
+        "singleHint": "One legal entity under this account.",
+        "group": "Group — multiple legal entities",
+        "groupHint": "Several legal entities (e.g. country subsidiaries) under one consolidated Register."
+      },
+      "entities": {
+        "label": "Group legal entities",
+        "hint": "Add each legal entity in your group — they roll up into one consolidated Register of Information.",
+        "namePlaceholder": "Entity name (e.g. Acme Insurance Belgium)",
+        "countryPlaceholder": "Country",
+        "add": "Add another entity",
+        "remove": "Remove",
+        "atLeastOne": "Add at least one legal entity for a group."
+      },
       "creating": "Creating organization...",
       "create": "Create organization",
       "toastSuccess": "{{name}} created! Welcome to Retrieva."

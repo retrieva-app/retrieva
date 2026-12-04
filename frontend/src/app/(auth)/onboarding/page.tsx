@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
-import { Loader2, Building2 } from 'lucide-react';
+import { Loader2, Building2, Network, Plus, Trash2, Check } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
@@ -28,6 +28,7 @@ import {
 } from '@/components/ui/select';
 import { useAuthStore } from '@/lib/stores/auth-store';
 import { organizationsApi } from '@/shared/api/organizations';
+import { arrangementsApi } from '@/features/arrangements/api/arrangements';
 import { getErrorMessage } from '@/shared/api';
 import { useAuthSession } from '@/lib/hooks';
 
@@ -38,6 +39,8 @@ const onboardingSchema = z.object({
 });
 
 type OnboardingFormData = z.infer<typeof onboardingSchema>;
+type Structure = 'single' | 'group';
+type EntityRow = { name: string; country: string };
 
 export default function OnboardingPage() {
   const { t } = useTranslation();
@@ -45,6 +48,11 @@ export default function OnboardingPage() {
   const { user, isAuthenticated, isInitialized } = useAuthStore();
   const { syncCurrentUser } = useAuthSession();
   const [error, setError] = useState<string | null>(null);
+  const [structure, setStructure] = useState<Structure>('single');
+  const [entities, setEntities] = useState<EntityRow[]>([
+    { name: '', country: '' },
+    { name: '', country: '' },
+  ]);
 
   // Redirect if not authenticated
   useEffect(() => {
@@ -59,17 +67,25 @@ export default function OnboardingPage() {
 
   const form = useForm<OnboardingFormData>({
     resolver: zodResolver(onboardingSchema),
-    defaultValues: {
-      name: '',
-      industry: 'other',
-      country: '',
-    },
+    defaultValues: { name: '', industry: 'other', country: '' },
   });
 
   const { isSubmitting } = form.formState;
 
+  const setEntity = (i: number, field: keyof EntityRow, value: string) =>
+    setEntities((rows) => rows.map((r, idx) => (idx === i ? { ...r, [field]: value } : r)));
+  const addEntity = () => setEntities((rows) => [...rows, { name: '', country: '' }]);
+  const removeEntity = (i: number) => setEntities((rows) => rows.filter((_, idx) => idx !== i));
+
   const onSubmit = async (data: OnboardingFormData) => {
     setError(null);
+    const groupRows = entities
+      .map((e) => ({ name: e.name.trim(), country: e.country.trim() }))
+      .filter((e) => e.name);
+    if (structure === 'group' && groupRows.length === 0) {
+      setError(t('auth.onboarding.entities.atLeastOne'));
+      return;
+    }
     try {
       await organizationsApi.create({
         name: data.name,
@@ -77,9 +93,16 @@ export default function OnboardingPage() {
         country: data.country || '',
       });
       await syncCurrentUser();
+      // Reflect the chosen shape as real legal entities (the DORA financial-entity dimension):
+      // a single entity, or each of the group's country entities — they roll up into one Register.
+      if (structure === 'single') {
+        await arrangementsApi.createLegalEntity({ name: data.name, country: data.country || undefined });
+      } else {
+        for (const e of groupRows) {
+          await arrangementsApi.createLegalEntity({ name: e.name, country: e.country || undefined });
+        }
+      }
       toast.success(t('auth.onboarding.toastSuccess', { name: data.name }));
-      // Land on the Command Center — its zero-data band guides the first-run flow (import vendors →
-      // upload documents → assess), instead of dropping into an empty, workspace-less Gap Analysis.
       router.push('/overview');
     } catch (err) {
       setError(getErrorMessage(err));
@@ -89,6 +112,11 @@ export default function OnboardingPage() {
   if (!isInitialized || !isAuthenticated) {
     return null;
   }
+
+  const STRUCTURES: { value: Structure; icon: React.ReactNode }[] = [
+    { value: 'single', icon: <Building2 className="h-5 w-5" /> },
+    { value: 'group', icon: <Network className="h-5 w-5" /> },
+  ];
 
   return (
     <div className="space-y-6">
@@ -113,11 +141,7 @@ export default function OnboardingPage() {
               <FormItem>
                 <FormLabel>{t('auth.onboarding.orgName')}</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder={t('auth.onboarding.orgNamePlaceholder')}
-                    disabled={isSubmitting}
-                    {...field}
-                  />
+                  <Input placeholder={t('auth.onboarding.orgNamePlaceholder')} disabled={isSubmitting} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -130,11 +154,7 @@ export default function OnboardingPage() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>{t('auth.onboarding.industry')}</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                  disabled={isSubmitting}
-                >
+                <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isSubmitting}>
                   <FormControl>
                     <SelectTrigger>
                       <SelectValue placeholder={t('auth.onboarding.industryPlaceholder')} />
@@ -163,16 +183,86 @@ export default function OnboardingPage() {
                   <span className="text-muted-foreground">({t('auth.onboarding.optional')})</span>
                 </FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder={t('auth.onboarding.countryPlaceholder')}
-                    disabled={isSubmitting}
-                    {...field}
-                  />
+                  <Input placeholder={t('auth.onboarding.countryPlaceholder')} disabled={isSubmitting} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
+
+          {/* Structure — single entity vs a group of legal entities (the DORA financial-entity dimension) */}
+          <div className="space-y-2">
+            <FormLabel>{t('auth.onboarding.structure.label')}</FormLabel>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {STRUCTURES.map((s) => {
+                const selected = structure === s.value;
+                return (
+                  <button
+                    type="button"
+                    key={s.value}
+                    onClick={() => setStructure(s.value)}
+                    disabled={isSubmitting}
+                    className={`text-left rounded-lg border p-3 transition-colors ${
+                      selected ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/40'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-primary">{s.icon}</span>
+                      {selected && <Check className="h-4 w-4 text-primary" />}
+                    </div>
+                    <div className="text-sm font-medium">{t(`auth.onboarding.structure.${s.value}`)}</div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      {t(`auth.onboarding.structure.${s.value}Hint`)}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Group entities list */}
+          {structure === 'group' && (
+            <div className="space-y-3 rounded-lg border border-border p-4">
+              <div>
+                <FormLabel>{t('auth.onboarding.entities.label')}</FormLabel>
+                <p className="text-xs text-muted-foreground mt-0.5">{t('auth.onboarding.entities.hint')}</p>
+              </div>
+              <div className="space-y-2">
+                {entities.map((e, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <Input
+                      placeholder={t('auth.onboarding.entities.namePlaceholder')}
+                      value={e.name}
+                      onChange={(ev) => setEntity(i, 'name', ev.target.value)}
+                      disabled={isSubmitting}
+                      className="flex-1"
+                    />
+                    <Input
+                      placeholder={t('auth.onboarding.entities.countryPlaceholder')}
+                      value={e.country}
+                      onChange={(ev) => setEntity(i, 'country', ev.target.value)}
+                      disabled={isSubmitting}
+                      className="w-28 sm:w-32"
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => removeEntity(i)}
+                      disabled={isSubmitting || entities.length <= 1}
+                      aria-label={t('auth.onboarding.entities.remove')}
+                    >
+                      <Trash2 className="h-4 w-4 text-muted-foreground" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+              <Button type="button" variant="outline" size="sm" onClick={addEntity} disabled={isSubmitting} className="gap-1.5">
+                <Plus className="h-4 w-4" />
+                {t('auth.onboarding.entities.add')}
+              </Button>
+            </div>
+          )}
 
           <Button type="submit" className="w-full" disabled={isSubmitting}>
             {isSubmitting ? (

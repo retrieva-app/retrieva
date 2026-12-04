@@ -109,7 +109,7 @@
       "title": "Créez votre organisation",
       "subtitle": "Configurez le compte de votre entreprise pour gérer la conformité DORA de tous vos prestataires",
       "orgName": "Nom de l'organisation",
-      "orgNamePlaceholder": "HDI Global SE",
+      "orgNamePlaceholder": "Acme Financial Services SE",
       "industry": "Secteur",
       "industryPlaceholder": "Sélectionnez un secteur",
       "industries": {
@@ -122,6 +122,22 @@
       "country": "Pays",
       "optional": "facultatif",
       "countryPlaceholder": "Allemagne",
+      "structure": {
+        "label": "Structure",
+        "single": "Entité financière unique",
+        "singleHint": "Une seule entité juridique sous ce compte.",
+        "group": "Groupe — plusieurs entités juridiques",
+        "groupHint": "Plusieurs entités juridiques (ex. filiales par pays) sous un registre consolidé."
+      },
+      "entities": {
+        "label": "Entités juridiques du groupe",
+        "hint": "Ajoutez chaque entité juridique du groupe — elles se consolident dans un seul registre d'information.",
+        "namePlaceholder": "Nom de l'entité (ex. Acme Insurance Belgium)",
+        "countryPlaceholder": "Pays",
+        "add": "Ajouter une entité",
+        "remove": "Retirer",
+        "atLeastOne": "Ajoutez au moins une entité juridique pour un groupe."
+      },
       "creating": "Création de l'organisation…",
       "create": "Créer l'organisation",
       "toastSuccess": "{{name}} créée ! Bienvenue sur Retrieva."
