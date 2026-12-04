@@ -390,7 +390,7 @@
       "c": {
         "tag": "C · Ongoing & exit",
         "title": "Keep it compliant, plan the exit",
-        "desc": "Continuous surveillance watches provider incidents and CVEs, a material change reopens the assessment automatically, and every critical-or-important provider gets a tested exit blueprint."
+        "desc": "Continuous surveillance watches provider incidents and CVEs, a material change reopens the assessment automatically, and every critical-or-important provider gets a documented exit blueprint."
       }
     },
     "featuresHeading": "Every DORA capability — run by the agents, supervised by you",
@@ -482,7 +482,7 @@
       },
       "export": {
         "title": "Outcomes delivered",
-        "desc": "An audit-ready Register of Information, DORA-compliant contracts and tested exit strategies — defensible in a regulator review."
+        "desc": "An audit-ready Register of Information, Art. 30 contract amendments and documented exit strategies — defensible in a regulator review."
       }
     },
     "problem": {
@@ -621,7 +621,7 @@
       },
       "exit": {
         "title": "Dynamic exit strategy",
-        "desc": "Drafts tested exit blueprints (DORA Art. 28(8)) for every critical-or-important function — the documented plan to switch providers without disruption."
+        "desc": "Drafts documented exit blueprints (DORA Art. 28(8)) for every critical-or-important function — the plan to switch providers without disruption."
       },
       "surveillance": {
         "title": "Continuous CTPP surveillance",
@@ -1571,7 +1571,7 @@
       },
       "exit": {
         "name": "Exit strategy",
-        "desc": "Drafts tested exit blueprints (DORA Art. 28(8)) for critical-or-important functions."
+        "desc": "Drafts documented exit blueprints (DORA Art. 28(8)) for critical-or-important functions."
       },
       "score": {
         "name": "DORA score engine",

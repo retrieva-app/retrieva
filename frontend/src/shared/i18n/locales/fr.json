@@ -390,7 +390,7 @@
       "c": {
         "tag": "C · Suivi & sortie",
         "title": "Rester conforme, préparer la sortie",
-        "desc": "La surveillance continue suit incidents et CVE des prestataires, un changement significatif rouvre automatiquement l’évaluation, et chaque prestataire critique-ou-important obtient un plan de sortie testé."
+        "desc": "La surveillance continue suit incidents et CVE des prestataires, un changement significatif rouvre automatiquement l’évaluation, et chaque prestataire critique-ou-important obtient un plan de sortie documenté."
       }
     },
     "featuresHeading": "Chaque capacité DORA — pilotée par les agents, supervisée par vous",
@@ -482,7 +482,7 @@
       },
       "export": {
         "title": "Des résultats livrés",
-        "desc": "Un registre d’information prêt pour l’audit, des contrats conformes à DORA et des stratégies de sortie testées — défendables lors d’un contrôle."
+        "desc": "Un registre d’information prêt pour l’audit, des amendements de contrat Art. 30 et des stratégies de sortie documentées — défendables lors d’un contrôle."
       }
     },
     "problem": {
@@ -621,7 +621,7 @@
       },
       "exit": {
         "title": "Stratégie de sortie dynamique",
-        "desc": "Rédige des plans de sortie testés (DORA Art. 28(8)) pour chaque fonction critique ou importante — le plan documenté pour changer de prestataire sans rupture."
+        "desc": "Rédige des plans de sortie documentés (DORA Art. 28(8)) pour chaque fonction critique ou importante — le plan pour changer de prestataire sans rupture."
       },
       "surveillance": {
         "title": "Surveillance TIC critiques continue",
@@ -1571,7 +1571,7 @@
       },
       "exit": {
         "name": "Stratégie de sortie",
-        "desc": "Rédige des plans de sortie testés (DORA Art. 28(8)) pour les fonctions critiques ou importantes."
+        "desc": "Rédige des plans de sortie documentés (DORA Art. 28(8)) pour les fonctions critiques ou importantes."
       },
       "score": {
         "name": "Moteur de score DORA",
