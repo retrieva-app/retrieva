@@ -987,7 +987,35 @@
         "deleted": "Conversation supprimée",
         "deleteFailed": "Échec de la suppression de la conversation",
         "bulkDeleted": "{{count}} conversations supprimées",
-        "bulkDeleteFailed": "Échec de la suppression des conversations"
+        "bulkDeleteFailed": "Échec de la suppression des conversations",
+        "pinFailed": "Échec de la mise à jour de l'épingle"
+      },
+      "searchPlaceholder": "Rechercher des conversations",
+      "orgWide": "Organisation",
+      "vendor": "Prestataire",
+      "pin": "Épingler",
+      "unpin": "Désépingler",
+      "pinnedShort": "Épinglées",
+      "emptyDrafts_one": "{{count}} brouillon vide",
+      "emptyDrafts_other": "{{count}} brouillons vides",
+      "clearDrafts": "Effacer",
+      "noResults": "Aucune conversation ne correspond à « {{query}} »",
+      "allEmpty": "Aucune conversation avec des messages pour l'instant",
+      "groups": {
+        "today": "Aujourd'hui",
+        "yesterday": "Hier",
+        "week": "7 derniers jours",
+        "older": "Plus ancien"
+      },
+      "time": {
+        "now": "à l'instant",
+        "yesterday": "Hier",
+        "minutesAgo_one": "il y a {{count}} minute",
+        "minutesAgo_other": "il y a {{count}} minutes",
+        "hoursAgo_one": "il y a {{count}} heure",
+        "hoursAgo_other": "il y a {{count}} heures",
+        "daysAgo_one": "il y a {{count}} jour",
+        "daysAgo_other": "il y a {{count}} jours"
       }
     },
     "ui": {

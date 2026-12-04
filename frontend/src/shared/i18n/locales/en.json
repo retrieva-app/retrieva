@@ -987,7 +987,35 @@
         "deleted": "Conversation deleted",
         "deleteFailed": "Failed to delete conversation",
         "bulkDeleted": "{{count}} conversations deleted",
-        "bulkDeleteFailed": "Failed to delete conversations"
+        "bulkDeleteFailed": "Failed to delete conversations",
+        "pinFailed": "Failed to update pin"
+      },
+      "searchPlaceholder": "Search conversations",
+      "orgWide": "Org-wide",
+      "vendor": "Vendor",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinnedShort": "Pinned",
+      "emptyDrafts_one": "{{count}} empty draft",
+      "emptyDrafts_other": "{{count}} empty drafts",
+      "clearDrafts": "Clear",
+      "noResults": "No conversations match “{{query}}”",
+      "allEmpty": "No conversations with messages yet",
+      "groups": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "week": "Previous 7 days",
+        "older": "Older"
+      },
+      "time": {
+        "now": "just now",
+        "yesterday": "Yesterday",
+        "minutesAgo_one": "{{count}} minute ago",
+        "minutesAgo_other": "{{count}} minutes ago",
+        "hoursAgo_one": "{{count}} hour ago",
+        "hoursAgo_other": "{{count}} hours ago",
+        "daysAgo_one": "{{count}} day ago",
+        "daysAgo_other": "{{count}} days ago"
       }
     },
     "ui": {
