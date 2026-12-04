@@ -957,6 +957,10 @@
       "q3": "Quelles réévaluations sont en retard ?",
       "q4": "Que doit contenir un contrat au titre de l'article 30 de DORA ?"
     },
+    "scope": {
+      "scopedTo": "Limité à {{name}}",
+      "clear": "Retirer le filtre fournisseur"
+    },
     "list": {
       "title": "Conversations",
       "subtitle": "Consultez et gérez votre historique de conversations",
@@ -1256,6 +1260,7 @@
     "title": "Fournisseurs",
     "subtitle": "Gérez vos fournisseurs TIC tiers et la conformité DORA",
     "newVendor": "Nouveau fournisseur",
+    "askAi": "Interroger l'IA sur ce fournisseur",
     "team": "Équipe",
     "empty": {
       "heading": "Aucun fournisseur pour le moment",

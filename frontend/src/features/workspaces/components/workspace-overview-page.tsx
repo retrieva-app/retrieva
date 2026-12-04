@@ -4,7 +4,7 @@ import { use } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
-import { AlertTriangle, ArrowLeft, Building2, Calendar, Globe, Loader2 } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Building2, Calendar, Globe, Loader2, Sparkles } from 'lucide-react';
 
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
@@ -85,12 +85,21 @@ export function WorkspaceOverviewPage({ params }: WorkspaceOverviewPageProps) {
 
   return (
     <div className="p-6 max-w-5xl mx-auto">
-      <Link href="/workspaces">
-        <Button variant="ghost" size="sm" className="mb-4">
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          {t('workspaces.overview.back')}
-        </Button>
-      </Link>
+      <div className="mb-4 flex items-center justify-between">
+        <Link href="/workspaces">
+          <Button variant="ghost" size="sm">
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            {t('workspaces.overview.back')}
+          </Button>
+        </Link>
+        {/* Scope the org-wide DORA copilot to THIS vendor (route-driven, Step 2). */}
+        <Link href={`/chat?workspaceId=${id}`}>
+          <Button variant="outline" size="sm">
+            <Sparkles className="h-4 w-4 mr-2" />
+            {t('workspaces.askAi')}
+          </Button>
+        </Link>
+      </div>
 
       <WorkspaceHeader workspace={workspace} workspaceId={id} isOwner={isOwner} />
 

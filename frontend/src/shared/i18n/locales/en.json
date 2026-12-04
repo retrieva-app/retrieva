@@ -957,6 +957,10 @@
       "q3": "What reassessments are overdue?",
       "q4": "What must a DORA Article 30 contract include?"
     },
+    "scope": {
+      "scopedTo": "Scoped to {{name}}",
+      "clear": "Clear vendor scope"
+    },
     "list": {
       "title": "Conversations",
       "subtitle": "View and manage your chat history",
@@ -1256,6 +1260,7 @@
     "title": "Vendors",
     "subtitle": "Manage your third-party ICT vendors and DORA compliance",
     "newVendor": "New Vendor",
+    "askAi": "Ask AI about this vendor",
     "team": "Team",
     "empty": {
       "heading": "No vendors yet",
