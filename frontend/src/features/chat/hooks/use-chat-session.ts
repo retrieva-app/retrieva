@@ -103,18 +103,16 @@ function dispatchSend(question: string, deps: SendDispatchDeps): void {
     return;
   }
 
-  if (!activeWorkspace) {
-    toast.error('Please select a workspace');
-    return;
-  }
-
+  // Org-wide DORA Copilot (Phase 1): a workspace is NO LONGER required. When one
+  // is active (e.g. launched from a vendor page) it is passed through as context;
+  // otherwise the copilot answers org-wide (workspaceId = null).
   if (!conversation) {
     setPendingQuestion(question);
     createConversationMutation.mutate(question);
     return;
   }
 
-  sendWithConversation(question, conversation.id, activeWorkspace.id);
+  sendWithConversation(question, conversation.id, activeWorkspace?.id ?? null);
 }
 
 interface UseChatSessionOptions {
@@ -133,12 +131,11 @@ function useCreateConversationMutation(opts: {
   const { activeWorkspace, pendingQuestion, setPendingQuestion, onConversationCreated } = opts;
   return useMutation({
     mutationFn: async (question: string) => {
-      if (!activeWorkspace) {
-        throw new Error('No workspace selected');
-      }
-
+      // Org-wide DORA Copilot (Phase 1): workspace is optional. When present the
+      // conversation is pinned to it (contextual); when absent it is created
+      // workspace-less and the copilot answers org-wide.
       const response = await conversationsApi.create({
-        workspaceId: activeWorkspace.id,
+        workspaceId: activeWorkspace?.id,
         title: question.slice(0, 50) + (question.length > 50 ? '...' : ''),
       });
       return response.data?.conversation;

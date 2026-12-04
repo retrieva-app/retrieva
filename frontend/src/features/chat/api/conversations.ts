@@ -7,7 +7,9 @@ import type {
 
 export interface CreateConversationData {
   title?: string;
-  workspaceId: string;
+  // Org-wide DORA Copilot (Phase 1): optional — omitted creates a workspace-less
+  // conversation that the copilot answers org-wide; present pins it to a workspace.
+  workspaceId?: string;
 }
 
 export interface AskQuestionData {

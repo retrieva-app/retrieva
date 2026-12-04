@@ -5,16 +5,18 @@ import { useTranslation } from 'react-i18next';
 import { Loader2, MessageSquarePlus } from 'lucide-react';
 
 import { ChatInterface } from '@/components/chat';
-import { useActiveWorkspace, useWorkspaceListQuery } from '@/lib/hooks';
+import { useWorkspaceListQuery } from '@/lib/hooks';
 import type { Conversation } from '@/types';
 
 // /chat — blank new conversation page.
+// Org-wide DORA Copilot (Phase 1): usable WITHOUT an active workspace — it answers
+// over the org's documents + the DORA KB. A workspace, when active, is passed as
+// context by the chat session but is no longer required to start a conversation.
 // ChatInterface creates the conversation on first send, then onConversationCreated
 // redirects the user to /conversations/<id> so the URL reflects the saved session.
 export function NewChatPage() {
   const { t } = useTranslation();
   const router = useRouter();
-  const activeWorkspace = useActiveWorkspace();
   const { isLoading: workspacesLoading } = useWorkspaceListQuery();
 
   const handleConversationCreated = (conversation: Conversation) => {
@@ -25,14 +27,6 @@ export function NewChatPage() {
     return (
       <div className="flex h-full items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
-
-  if (!activeWorkspace) {
-    return (
-      <div className="flex h-full items-center justify-center">
-        <p className="text-muted-foreground">{t('chat.selectWorkspaceStart')}</p>
       </div>
     );
   }

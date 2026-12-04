@@ -68,9 +68,11 @@ function computePermissions(
     isWorkspaceViewer: role === 'viewer',
     hasWorkspaceAccess: hasAccess,
 
-    // Permission checks - owners and members can query by default
-    canQuery: grant(ownerOrMember, permissions?.canQuery),
-    canViewSources: grant(ownerOrMember, permissions?.canViewSources),
+    // Permission checks — the DORA Copilot is org-wide (no pinned workspace), so any authenticated
+    // org member may query it (what they actually retrieve is entity-isolated server-side). The
+    // workspace-membership grant still applies for a contextual, workspace-scoped chat.
+    canQuery: grant(ownerOrMember, permissions?.canQuery) || isAuthenticated,
+    canViewSources: grant(ownerOrMember, permissions?.canViewSources) || isAuthenticated,
     canInvite: grant(isOwner, permissions?.canInvite),
 
     // Compound checks

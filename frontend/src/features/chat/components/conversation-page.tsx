@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { ChatInterface } from '@/components/chat';
 import { Button } from '@/components/ui/button';
 import { conversationsApi } from '@/shared/api';
-import { useActiveWorkspace, useWorkspaceListQuery } from '@/lib/hooks';
+import { useWorkspaceListQuery } from '@/lib/hooks';
 import type { Conversation, Message } from '@/types';
 
 interface ConversationPageProps {
@@ -74,8 +74,7 @@ function toMessage(message: RawMessage, conversationId: string): Message {
 export function ConversationPage({ params }: ConversationPageProps) {
   const { t } = useTranslation();
   const { id } = use(params);
-  const activeWorkspace = useActiveWorkspace();
-  const { data: workspaces = [], isLoading: workspacesLoading } = useWorkspaceListQuery();
+  const { isLoading: workspacesLoading } = useWorkspaceListQuery();
 
   const { data, isLoading, error } = useQuery({
     queryKey: ['conversation', id],
@@ -94,7 +93,9 @@ export function ConversationPage({ params }: ConversationPageProps) {
     enabled: !!id,
   });
 
-  if (workspacesLoading || (workspaces.length === 0 && !activeWorkspace) || isLoading) {
+  // Org-wide DORA Copilot (Phase 1): a conversation renders even without an active
+  // workspace (workspace-less, org-wide chat). Only wait on the actual data loads.
+  if (workspacesLoading || isLoading) {
     return (
       <div className="flex h-full items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
