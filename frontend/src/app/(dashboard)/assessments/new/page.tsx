@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -32,7 +32,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { FileUploadZone } from '@/components/assessment/FileUploadZone';
 import { assessmentsApi } from '@/features/assessments/api/assessments';
-import { useActiveWorkspace } from '@/lib/hooks';
+import { useEffectiveWorkspace } from '@/lib/hooks';
 import { getErrorMessage } from '@/shared/api';
 
 const schema = z.object({
@@ -103,12 +103,21 @@ function frameworkLabels(framework: Framework) {
   };
 }
 
-export default function NewAssessmentPage() {
+function NewAssessmentPageContent() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
-  const activeWorkspace = useActiveWorkspace();
+  const searchParams = useSearchParams();
+  // Vendor context comes from the ROUTE: the workspace (vendor) and framework the user navigated
+  // from (e.g. a vendor/assessment detail), falling back to the active workspace while the global
+  // switcher still exists (Phase 3 removes it).
+  const routeWorkspaceId = searchParams.get('workspaceId');
+  const routeFramework = searchParams.get('framework');
+  const { workspaceId, name: workspaceName, isLoading: workspaceLoading } =
+    useEffectiveWorkspace(routeWorkspaceId);
   const [files, setFiles] = useState<FileWithId[]>([]);
-  const [framework, setFramework] = useState<'DORA' | 'CONTRACT_A30'>('DORA');
+  const [framework, setFramework] = useState<'DORA' | 'CONTRACT_A30'>(
+    routeFramework === 'CONTRACT_A30' ? 'CONTRACT_A30' : 'DORA'
+  );
   const [nameIsAuto, setNameIsAuto] = useState(true);
 
   const form = useForm<FormValues>({
@@ -128,12 +137,12 @@ export default function NewAssessmentPage() {
       t('assessments.form.vendorFallback'),
     );
 
-  // Seed vendorName (and auto name) once the workspace is available
+  // Seed vendorName (and auto name) from the effective workspace (route or active) once resolved.
   useEffect(() => {
-    if (!activeWorkspace?.name) return;
-    form.setValue('vendorName', activeWorkspace.name);
+    if (!workspaceName) return;
+    form.setValue('vendorName', workspaceName);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeWorkspace?.name]);
+  }, [workspaceName]);
 
   // Auto-regenerate assessment name whenever vendor or framework changes
   useEffect(() => {
@@ -149,7 +158,7 @@ export default function NewAssessmentPage() {
       formData.append('name', values.name);
       formData.append('vendorName', values.vendorName);
       formData.append('framework', framework);
-      if (activeWorkspace?.id) formData.append('workspaceId', activeWorkspace.id);
+      if (workspaceId) formData.append('workspaceId', workspaceId);
       files.forEach((file) => formData.append('files', file));
       // Categories aligned to files by order (issue #395).
       formData.append('categories', JSON.stringify(files.map((f) => f.category ?? 'other')));
@@ -165,7 +174,15 @@ export default function NewAssessmentPage() {
     },
   });
 
-  if (!activeWorkspace) {
+  if (workspaceLoading) {
+    return (
+      <div className="flex h-full items-center justify-center">
+        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  if (!workspaceId) {
     return (
       <div className="flex h-full items-center justify-center">
         <p className="text-muted-foreground">{t('assessments.form.selectWorkspace')}</p>
@@ -387,5 +404,19 @@ export default function NewAssessmentPage() {
         </form>
       </Form>
     </div>
+  );
+}
+
+export default function NewAssessmentPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex h-full items-center justify-center">
+          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+        </div>
+      }
+    >
+      <NewAssessmentPageContent />
+    </Suspense>
   );
 }

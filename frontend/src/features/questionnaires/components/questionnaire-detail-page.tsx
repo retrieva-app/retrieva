@@ -261,8 +261,10 @@ function RiskDecisionPanel({ q }: { q: VendorQuestionnaire }) {
   type Decision = 'proceed' | 'conditional' | 'reject';
   const decision: Decision = score >= 70 ? 'proceed' : score >= 40 ? 'conditional' : 'reject';
 
-  const reviewContract = { label: t('questionnaireDetail.decision.actions.reviewContract'), icon: FileText, href: '/assessments/new?framework=CONTRACT_A30' };
-  const runGapAnalysis = { label: t('questionnaireDetail.decision.actions.runGapAnalysis'), icon: FileSearch, href: '/assessments/new' };
+  // Carry the vendor (workspace) context into the assessment flow via the route (Phase 2).
+  const wsParam = `workspaceId=${q.workspaceId}`;
+  const reviewContract = { label: t('questionnaireDetail.decision.actions.reviewContract'), icon: FileText, href: `/assessments/new?framework=CONTRACT_A30&${wsParam}` };
+  const runGapAnalysis = { label: t('questionnaireDetail.decision.actions.runGapAnalysis'), icon: FileSearch, href: `/assessments/new?${wsParam}` };
 
   const config = {
     proceed: {

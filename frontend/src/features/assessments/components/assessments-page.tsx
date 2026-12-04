@@ -87,13 +87,17 @@ export function AssessmentsPage() {
     );
   }
 
+  // Carry the vendor (workspace) context in the route so /assessments/new is driven by the route,
+  // not the global switcher (Phase 2 — the switcher is retired in Phase 3).
+  const newHref = `/assessments/new?workspaceId=${activeWorkspace.id}`;
+
   return (
     <div className="page-container mx-auto max-w-7xl">
       <PageHeader
         title={t('assessments.title')}
         description={t('assessments.subtitle')}
         actions={
-          <Button onClick={() => router.push('/assessments/new')}>
+          <Button onClick={() => router.push(newHref)}>
             <Plus className="h-4 w-4 mr-2" />
             {t('assessments.newButton')}
           </Button>
@@ -117,7 +121,7 @@ export function AssessmentsPage() {
           heading={t('assessments.empty.heading')}
           description={t('assessments.empty.description')}
           cta={t('assessments.empty.cta')}
-          onAction={() => router.push('/assessments/new')}
+          onAction={() => router.push(newHref)}
           hint={t('assessments.empty.hint')}
         />
       ) : (

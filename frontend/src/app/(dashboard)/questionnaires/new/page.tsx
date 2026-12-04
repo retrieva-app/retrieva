@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -23,7 +23,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { questionnairesApi } from '@/features/questionnaires/api/questionnaires';
-import { useActiveWorkspace } from '@/lib/hooks';
+import { useEffectiveWorkspace } from '@/lib/hooks';
 import { getErrorMessage } from '@/shared/api';
 
 const schema = z.object({
@@ -34,10 +34,14 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
-export default function NewQuestionnairePage() {
+function NewQuestionnairePageContent() {
   const { t } = useTranslation();
   const router = useRouter();
-  const activeWorkspace = useActiveWorkspace();
+  const searchParams = useSearchParams();
+  // Vendor context from the ROUTE (?workspaceId=), falling back to the active workspace while the
+  // global switcher still exists (Phase 3 removes it).
+  const routeWorkspaceId = searchParams.get('workspaceId');
+  const { workspaceId, isLoading: workspaceLoading } = useEffectiveWorkspace(routeWorkspaceId);
   const [step, setStep] = useState<'form' | 'sending'>('form');
 
   const form = useForm<FormValues>({
@@ -47,7 +51,7 @@ export default function NewQuestionnairePage() {
 
   const createAndSendMutation = useMutation({
     mutationFn: async (values: FormValues) => {
-      if (!activeWorkspace?.id) throw new Error('No active workspace selected');
+      if (!workspaceId) throw new Error('No workspace in context');
       setStep('sending');
 
       // Step 1: Create questionnaire
@@ -55,7 +59,7 @@ export default function NewQuestionnairePage() {
         vendorName: values.vendorName,
         vendorEmail: values.vendorEmail,
         vendorContactName: values.vendorContactName || undefined,
-        workspaceId: activeWorkspace.id,
+        workspaceId,
       });
 
       const questionnaireId = createRes.data?.questionnaire?._id;
@@ -80,7 +84,15 @@ export default function NewQuestionnairePage() {
     },
   });
 
-  if (!activeWorkspace) {
+  if (workspaceLoading) {
+    return (
+      <div className="flex h-full items-center justify-center">
+        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  if (!workspaceId) {
     return (
       <div className="flex h-full items-center justify-center">
         <p className="text-muted-foreground">{t('questionnaires.selectWorkspace')}</p>
@@ -210,5 +222,19 @@ export default function NewQuestionnairePage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export default function NewQuestionnairePage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex h-full items-center justify-center">
+          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+        </div>
+      }
+    >
+      <NewQuestionnairePageContent />
+    </Suspense>
   );
 }

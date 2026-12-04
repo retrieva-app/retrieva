@@ -114,6 +114,10 @@ export function QuestionnairesPage() {
     );
   }
 
+  // Carry the vendor (workspace) context in the route (Phase 2 — the global switcher is retired
+  // in Phase 3, so /questionnaires/new is driven by the route, not the switcher).
+  const newHref = `/questionnaires/new?workspaceId=${activeWorkspace.id}`;
+
   return (
     <div className="page-container mx-auto max-w-7xl">
       <PageHeader
@@ -134,7 +138,7 @@ export function QuestionnairesPage() {
               )}
               {t('questionnaires.exportRoi')}
             </Button>
-            <Button onClick={() => router.push('/questionnaires/new')}>
+            <Button onClick={() => router.push(newHref)}>
               <Plus className="h-4 w-4 mr-2" />
               {t('questionnaires.send')}
             </Button>
@@ -159,7 +163,7 @@ export function QuestionnairesPage() {
           heading={t('questionnaires.empty.heading')}
           description={t('questionnaires.empty.description')}
           cta={t('questionnaires.empty.cta')}
-          onAction={() => router.push('/questionnaires/new')}
+          onAction={() => router.push(newHref)}
           hint={t('questionnaires.empty.hint')}
         />
       ) : (

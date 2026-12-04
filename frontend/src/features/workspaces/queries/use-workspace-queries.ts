@@ -64,6 +64,27 @@ export function useActiveWorkspace(): WorkspaceWithMembership | null {
   }, [workspaces, activeWorkspaceId]);
 }
 
+/**
+ * Resolve the workspace a create-flow should act on. The workspace named in the ROUTE
+ * (`?workspaceId=`) takes precedence over the globally-selected active workspace — the global
+ * switcher is being retired, so the route is the source of truth (vendor context comes from where
+ * the user navigated, e.g. a vendor/assessment detail). Falls back to the active workspace while the
+ * switcher still exists (transitional). `isLoading` covers the by-id fetch when a route id is given.
+ */
+export function useEffectiveWorkspace(routeWorkspaceId?: string | null): {
+  workspaceId: string | null;
+  name: string | null;
+  isLoading: boolean;
+} {
+  const active = useActiveWorkspace();
+  const routed = useWorkspaceQuery(routeWorkspaceId);
+
+  if (routeWorkspaceId) {
+    return { workspaceId: routeWorkspaceId, name: routed.data?.name ?? null, isLoading: routed.isLoading };
+  }
+  return { workspaceId: active?.id ?? null, name: active?.name ?? null, isLoading: false };
+}
+
 export function useWorkspaceRole() {
   const workspace = useActiveWorkspace();
   return workspace?.membership.role ?? null;

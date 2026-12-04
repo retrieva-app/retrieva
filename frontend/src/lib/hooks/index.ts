@@ -9,6 +9,7 @@ export {
   useWorkspaceListQuery,
   useWorkspaceQuery,
   useActiveWorkspace,
+  useEffectiveWorkspace,
   useWorkspaceRole,
   useWorkspacePermissions,
 } from '@/features/workspaces/queries/use-workspace-queries';

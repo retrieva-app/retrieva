@@ -274,7 +274,7 @@ function NextStepsPanel({ assessment }: { assessment: Assessment }) {
             </Button>
           )}
           {!contractOk && (
-            <Button size="sm" variant="outline" onClick={() => router.push('/assessments/new')}>
+            <Button size="sm" variant="outline" onClick={() => router.push(assessmentsNewHref(wsId))}>
               <FileSearch className="h-4 w-4 mr-1.5" />
               {t('assessments.detail.nextSteps.rerunRevised')}
             </Button>
