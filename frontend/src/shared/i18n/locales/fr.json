@@ -947,15 +947,15 @@
       "backAria": "Retour aux conversations"
     },
     "empty": {
-      "welcome": "Bienvenue dans {{name}}",
-      "start": "Démarrer une conversation",
-      "subtitle": "Posez des questions sur votre base de connaissances et obtenez des réponses assistées par IA avec citations des sources.",
-      "readOnly": "Vous disposez d'un accès en lecture seule. Contactez le propriétaire de l'espace de travail pour obtenir les droits d'interrogation.",
+      "welcome": "Limité à {{name}}",
+      "start": "Interrogez votre risque tiers DORA",
+      "subtitle": "Fondé sur DORA (UE 2022/2554), vos documents fournisseurs et votre registre d'information en direct.",
+      "readOnly": "Vous disposez d'un accès en lecture seule. Contactez un administrateur pour obtenir les droits d'interrogation.",
       "tryAsking": "Essayez de demander :",
-      "q1": "Comment fonctionne l'authentification ?",
-      "q2": "Quelles sont les principales fonctionnalités ?",
-      "q3": "Résume la documentation",
-      "q4": "Comment démarrer ?"
+      "q1": "Combien d'accords tiers TIC avons-nous ?",
+      "q2": "Quels prestataires présentent un risque de concentration ?",
+      "q3": "Quelles réévaluations sont en retard ?",
+      "q4": "Que doit contenir un contrat au titre de l'article 30 de DORA ?"
     },
     "list": {
       "title": "Conversations",

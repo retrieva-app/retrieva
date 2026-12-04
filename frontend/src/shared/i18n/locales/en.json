@@ -947,15 +947,15 @@
       "backAria": "Back to conversations"
     },
     "empty": {
-      "welcome": "Welcome to {{name}}",
-      "start": "Start a Conversation",
-      "subtitle": "Ask questions about your knowledge base and get AI-powered answers with source citations.",
-      "readOnly": "You have read-only access. Contact the workspace owner for query permissions.",
+      "welcome": "Scoped to {{name}}",
+      "start": "Ask about your DORA third-party risk",
+      "subtitle": "Grounded in DORA (EU 2022/2554), your vendor documents, and your live register of information.",
+      "readOnly": "You have read-only access. Contact an admin for query permissions.",
       "tryAsking": "Try asking:",
-      "q1": "How does authentication work?",
-      "q2": "What are the main features?",
-      "q3": "Summarize the documentation",
-      "q4": "How do I get started?"
+      "q1": "How many ICT third-party arrangements do we have?",
+      "q2": "Which providers are concentration risks?",
+      "q3": "What reassessments are overdue?",
+      "q4": "What must a DORA Article 30 contract include?"
     },
     "list": {
       "title": "Conversations",

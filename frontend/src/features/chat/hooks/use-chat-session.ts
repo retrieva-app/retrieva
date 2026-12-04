@@ -6,7 +6,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { conversationsApi } from '@/features/chat/api/conversations';
-import { useActiveWorkspace } from '@/features/workspaces/queries/use-workspace-queries';
 import { usePermissions } from '@/shared/hooks/use-permissions';
 import { useStreaming } from '@/features/chat/hooks/use-streaming';
 import {
@@ -16,6 +15,14 @@ import {
 import type { Conversation, Message } from '@/types';
 
 const EMPTY_MESSAGES: Message[] = [];
+
+/**
+ * The vendor a chat turn is scoped to, or null for the ORG-WIDE copilot (the default). The copilot
+ * no longer derives its scope from a globally-selected "active workspace" (the switcher was retired);
+ * a vendor is scoped only EXPLICITLY — via the route (?workspaceId=) or an @vendor mention — so the
+ * default copilot answers across the whole org (all authorised vendors + the DORA KB + live register).
+ */
+export type ScopedWorkspace = { id: string; name: string } | null;
 
 function buildUserMessage(messageId: string, conversationId: string, question: string): Message {
   return {
@@ -49,7 +56,7 @@ function findUserMessageToRegenerate(messages: Message[], messageId: string): Me
 
 interface SendDispatchDeps {
   canQuery: boolean;
-  activeWorkspace: ReturnType<typeof useActiveWorkspace>;
+  scopedWorkspace: ScopedWorkspace;
   conversation?: Conversation;
   setPendingQuestion: (value: string | null) => void;
   createConversationMutation: ReturnType<typeof useCreateConversationMutation>;
@@ -80,24 +87,24 @@ interface RegenerateDeps {
   setLocalMessages: Dispatch<SetStateAction<Message[]>>;
   conversation?: Conversation;
   startStreaming: ReturnType<typeof useStreaming>['startStreaming'];
-  activeWorkspace: ReturnType<typeof useActiveWorkspace>;
+  scopedWorkspace: ScopedWorkspace;
 }
 
 /** Drop the last assistant message and re-stream the preceding user message. */
 function regenerate(messageId: string, deps: RegenerateDeps): void {
-  const { localMessages, setLocalMessages, conversation, startStreaming, activeWorkspace } = deps;
+  const { localMessages, setLocalMessages, conversation, startStreaming, scopedWorkspace } = deps;
   const userMessage = findUserMessageToRegenerate(localMessages, messageId);
   if (!userMessage) return;
 
   setLocalMessages((prev) => prev.slice(0, -1));
   if (conversation?.id) {
-    void startStreaming(userMessage.content, conversation.id, activeWorkspace?.id);
+    void startStreaming(userMessage.content, conversation.id, scopedWorkspace?.id);
   }
 }
 
 /** Validate + route a send: permission/workspace guards, then create-conversation or stream. */
 function dispatchSend(question: string, deps: SendDispatchDeps): void {
-  const { canQuery, activeWorkspace, conversation, setPendingQuestion, createConversationMutation, sendWithConversation } = deps;
+  const { canQuery, scopedWorkspace, conversation, setPendingQuestion, createConversationMutation, sendWithConversation } = deps;
   if (!canQuery) {
     toast.error('You do not have permission to ask questions');
     return;
@@ -112,30 +119,32 @@ function dispatchSend(question: string, deps: SendDispatchDeps): void {
     return;
   }
 
-  sendWithConversation(question, conversation.id, activeWorkspace?.id ?? null);
+  sendWithConversation(question, conversation.id, scopedWorkspace?.id ?? null);
 }
 
 interface UseChatSessionOptions {
   conversation?: Conversation;
   messages?: Message[];
+  /** The explicitly-scoped vendor, or null/undefined for the org-wide copilot (the default). */
+  scopedWorkspace?: ScopedWorkspace;
   onConversationCreated?: (conversation: Conversation) => void;
   onMessageAdded?: (message: Message) => void;
 }
 
 function useCreateConversationMutation(opts: {
-  activeWorkspace: ReturnType<typeof useActiveWorkspace>;
+  scopedWorkspace: ScopedWorkspace;
   pendingQuestion: string | null;
   setPendingQuestion: (value: string | null) => void;
   onConversationCreated?: (conversation: Conversation) => void;
 }) {
-  const { activeWorkspace, pendingQuestion, setPendingQuestion, onConversationCreated } = opts;
+  const { scopedWorkspace, pendingQuestion, setPendingQuestion, onConversationCreated } = opts;
   return useMutation({
     mutationFn: async (question: string) => {
       // Org-wide DORA Copilot (Phase 1): workspace is optional. When present the
       // conversation is pinned to it (contextual); when absent it is created
       // workspace-less and the copilot answers org-wide.
       const response = await conversationsApi.create({
-        workspaceId: activeWorkspace?.id,
+        workspaceId: scopedWorkspace?.id,
         title: question.slice(0, 50) + (question.length > 50 ? '...' : ''),
       });
       return response.data?.conversation;
@@ -150,7 +159,7 @@ function useCreateConversationMutation(opts: {
         setPendingFirstMessage({
           conversationId: newConversation.id,
           question: pendingQuestion,
-          workspaceId: activeWorkspace?.id ?? null,
+          workspaceId: scopedWorkspace?.id ?? null,
         });
         setPendingQuestion(null);
       }
@@ -239,7 +248,7 @@ function useFeedbackMutation(opts: {
 
 function useChatHandlers({
   conversation,
-  activeWorkspace,
+  scopedWorkspace,
   canQuery,
   localMessages,
   setLocalMessages,
@@ -250,7 +259,7 @@ function useChatHandlers({
   setPendingQuestion,
 }: {
   conversation?: Conversation;
-  activeWorkspace: ReturnType<typeof useActiveWorkspace>;
+  scopedWorkspace: ScopedWorkspace;
   canQuery: boolean;
   localMessages: Message[];
   setLocalMessages: Dispatch<SetStateAction<Message[]>>;
@@ -287,14 +296,14 @@ function useChatHandlers({
     async (question: string) => {
       dispatchSend(question, {
         canQuery,
-        activeWorkspace,
+        scopedWorkspace,
         conversation,
         setPendingQuestion,
         createConversationMutation,
         sendWithConversation: (q, cId, wsId) => void handleSendWithConversation(q, cId, wsId),
       });
     },
-    [activeWorkspace, canQuery, conversation, createConversationMutation, handleSendWithConversation, setPendingQuestion]
+    [scopedWorkspace, canQuery, conversation, createConversationMutation, handleSendWithConversation, setPendingQuestion]
   );
 
   const handleRetry = useCallback(() => {
@@ -316,7 +325,7 @@ function useChatHandlers({
   );
 
   const handleRegenerate = (messageId: string) =>
-    regenerate(messageId, { localMessages, setLocalMessages, conversation, startStreaming, activeWorkspace });
+    regenerate(messageId, { localMessages, setLocalMessages, conversation, startStreaming, scopedWorkspace });
 
   return { hasLastQuestion, handleSend, handleRetry, handleFeedback, handleRegenerate };
 }
@@ -324,11 +333,11 @@ function useChatHandlers({
 export function useChatSession({
   conversation,
   messages,
+  scopedWorkspace = null,
   onConversationCreated,
   onMessageAdded,
 }: UseChatSessionOptions) {
   const queryClient = useQueryClient();
-  const activeWorkspace = useActiveWorkspace();
   const { canQuery, canViewSources } = usePermissions();
   const canViewSourcesRef = useRef(canViewSources);
   const stableMessages = messages ?? EMPTY_MESSAGES;
@@ -366,7 +375,7 @@ export function useChatSession({
   });
 
   const createConversationMutation = useCreateConversationMutation({
-    activeWorkspace,
+    scopedWorkspace,
     pendingQuestion,
     setPendingQuestion,
     onConversationCreated,
@@ -377,7 +386,7 @@ export function useChatSession({
   const { hasLastQuestion, handleSend, handleRetry, handleFeedback, handleRegenerate } =
     useChatHandlers({
       conversation,
-      activeWorkspace,
+      scopedWorkspace,
       canQuery,
       localMessages,
       setLocalMessages,
@@ -389,7 +398,7 @@ export function useChatSession({
     });
 
   return {
-    activeWorkspace,
+    scopedWorkspace,
     canQuery,
     canViewSources,
     localMessages,

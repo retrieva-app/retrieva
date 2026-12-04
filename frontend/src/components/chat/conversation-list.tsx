@@ -39,7 +39,6 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { conversationsApi } from '@/shared/api';
-import { useActiveWorkspace } from '@/lib/hooks';
 import { destructiveActionClasses } from '@/lib/styles/status-colors';
 import type { Conversation } from '@/types';
 
@@ -48,7 +47,6 @@ interface ConversationListProps {
   selectedId?: string;
 }
 
-// eslint-disable-next-line complexity -- complexity is intrinsic to the render's loading/error/empty JSX branch chain + pinned/recent section guards; cannot extract JSX per clean-code floor; tracked minicloud-gitops#2353
 export function ConversationList({
   onNewConversation,
   selectedId,
@@ -56,14 +54,13 @@ export function ConversationList({
   const { t } = useTranslation();
   const pathname = usePathname();
   const queryClient = useQueryClient();
-  const activeWorkspace = useActiveWorkspace();
   const [search, setSearch] = useState('');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [conversationToDelete, setConversationToDelete] = useState<string | null>(null);
 
-  // Fetch conversations
+  // Fetch conversations — ORG-WIDE (the copilot is org-wide; the history is not scoped to a vendor).
   const { data, isLoading, error } = useQuery({
-    queryKey: ['conversations', activeWorkspace?.id],
+    queryKey: ['conversations'],
     queryFn: async () => {
       const response = await conversationsApi.list({ limit: 50 });
       // Handle both array response and paginated response formats
@@ -73,7 +70,6 @@ export function ConversationList({
       }
       return responseData?.conversations || [];
     },
-    enabled: !!activeWorkspace?.id,
   });
 
   const conversations: Conversation[] = data || [];
@@ -132,14 +128,6 @@ export function ConversationList({
       deleteMutation.mutate(conversationToDelete);
     }
   };
-
-  if (!activeWorkspace) {
-    return (
-      <div className="p-4 text-center text-sm text-muted-foreground">
-        {t('chat.selectWorkspaceConv')}
-      </div>
-    );
-  }
 
   return (
     <div className="flex flex-col h-full">

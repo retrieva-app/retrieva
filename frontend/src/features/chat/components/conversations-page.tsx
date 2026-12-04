@@ -33,7 +33,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { conversationsApi } from '@/shared/api';
-import { useActiveWorkspace, useWorkspaceListQuery } from '@/lib/hooks';
+import { useWorkspaceListQuery } from '@/lib/hooks';
 import { destructiveActionClasses } from '@/lib/styles/status-colors';
 import type { Conversation } from '@/types';
 
@@ -55,11 +55,6 @@ function partitionConversations(data: Conversation[] | undefined) {
     hasPinned: pinnedConversations.length > 0,
     hasRecent: recentConversations.length > 0,
   };
-}
-
-/** i18n key for the "no active workspace" message, by workspace count. */
-function noWorkspaceMessageKey(workspaceCount: number): string {
-  return workspaceCount === 0 ? 'chat.createWorkspace' : 'chat.selectWorkspaceConv';
 }
 
 /** The mutually-exclusive render state of the conversation list body. */
@@ -87,21 +82,19 @@ export function ConversationsPage() {
   const { t } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const activeWorkspace = useActiveWorkspace();
-  const workspaceId = activeWorkspace?.id;
-  const { data: workspaces = [], isLoading: workspacesLoading } = useWorkspaceListQuery();
+  const { isLoading: workspacesLoading } = useWorkspaceListQuery();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isSelectionMode, setIsSelectionMode] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [conversationToDelete, setConversationToDelete] = useState<string | null>(null);
 
+  // ORG-WIDE conversation history (the copilot is org-wide; history is not scoped to a vendor).
   const { data, isLoading, error } = useQuery({
-    queryKey: ['conversations', workspaceId],
+    queryKey: ['conversations'],
     queryFn: async () => {
       const response = await conversationsApi.list({ limit: 100 });
       return response.data?.conversations || [];
     },
-    enabled: Boolean(workspaceId),
   });
 
   const deleteMutation = useMutation({
@@ -174,14 +167,6 @@ export function ConversationsPage() {
     return (
       <div className="flex h-full items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
-
-  if (!activeWorkspace) {
-    return (
-      <div className="flex h-full items-center justify-center">
-        <p className="text-muted-foreground">{t(noWorkspaceMessageKey(workspaces.length))}</p>
       </div>
     );
   }

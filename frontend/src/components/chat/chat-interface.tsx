@@ -8,12 +8,14 @@ import { ChatInput } from './chat-input';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { ChatEmptyState } from '@/features/chat/components/chat-empty-state';
-import { useChatSession } from '@/features/chat/hooks/use-chat-session';
+import { useChatSession, type ScopedWorkspace } from '@/features/chat/hooks/use-chat-session';
 import type { Message, Conversation } from '@/types';
 
 interface ChatInterfaceProps {
   conversation?: Conversation;
   messages?: Message[];
+  /** The explicitly-scoped vendor, or null for the org-wide copilot (the default). */
+  scopedWorkspace?: ScopedWorkspace;
   onConversationCreated?: (conversation: Conversation) => void;
   onMessageAdded?: (message: Message) => void;
 }
@@ -21,12 +23,13 @@ interface ChatInterfaceProps {
 export function ChatInterface({
   conversation,
   messages,
+  scopedWorkspace = null,
   onConversationCreated,
   onMessageAdded,
 }: ChatInterfaceProps) {
   const { t } = useTranslation();
   const {
-    activeWorkspace,
+    scopedWorkspace: activeScope,
     canQuery,
     canViewSources,
     localMessages,
@@ -45,6 +48,7 @@ export function ChatInterface({
   } = useChatSession({
     conversation,
     messages,
+    scopedWorkspace,
     onConversationCreated,
     onMessageAdded,
   });
@@ -75,7 +79,7 @@ export function ChatInterface({
       {/* Messages */}
       {localMessages.length === 0 && !isStreaming ? (
         <ChatEmptyState
-          workspaceName={activeWorkspace?.name}
+          workspaceName={activeScope?.name}
           canQuery={canQuery}
           onExampleClick={handleSend}
         />
