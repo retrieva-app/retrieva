@@ -11,6 +11,8 @@ const publicPaths = [
   '/verify-email',
   '/pricing', // public marketing — must be reachable without an account
   '/contact', // public marketing — must be reachable without an account
+  '/privacy', // legal — linked from login/register, must be reachable without an account
+  '/terms', // legal — linked from login/register, must be reachable without an account
   '/q', // public vendor questionnaire form (no auth required)
   '/v', // public vendor evidence-upload form (token-based, no auth required)
 ];
