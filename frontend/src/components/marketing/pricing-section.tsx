@@ -78,7 +78,7 @@ const PLANS: Plan[] = [
 // The AI workforce runs on EVERY tier — these are real, shipped capabilities (verified in the
 // codebase). What changes up the ladder is WHO reviews/signs off/defends and the outcome SLA.
 const INCLUDED: { title: string; detail: string }[] = [
-  { title: 'Autonomous discovery & assessment', detail: 'Agents find your ICT third parties and grade them against DORA' },
+  { title: 'Autonomous intake & assessment', detail: 'Agents extract your ICT third parties from the contracts you bring and grade them against DORA' },
   { title: 'Register of Information', detail: 'EBA RT.01–RT.04, kept current from the live graph' },
   { title: 'Contract redlining (Art. 30)', detail: 'Draft amendment clauses for every missing obligation' },
   { title: 'Exit strategies', detail: 'Tested exit blueprints (Art. 28(8)) for CIFs' },
@@ -187,7 +187,7 @@ export function PricingSection() {
           <ShieldCheck className="h-8 w-8 text-primary mx-auto mb-3" />
           <h3 className="font-display text-lg font-semibold mb-1">Every tier runs the full AI agent workforce</h3>
           <p className="text-sm text-muted-foreground">
-            The agents — discovery, assessment, DDQs, contract redlining, exit strategy, surveillance —
+            The agents — intake, assessment, DDQs, contract redlining, exit strategy, surveillance —
             run on every tier. <span className="text-foreground font-medium">Managed and Enterprise add
             hands-on onboarding, a dedicated success manager and a priority SLA</span> — we help you run
             it; your own officer keeps the sign-off. You never lose a capability by running a smaller estate.

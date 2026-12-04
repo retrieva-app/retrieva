@@ -1555,7 +1555,7 @@
       "subtitle": "Exécutés sur la plateforme ; les brouillons arrivent dans votre file — rien n’est appliqué automatiquement.",
       "discovery": {
         "name": "Découverte",
-        "desc": "Repère les prestations TIC de tiers dans vos systèmes sources et propose des entrées au registre."
+        "desc": "Extrait les prestations TIC de tiers des contrats que vous apportez et propose des entrées au registre."
       },
       "surveillance": {
         "name": "Surveillance TIC critiques",

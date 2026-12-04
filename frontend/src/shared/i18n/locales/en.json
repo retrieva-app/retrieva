@@ -1555,7 +1555,7 @@
       "subtitle": "Running on the platform; drafts land in your inbox — nothing is auto-applied.",
       "discovery": {
         "name": "Discovery",
-        "desc": "Finds third-party ICT arrangements across your source systems and proposes register entries."
+        "desc": "Extracts third-party ICT arrangements from the contracts you bring and proposes register entries."
       },
       "surveillance": {
         "name": "CTPP surveillance",

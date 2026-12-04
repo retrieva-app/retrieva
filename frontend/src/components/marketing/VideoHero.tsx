@@ -6,14 +6,14 @@ import { Radar, ShieldCheck, UserCheck, FileSpreadsheet, FileText, CheckCircle2,
 
 /**
  * On-brand animated "product loop" — a dark app-window mock that cycles the AI-native workflow the
- * product actually runs: agents discover providers → agents assess & draft against DORA → you review
+ * product actually runs: agents extract providers from your contracts → agents assess & draft against DORA → you review
  * and sign off in the decision inbox → the Register is delivered. "Agents propose, you dispose" shown,
  * not just told. No video toolchain; pure React/CSS. Under prefers-reduced-motion it freezes on the
  * review step (the differentiator) and does not auto-cycle. The whole mock is decorative (aria-hidden):
  * the message lives in the headline beside it, and auto-cycling content should not be read aloud.
  */
 const STEPS = [
-  { key: 'discover', label: 'Agents discover providers', icon: Radar },
+  { key: 'discover', label: 'Agents extract providers', icon: Radar },
   { key: 'assess', label: 'Agents assess & draft', icon: ShieldCheck },
   { key: 'review', label: 'You review & sign off', icon: UserCheck },
   { key: 'register', label: 'Register delivered', icon: FileSpreadsheet },
@@ -115,7 +115,7 @@ function DiscoverPanel() {
     <div>
       <div className="mb-4 flex items-center gap-2 rounded-xl border border-dashed border-primary/40 bg-primary/[0.04] p-4 text-sm text-muted-foreground">
         <Radar className="h-4 w-4 text-primary" />
-        Swept your source systems — 4 ICT providers found, proposed to the Register
+        Read your uploaded contracts — 4 ICT providers (incl. subprocessors) extracted, proposed to the Register
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
         {found.map((f) => (
