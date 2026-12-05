@@ -11,12 +11,14 @@ interface ProvidersProps {
   children: React.ReactNode;
   initialUser?: User | null;
   authResolved?: boolean;
+  initialLanguage?: string;
 }
 
 export function Providers({
   children,
   initialUser,
   authResolved = false,
+  initialLanguage,
 }: ProvidersProps) {
   return (
     <ThemeProvider
@@ -25,7 +27,7 @@ export function Providers({
       enableSystem
       disableTransitionOnChange
     >
-      <I18nProvider>
+      <I18nProvider initialLanguage={initialLanguage}>
         <QueryProvider>
           <AuthProvider initialUser={initialUser} authResolved={authResolved}>
             {children}

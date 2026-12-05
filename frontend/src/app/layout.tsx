@@ -1,8 +1,16 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
+import { cookies } from 'next/headers';
 import './globals.css';
 import { Providers } from '@/shared/providers';
 import { getServerSessionUser } from '@/shared/server/auth-session';
+import { SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY } from '@/shared/i18n/constants';
+
+/** Resolve the UI language SERVER-side from the `retrieva_lang` cookie (so SSR matches the client). */
+async function resolveServerLanguage(): Promise<string> {
+  const value = (await cookies()).get(LANGUAGE_STORAGE_KEY)?.value?.slice(0, 2);
+  return value && (SUPPORTED_LANGUAGES as readonly string[]).includes(value) ? value : 'en';
+}
 
 // Bold modern-sans brand direction (WHOOP-like): Space Grotesk for display headlines,
 // Inter for body. Replaces the previous Cormorant serif / DM Sans pairing.
@@ -69,10 +77,10 @@ async function RootLayoutContent({
   children: React.ReactNode;
   initialUserPromise: Promise<Awaited<ReturnType<typeof getServerSessionUser>>>;
 }>) {
-  const initialUser = await initialUserPromise;
+  const [initialUser, lang] = await Promise.all([initialUserPromise, resolveServerLanguage()]);
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
@@ -94,7 +102,7 @@ async function RootLayoutContent({
             })};`,
           }}
         />
-        <Providers initialUser={initialUser ?? undefined} authResolved={!!initialUser}>
+        <Providers initialUser={initialUser ?? undefined} authResolved={!!initialUser} initialLanguage={lang}>
           {children}
         </Providers>
       </body>
