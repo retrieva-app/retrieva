@@ -42,4 +42,18 @@ describe('proxy middleware — refresh-aware route guard', () => {
     expect(location(proxy(makeReq('/login')))).toBeNull();
     expect(location(proxy(makeReq('/')))).toBeNull();
   });
+
+  // A live access token = an authenticated user (exp in the future → isTokenLive true).
+  const liveToken = () =>
+    `h.${Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 })).toString('base64url')}.s`;
+
+  it('redirects an authenticated user AWAY from the auth-only /register (signup) page', () => {
+    expect(location(proxy(makeReq('/register', { accessToken: liveToken() })))).toContain('/overview');
+  });
+
+  it('does NOT redirect /register-of-information — the auth-only /register prefix must not swallow it', () => {
+    // Regression: `/register-of-information`.startsWith('/register') wrongly matched the signup page,
+    // bouncing every authenticated user to /overview (the Register was unreachable).
+    expect(location(proxy(makeReq('/register-of-information', { accessToken: liveToken() })))).toBeNull();
+  });
 });

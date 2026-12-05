@@ -42,6 +42,13 @@ function matchesPath(paths: string[], pathname: string): boolean {
   return paths.some((path) => pathname.startsWith(path));
 }
 
+// Boundary-aware match: the path exactly, or a child segment (`/p/...`) — NOT a longer sibling name.
+// Prevents `/register` (the auth-only signup page) from swallowing `/register-of-information` (a real
+// dashboard route), which would otherwise redirect every authenticated user away from the Register.
+function matchesPathBoundary(paths: string[], pathname: string): boolean {
+  return paths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+}
+
 function getTokens(request: NextRequest) {
   return {
     accessToken: request.cookies.get('accessToken')?.value,
@@ -81,7 +88,7 @@ export function proxy(request: NextRequest) {
   // Check if path is public (exact match for '/', startsWith for others)
   const isPublicPath = pathname === '/' || matchesPath(publicPaths, pathname);
 
-  if (matchesPath(authOnlyPaths, pathname)) {
+  if (matchesPathBoundary(authOnlyPaths, pathname)) {
     const redirect = authOnlyRedirect(request, accessToken);
     if (redirect) return redirect;
   }
