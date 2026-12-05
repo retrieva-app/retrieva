@@ -17,16 +17,21 @@ export interface Register {
   gaps: RegisterGap[];
 }
 
+/** The register scope: a specific legal entity's own filed register, or the consolidated group view. */
+const entityParam = (legalEntityId?: string | null) => (legalEntityId ? { legalEntityId } : {});
+
 export const registerApi = {
-  get: async () => {
-    const res = await apiClient.get<ApiResponse<Register>>('/register');
+  get: async (legalEntityId?: string | null) => {
+    const res = await apiClient.get<ApiResponse<Register>>('/register', {
+      params: entityParam(legalEntityId),
+    });
     return res.data;
   },
 
-  /** Download the register — full XLSX workbook, or one template as CSV. */
-  export: async (format: 'xlsx' | 'csv', template?: string) => {
+  /** Download the register — full XLSX workbook, or one template as CSV; optionally entity-scoped. */
+  export: async (format: 'xlsx' | 'csv', template?: string, legalEntityId?: string | null) => {
     const res = await apiClient.get('/register/export', {
-      params: { format, ...(template ? { template } : {}) },
+      params: { format, ...(template ? { template } : {}), ...entityParam(legalEntityId) },
       responseType: 'blob',
       timeout: 60_000,
     });

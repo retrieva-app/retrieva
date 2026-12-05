@@ -1,13 +1,21 @@
 'use client';
 
-import { useMemo } from 'react';
-import { BookText, FileDown, AlertTriangle } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { BookText, FileDown, AlertTriangle, Building2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import {
   Table,
   TableBody,
@@ -18,6 +26,7 @@ import {
 } from '@/components/ui/table';
 import { registerApi, type RegisterRow } from '@/features/register/api/register';
 import { useRegisterQuery } from '@/features/register/queries/use-register-query';
+import { arrangementsApi } from '@/features/arrangements/api/arrangements';
 
 const TEMPLATE_LABELS: Record<string, string> = {
   B_01: 'Entity',
@@ -25,7 +34,11 @@ const TEMPLATE_LABELS: Record<string, string> = {
   B_03: 'Intra-group',
   B_05: 'Providers',
   subcontracting: 'Subcontracting',
+  links: 'Links',
+  entities_making_use: 'Entities using',
 };
+
+const GROUP = 'group'; // the consolidated group-wide register (no entity filter)
 
 const humanize = (k: string) =>
   k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
@@ -61,8 +74,36 @@ function TemplateTable({ rows }: { rows: RegisterRow[] }) {
   );
 }
 
+/** Scope selector: the consolidated group register, or one legal entity's own filed view (RTV-120). */
+function EntityScopeSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const { data } = useQuery({
+    queryKey: ['legal-entities'],
+    queryFn: async () => (await arrangementsApi.listLegalEntities()).data?.legalEntities ?? [],
+  });
+  const entities = data ?? [];
+  return (
+    <Select value={value} onValueChange={onChange}>
+      <SelectTrigger size="sm" className="w-[220px]" aria-label="Register scope">
+        <Building2 className="h-4 w-4 text-muted-foreground" />
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value={GROUP}>Group (consolidated)</SelectItem>
+        {entities.map((e) => (
+          <SelectItem key={e.id} value={e.id}>
+            {e.name}
+            {e.isGroupEntity ? ' (HQ)' : ''}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
 export function RegisterPage() {
-  const { data: register, isLoading } = useRegisterQuery();
+  const [scope, setScope] = useState<string>(GROUP);
+  const legalEntityId = scope === GROUP ? null : scope;
+  const { data: register, isLoading } = useRegisterQuery(legalEntityId);
 
   const templateKeys = register ? Object.keys(register.templates).filter((k) => k in TEMPLATE_LABELS) : [];
 
@@ -73,9 +114,12 @@ export function RegisterPage() {
         title="Register of Information"
         description={<>DORA RT.02.01 — generated on demand from the arrangement graph{register ? ` · ${register.version}` : ''}.</>}
         actions={
-          <Button size="sm" variant="outline" onClick={() => registerApi.export('xlsx')}>
-            <FileDown className="h-4 w-4 mr-2" /> Export XLSX
-          </Button>
+          <div className="flex items-center gap-2">
+            <EntityScopeSelect value={scope} onChange={setScope} />
+            <Button size="sm" variant="outline" onClick={() => registerApi.export('xlsx', undefined, legalEntityId)}>
+              <FileDown className="h-4 w-4 mr-2" /> Export XLSX
+            </Button>
+          </div>
         }
       />
 
@@ -101,7 +145,7 @@ export function RegisterPage() {
           {templateKeys.map((k) => (
             <TabsContent key={k} value={k} className="space-y-2">
               <div className="flex justify-end">
-                <Button size="sm" variant="ghost" onClick={() => registerApi.export('csv', k)}>
+                <Button size="sm" variant="ghost" onClick={() => registerApi.export('csv', k, legalEntityId)}>
                   <FileDown className="h-3.5 w-3.5 mr-1.5" /> CSV
                 </Button>
               </div>
