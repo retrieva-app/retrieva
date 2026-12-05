@@ -4,7 +4,7 @@ import { Fragment, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { ArrowLeft, Play, Plus, FileText, ShieldCheck, ShieldAlert, Gauge, Check, X, ChevronRight, AlertTriangle, Send, Copy, Ban, CalendarClock, Megaphone } from 'lucide-react';
+import { ArrowLeft, Play, Plus, FileText, ShieldCheck, ShieldAlert, Gauge, Check, X, ChevronRight, AlertTriangle, Send, Copy, Ban, CalendarClock, Megaphone, Share2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
@@ -180,6 +180,19 @@ export function ArrangementDetailPage({ id }: { id: string }) {
     onSuccess: () => {
       toast.success('Assessment queued — findings will appear shortly');
       void qc.invalidateQueries({ queryKey: ['findings', id] });
+    },
+    onError: (e) => toast.error(getErrorMessage(e)),
+  });
+
+  // RTV-117/120: reprovision this HQ master arrangement to its branches as linked intra_group rows.
+  const fanOut = useMutation({
+    mutationFn: () => arrangementsApi.fanOut(id),
+    onSuccess: (res) => {
+      const d = res.data;
+      const skipped = d?.skipped.length ? `, ${d.skipped.length} already had it` : '';
+      toast.success(`Provided to ${d?.created.length ?? 0} branch(es)${skipped}`);
+      void qc.invalidateQueries({ queryKey: ['register'] });
+      void qc.invalidateQueries({ queryKey: ['concentration'] });
     },
     onError: (e) => toast.error(getErrorMessage(e)),
   });
@@ -386,6 +399,18 @@ export function ArrangementDetailPage({ id }: { id: string }) {
               <Megaphone className="h-4 w-4 mr-2" />
               Log supplier notice
             </Button>
+            {arrangement.arrangementType === 'external' && arrangement.ictServiceName && (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => fanOut.mutate()}
+                disabled={fanOut.isPending}
+                title="Reprovision this service to the branch entities as intra-group arrangements"
+              >
+                <Share2 className="h-4 w-4 mr-2" />
+                {fanOut.isPending ? 'Providing…' : 'Provide to branches'}
+              </Button>
+            )}
             <Button
               size="sm"
               onClick={() => assess.mutate()}

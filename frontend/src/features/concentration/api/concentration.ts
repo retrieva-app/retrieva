@@ -91,13 +91,20 @@ export interface SubProviderExtractionResult {
 
 const BASE = '/concentration';
 
+/** Entity scope param: one legal entity's slice, or the consolidated group view (omitted). */
+const entityParam = (legalEntityId?: string | null) => (legalEntityId ? { legalEntityId } : {});
+
 export const concentrationApi = {
-  getAnalysis: async () => {
-    const res = await apiClient.get<ApiResponse<ConcentrationAnalysis>>(BASE);
+  getAnalysis: async (legalEntityId?: string | null) => {
+    const res = await apiClient.get<ApiResponse<ConcentrationAnalysis>>(BASE, {
+      params: entityParam(legalEntityId),
+    });
     return res.data;
   },
-  getGraph: async () => {
-    const res = await apiClient.get<ApiResponse<ConcentrationGraph>>(`${BASE}/graph`);
+  getGraph: async (legalEntityId?: string | null) => {
+    const res = await apiClient.get<ApiResponse<ConcentrationGraph>>(`${BASE}/graph`, {
+      params: entityParam(legalEntityId),
+    });
     return res.data;
   },
   // Concentration functions are DERIVED from the register's business functions + arrangements

@@ -3,17 +3,17 @@
 import { useQuery } from '@tanstack/react-query';
 import { concentrationApi } from '@/features/concentration/api/concentration';
 
-export function useConcentrationAnalysisQuery() {
+export function useConcentrationAnalysisQuery(legalEntityId?: string | null) {
   return useQuery({
-    queryKey: ['concentration', 'analysis'],
-    queryFn: async () => (await concentrationApi.getAnalysis()).data ?? null,
+    queryKey: ['concentration', 'analysis', legalEntityId ?? 'group'],
+    queryFn: async () => (await concentrationApi.getAnalysis(legalEntityId)).data ?? null,
   });
 }
 
-export function useConcentrationGraphQuery() {
+export function useConcentrationGraphQuery(legalEntityId?: string | null) {
   return useQuery({
-    queryKey: ['concentration', 'graph'],
-    queryFn: async () => (await concentrationApi.getGraph()).data ?? null,
+    queryKey: ['concentration', 'graph', legalEntityId ?? 'group'],
+    queryFn: async () => (await concentrationApi.getGraph(legalEntityId)).data ?? null,
   });
 }
 

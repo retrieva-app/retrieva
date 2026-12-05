@@ -8,6 +8,7 @@ import { Network, AlertTriangle, Layers, GitBranch, Check, ScanSearch } from 'lu
 
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
+import { EntityScopeSelect, GROUP_SCOPE, scopeToEntityId } from '@/components/entity-scope-select';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -138,8 +139,10 @@ function Kpi({ label, value, hint }: { label: string; value: React.ReactNode; hi
 // eslint-disable-next-line complexity -- residual count is JSX section gates only; logic fully extracted; tracked minicloud-gitops#2353
 export function ConcentrationPage() {
   const qc = useQueryClient();
-  const { data: analysis, isLoading } = useConcentrationAnalysisQuery();
-  const { data: graph } = useConcentrationGraphQuery();
+  const [scope, setScope] = useState<string>(GROUP_SCOPE);
+  const legalEntityId = scopeToEntityId(scope);
+  const { data: analysis, isLoading } = useConcentrationAnalysisQuery(legalEntityId);
+  const { data: graph } = useConcentrationGraphQuery(legalEntityId);
   const { data: functions = [] } = useCriticalFunctionsQuery();
   const { data: dependencies = [] } = useDependenciesQuery();
 
@@ -210,6 +213,7 @@ export function ConcentrationPage() {
         icon={Network}
         title="Concentration & nth-party graph"
         description="Firm-wide ICT concentration and sub-provider dependencies (DORA Art. 29). Spans every provider — not scoped to one vendor."
+        actions={<EntityScopeSelect value={scope} onChange={setScope} label="Concentration scope" />}
       />
 
       {/* KPIs */}

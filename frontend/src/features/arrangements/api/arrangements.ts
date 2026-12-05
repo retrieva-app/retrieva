@@ -541,6 +541,14 @@ export const arrangementsApi = {
     const res = await apiClient.post<ApiResponse<{ jobId: string }>>(`/arrangements/${id}/assessment`);
     return res.data;
   },
+  /** RTV-117/120: reprovision this HQ master arrangement to its branches as linked intra_group rows. */
+  fanOut: async (id: string, targetEntityIds?: string[]) => {
+    const res = await apiClient.post<ApiResponse<{ created: string[]; skipped: string[] }>>(
+      `/arrangements/${id}/fan-out`,
+      targetEntityIds ? { targetEntityIds } : {}
+    );
+    return res.data;
+  },
   // Findings + the arrangement-level coverage metric (RTV-42) + the stale count (RTV-32).
   getFindings: async (id: string) => {
     const res = await apiClient.get<

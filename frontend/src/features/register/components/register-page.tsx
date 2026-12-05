@@ -1,21 +1,13 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { BookText, FileDown, AlertTriangle, Building2 } from 'lucide-react';
+import { BookText, FileDown, AlertTriangle } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import {
   Table,
   TableBody,
@@ -24,9 +16,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { EntityScopeSelect, GROUP_SCOPE, scopeToEntityId } from '@/components/entity-scope-select';
 import { registerApi, type RegisterRow } from '@/features/register/api/register';
 import { useRegisterQuery } from '@/features/register/queries/use-register-query';
-import { arrangementsApi } from '@/features/arrangements/api/arrangements';
 
 const TEMPLATE_LABELS: Record<string, string> = {
   B_01: 'Entity',
@@ -37,8 +29,6 @@ const TEMPLATE_LABELS: Record<string, string> = {
   links: 'Links',
   entities_making_use: 'Entities using',
 };
-
-const GROUP = 'group'; // the consolidated group-wide register (no entity filter)
 
 const humanize = (k: string) =>
   k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
@@ -74,35 +64,9 @@ function TemplateTable({ rows }: { rows: RegisterRow[] }) {
   );
 }
 
-/** Scope selector: the consolidated group register, or one legal entity's own filed view (RTV-120). */
-function EntityScopeSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  const { data } = useQuery({
-    queryKey: ['legal-entities'],
-    queryFn: async () => (await arrangementsApi.listLegalEntities()).data?.legalEntities ?? [],
-  });
-  const entities = data ?? [];
-  return (
-    <Select value={value} onValueChange={onChange}>
-      <SelectTrigger size="sm" className="w-[220px]" aria-label="Register scope">
-        <Building2 className="h-4 w-4 text-muted-foreground" />
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value={GROUP}>Group (consolidated)</SelectItem>
-        {entities.map((e) => (
-          <SelectItem key={e.id} value={e.id}>
-            {e.name}
-            {e.isGroupEntity ? ' (HQ)' : ''}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  );
-}
-
 export function RegisterPage() {
-  const [scope, setScope] = useState<string>(GROUP);
-  const legalEntityId = scope === GROUP ? null : scope;
+  const [scope, setScope] = useState<string>(GROUP_SCOPE);
+  const legalEntityId = scopeToEntityId(scope);
   const { data: register, isLoading } = useRegisterQuery(legalEntityId);
 
   const templateKeys = register ? Object.keys(register.templates).filter((k) => k in TEMPLATE_LABELS) : [];
