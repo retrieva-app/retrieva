@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslation } from 'react-i18next';
 import type { GraphNode, GraphEdge } from '@/features/concentration/api/concentration';
 
 // A data-driven, layered dependency graph (DORA Art. 29): critical functions → providers →
@@ -28,6 +29,7 @@ function nodeGeometry(n: GraphNode, p: { x: number; y: number }) {
 }
 
 export function ConcentrationGraph({ nodes, edges }: { nodes: GraphNode[]; edges: GraphEdge[] }) {
+  const { t } = useTranslation();
   // group nodes into their three columns, preserving order
   const byCol: GraphNode[][] = [[], [], []];
   for (const n of nodes) byCol[COLS[n.type]]?.push(n);
@@ -79,10 +81,10 @@ export function ConcentrationGraph({ nodes, edges }: { nodes: GraphNode[]; edges
         })}
       </svg>
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground mt-1">
-        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full border border-foreground" /> Function</span>
-        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-primary" /> Provider (size ∝ concentration)</span>
-        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-muted border border-muted-foreground" /> Sub-provider</span>
-        <span className="inline-flex items-center gap-1"><span className="h-0 w-4 border-t border-dashed border-amber-400" /> Unconfirmed edge</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full border border-foreground" /> {t('concentration.legend.function')}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-primary" /> {t('concentration.legend.provider')}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-muted border border-muted-foreground" /> {t('concentration.legend.subProvider')}</span>
+        <span className="inline-flex items-center gap-1"><span className="h-0 w-4 border-t border-dashed border-amber-400" /> {t('concentration.legend.unconfirmedEdge')}</span>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { Building2 } from 'lucide-react';
 
 import {
@@ -25,12 +26,13 @@ export const scopeToEntityId = (scope: string): string | null => (scope === GROU
 export function EntityScopeSelect({
   value,
   onChange,
-  label = 'Scope',
+  label,
 }: {
   value: string;
   onChange: (value: string) => void;
   label?: string;
 }) {
+  const { t } = useTranslation();
   const { data } = useQuery({
     queryKey: ['legal-entities'],
     queryFn: async () => (await arrangementsApi.listLegalEntities()).data?.legalEntities ?? [],
@@ -38,16 +40,16 @@ export function EntityScopeSelect({
   const entities = data ?? [];
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger size="sm" className="w-[220px]" aria-label={label}>
+      <SelectTrigger size="sm" className="w-[220px]" aria-label={label ?? t('entityScope.scope')}>
         <Building2 className="h-4 w-4 text-muted-foreground" />
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value={GROUP_SCOPE}>Group (consolidated)</SelectItem>
+        <SelectItem value={GROUP_SCOPE}>{t('entityScope.group')}</SelectItem>
         {entities.map((e) => (
           <SelectItem key={e.id} value={e.id}>
             {e.name}
-            {e.isGroupEntity ? ' (HQ)' : ''}
+            {e.isGroupEntity ? ` (${t('entityScope.hqTag')})` : ''}
           </SelectItem>
         ))}
       </SelectContent>

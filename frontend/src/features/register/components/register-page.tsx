@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BookText, FileDown, AlertTriangle } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -20,15 +21,8 @@ import { EntityScopeSelect, GROUP_SCOPE, scopeToEntityId } from '@/components/en
 import { registerApi, type RegisterRow } from '@/features/register/api/register';
 import { useRegisterQuery } from '@/features/register/queries/use-register-query';
 
-const TEMPLATE_LABELS: Record<string, string> = {
-  B_01: 'Entity',
-  B_02: 'Arrangements',
-  B_03: 'Intra-group',
-  B_05: 'Providers',
-  subcontracting: 'Subcontracting',
-  links: 'Links',
-  entities_making_use: 'Entities using',
-};
+// Template keys we surface as tabs (RT.02.01); labels are resolved via i18n register.templates.<key>.
+const TEMPLATE_KEYS = ['B_01', 'B_02', 'B_03', 'B_05', 'subcontracting', 'links', 'entities_making_use'];
 
 const humanize = (k: string) =>
   k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
@@ -43,9 +37,10 @@ function cell(v: unknown): string {
 }
 
 function TemplateTable({ rows }: { rows: RegisterRow[] }) {
+  const { t } = useTranslation();
   const cols = useMemo(() => columnsOf(rows), [rows]);
   if (rows.length === 0)
-    return <p className="text-sm text-muted-foreground py-8 text-center">No rows — this template is empty until arrangements exist.</p>;
+    return <p className="text-sm text-muted-foreground py-8 text-center">{t('register.noRows')}</p>;
   return (
     <div className="rounded-md border overflow-x-auto">
       <Table>
@@ -65,23 +60,24 @@ function TemplateTable({ rows }: { rows: RegisterRow[] }) {
 }
 
 export function RegisterPage() {
+  const { t } = useTranslation();
   const [scope, setScope] = useState<string>(GROUP_SCOPE);
   const legalEntityId = scopeToEntityId(scope);
   const { data: register, isLoading } = useRegisterQuery(legalEntityId);
 
-  const templateKeys = register ? Object.keys(register.templates).filter((k) => k in TEMPLATE_LABELS) : [];
+  const templateKeys = register ? Object.keys(register.templates).filter((k) => TEMPLATE_KEYS.includes(k)) : [];
 
   return (
     <div className="page-container mx-auto max-w-7xl">
       <PageHeader
         icon={BookText}
-        title="Register of Information"
-        description={<>DORA RT.02.01 — generated on demand from the arrangement graph{register ? ` · ${register.version}` : ''}.</>}
+        title={t('register.title')}
+        description={<>{t('register.description')}{register ? ` · ${register.version}` : ''}.</>}
         actions={
           <div className="flex items-center gap-2">
-            <EntityScopeSelect value={scope} onChange={setScope} />
+            <EntityScopeSelect value={scope} onChange={setScope} label={t('entityScope.registerScope')} />
             <Button size="sm" variant="outline" onClick={() => registerApi.export('xlsx', undefined, legalEntityId)}>
-              <FileDown className="h-4 w-4 mr-2" /> Export XLSX
+              <FileDown className="h-4 w-4 mr-2" /> {t('register.exportXlsx')}
             </Button>
           </div>
         }
@@ -90,18 +86,18 @@ export function RegisterPage() {
       {isLoading ? (
         <div className="space-y-3">{[...Array(4)].map((_, i) => <Skeleton key={i} className="h-10 w-full" />)}</div>
       ) : !register ? (
-        <p className="text-sm text-muted-foreground">Could not load the register.</p>
+        <p className="text-sm text-muted-foreground">{t('register.loadError')}</p>
       ) : (
         <Tabs defaultValue={templateKeys[0] ?? 'gaps'}>
           <TabsList className="flex-wrap h-auto">
             {templateKeys.map((k) => (
               <TabsTrigger key={k} value={k}>
-                {TEMPLATE_LABELS[k]}
+                {t(`register.templates.${k}`)}
                 <Badge variant="secondary" className="ml-1.5 text-[10px]">{register.templates[k].length}</Badge>
               </TabsTrigger>
             ))}
             <TabsTrigger value="gaps">
-              Gaps
+              {t('register.gaps')}
               {register.gaps.length > 0 && <Badge variant="destructive" className="ml-1.5 text-[10px]">{register.gaps.length}</Badge>}
             </TabsTrigger>
           </TabsList>
@@ -110,7 +106,7 @@ export function RegisterPage() {
             <TabsContent key={k} value={k} className="space-y-2">
               <div className="flex justify-end">
                 <Button size="sm" variant="ghost" onClick={() => registerApi.export('csv', k, legalEntityId)}>
-                  <FileDown className="h-3.5 w-3.5 mr-1.5" /> CSV
+                  <FileDown className="h-3.5 w-3.5 mr-1.5" /> {t('register.csv')}
                 </Button>
               </div>
               <TemplateTable rows={register.templates[k]} />
@@ -119,7 +115,7 @@ export function RegisterPage() {
 
           <TabsContent value="gaps">
             {register.gaps.length === 0 ? (
-              <p className="text-sm text-muted-foreground py-8 text-center">No gaps — every required field is populated.</p>
+              <p className="text-sm text-muted-foreground py-8 text-center">{t('register.noGaps')}</p>
             ) : (
               <div className="rounded-md border divide-y">
                 {register.gaps.map((g, i) => (

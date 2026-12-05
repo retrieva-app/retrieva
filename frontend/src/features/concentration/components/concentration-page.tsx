@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import Link from 'next/link';
 import { Network, AlertTriangle, Layers, GitBranch, Check, ScanSearch } from 'lucide-react';
@@ -71,16 +72,7 @@ function deriveConcentrationView(analysis: ConcentrationAnalysis, graph: Concent
   };
 }
 
-/** Submit-button state for the extract dialog (disabled flag + label). */
-function extractButtonState(
-  extractWs: string,
-  isPending: boolean
-): { extractDisabled: boolean; extractLabel: string } {
-  return {
-    extractDisabled: !extractWs || isPending,
-    extractLabel: isPending ? 'Scanning…' : 'Extract',
-  };
-}
+type TFn = (key: string, opts?: Record<string, unknown>) => string;
 
 /** Provider choices for the sub-provider extract dialog (stripped `w:` id + label). */
 function deriveProviderChoices(graph: ConcentrationGraphData): { id: string; label: string }[] {
@@ -94,31 +86,26 @@ function deriveListFlags(
   dependencies: unknown[],
   functions: unknown[],
   providerChoices: unknown[]
-): { noDependencies: boolean; noFunctions: boolean; noProviderChoices: boolean; scanButtonTitle: string } {
-  const noProviderChoices = providerChoices.length === 0;
+): { noDependencies: boolean; noFunctions: boolean; noProviderChoices: boolean } {
   return {
     noDependencies: dependencies.length === 0,
     noFunctions: functions.length === 0,
-    noProviderChoices,
-    scanButtonTitle: noProviderChoices
-      ? 'Add vendors first'
-      : 'Extract sub-providers from a vendor’s documents',
+    noProviderChoices: providerChoices.length === 0,
   };
 }
 
 /** Toast feedback for a sub-provider extraction result (created edges vs. candidate state). */
-function toastExtractResult(res: Awaited<ReturnType<typeof concentrationApi.extractSubProviders>>) {
+function toastExtractResult(
+  res: Awaited<ReturnType<typeof concentrationApi.extractSubProviders>>,
+  t: TFn
+) {
   const created = res.data?.created ?? 0;
   if (created > 0) {
-    toast.success(`${created} sub-provider edge(s) proposed — review and confirm below`);
+    toast.success(t('concentration.toast.edgesProposed', { count: created }));
     return;
   }
   const hadCandidates = (res.data?.candidates?.length ?? 0) > 0;
-  toast.info(
-    hadCandidates
-      ? 'No new sub-providers — everything found is already mapped'
-      : 'No sub-providers found (this vendor has no indexed documents yet)'
-  );
+  toast.info(hadCandidates ? t('concentration.toast.noNew') : t('concentration.toast.noneFound'));
 }
 
 function Kpi({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
@@ -138,6 +125,7 @@ function Kpi({ label, value, hint }: { label: string; value: React.ReactNode; hi
 // identical). Tracked: minicloud-gitops#2353.
 // eslint-disable-next-line complexity -- residual count is JSX section gates only; logic fully extracted; tracked minicloud-gitops#2353
 export function ConcentrationPage() {
+  const { t } = useTranslation();
   const qc = useQueryClient();
   const [scope, setScope] = useState<string>(GROUP_SCOPE);
   const legalEntityId = scopeToEntityId(scope);
@@ -153,7 +141,7 @@ export function ConcentrationPage() {
     mutationFn: (v: { id: string; confirmed: boolean }) =>
       concentrationApi.confirmDependency(v.id, v.confirmed),
     onSuccess: () => {
-      toast.success('Dependency updated');
+      toast.success(t('concentration.toast.depUpdated'));
       void invalidateAll();
     },
     onError: (e) => toast.error(getErrorMessage(e)),
@@ -167,7 +155,7 @@ export function ConcentrationPage() {
   const extractDeps = useMutation({
     mutationFn: (workspaceId: string) => concentrationApi.extractSubProviders(workspaceId),
     onSuccess: (res) => {
-      toastExtractResult(res);
+      toastExtractResult(res, t);
       setExtractOpen(false);
       setExtractWs('');
       void invalidateAll();
@@ -177,12 +165,12 @@ export function ConcentrationPage() {
 
   // provider choices from the graph (id `w:<wsId>`), used by the sub-provider extract dialog.
   const providerChoices = deriveProviderChoices(graph);
-  const { noDependencies, noFunctions, noProviderChoices, scanButtonTitle } = deriveListFlags(
+  const { noDependencies, noFunctions, noProviderChoices } = deriveListFlags(
     dependencies,
     functions,
     providerChoices
   );
-  const { extractDisabled, extractLabel } = extractButtonState(extractWs, extractDeps.isPending);
+  const extractDisabled = !extractWs || extractDeps.isPending;
 
   if (isLoading) {
     return (
@@ -211,33 +199,30 @@ export function ConcentrationPage() {
     <div className="page-container mx-auto max-w-7xl space-y-6">
       <PageHeader
         icon={Network}
-        title="Concentration & nth-party graph"
-        description="Firm-wide ICT concentration and sub-provider dependencies (DORA Art. 29). Spans every provider — not scoped to one vendor."
-        actions={<EntityScopeSelect value={scope} onChange={setScope} label="Concentration scope" />}
+        title={t('concentration.title')}
+        description={t('concentration.description')}
+        actions={<EntityScopeSelect value={scope} onChange={setScope} label={t('entityScope.concentrationScope')} />}
       />
 
       {/* KPIs */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-        <Kpi label="Providers" value={kpiTotalProviders} />
-        <Kpi label="Critical functions" value={kpiCriticalFunctions} />
-        <Kpi label="Single points of failure" value={spofs.length} hint="CIF on a sole provider" />
-        <Kpi label="Shared substrate" value={sharedSubstrate.length} hint="reached by ≥2 providers" />
-        <Kpi
-          label="Provider coverage"
-          value={kpiCoverage}
-          hint="mapped to a function"
-        />
+        <Kpi label={t('concentration.kpi.providers')} value={kpiTotalProviders} />
+        <Kpi label={t('concentration.kpi.criticalFunctions')} value={kpiCriticalFunctions} />
+        <Kpi label={t('concentration.kpi.spof')} value={spofs.length} hint={t('concentration.kpi.spofHint')} />
+        <Kpi label={t('concentration.kpi.sharedSubstrate')} value={sharedSubstrate.length} hint={t('concentration.kpi.sharedSubstrateHint')} />
+        <Kpi label={t('concentration.kpi.coverage')} value={kpiCoverage} hint={t('concentration.kpi.coverageHint')} />
       </div>
 
       {/* Graph */}
       <Card className="p-4">
-        <h2 className="text-sm font-semibold flex items-center gap-1.5 mb-3"><GitBranch className="h-4 w-4" /> Dependency graph</h2>
+        <h2 className="text-sm font-semibold flex items-center gap-1.5 mb-3"><GitBranch className="h-4 w-4" /> {t('concentration.graphTitle')}</h2>
         {hasGraph ? (
           <ConcentrationGraph nodes={graphNodes} edges={graphEdges} />
         ) : (
           <p className="text-sm text-muted-foreground">
-            No graph yet — map business functions to their providers in the{' '}
-            <Link href="/register" className="underline underline-offset-2">Register</Link>, then confirm nth-party edges.
+            {t('concentration.graphEmptyPre')}
+            <Link href="/register" className="underline underline-offset-2">{t('register.openRegister')}</Link>
+            {t('concentration.graphEmptyPost')}
           </p>
         )}
       </Card>
@@ -245,30 +230,30 @@ export function ConcentrationPage() {
       {/* SPOF + shared substrate */}
       <div className="grid md:grid-cols-2 gap-4">
         <div>
-          <h2 className="text-sm font-semibold flex items-center gap-1.5 mb-2"><AlertTriangle className="h-4 w-4" /> Single points of failure ({spofs.length})</h2>
+          <h2 className="text-sm font-semibold flex items-center gap-1.5 mb-2"><AlertTriangle className="h-4 w-4" /> {t('concentration.spofTitle', { count: spofs.length })}</h2>
           {noSpofs ? (
-            <p className="text-sm text-muted-foreground">No CIF depends on a single provider.</p>
+            <p className="text-sm text-muted-foreground">{t('concentration.spofEmpty')}</p>
           ) : (
             <div className="rounded-md border divide-y">
               {spofs.map((s) => (
                 <div key={s.functionId} className="px-3 py-2 text-sm flex items-center justify-between gap-2">
                   <span className="font-medium">{s.functionName}</span>
-                  <span className="text-xs text-muted-foreground">sole provider: <span className="text-foreground">{s.soleProvider}</span></span>
+                  <span className="text-xs text-muted-foreground">{t('concentration.soleProvider')} <span className="text-foreground">{s.soleProvider}</span></span>
                 </div>
               ))}
             </div>
           )}
         </div>
         <div>
-          <h2 className="text-sm font-semibold flex items-center gap-1.5 mb-2"><Layers className="h-4 w-4" /> Shared substrate ({sharedSubstrate.length})</h2>
+          <h2 className="text-sm font-semibold flex items-center gap-1.5 mb-2"><Layers className="h-4 w-4" /> {t('concentration.sharedTitle', { count: sharedSubstrate.length })}</h2>
           {noSharedSubstrate ? (
-            <p className="text-sm text-muted-foreground">No node is reached by two or more providers.</p>
+            <p className="text-sm text-muted-foreground">{t('concentration.sharedEmpty')}</p>
           ) : (
             <div className="rounded-md border divide-y">
               {sharedSubstrate.map((n) => (
                 <div key={n.key} className="px-3 py-2 text-sm flex items-center justify-between gap-2">
                   <span className="font-medium">{n.name}</span>
-                  <Badge variant="outline" className="text-[10px]">{n.reachedByProviderCount} providers</Badge>
+                  <Badge variant="outline" className="text-[10px]">{t('concentration.reachedBy', { count: n.reachedByProviderCount })}</Badge>
                 </div>
               ))}
             </div>
@@ -278,16 +263,16 @@ export function ConcentrationPage() {
 
       {/* Provider concentration ranking */}
       <div>
-        <h2 className="text-sm font-semibold mb-2">Provider concentration</h2>
+        <h2 className="text-sm font-semibold mb-2">{t('concentration.providerConcTitle')}</h2>
         {noProviderConcentration ? (
-          <p className="text-sm text-muted-foreground">No assessed provider supports a mapped critical function yet.</p>
+          <p className="text-sm text-muted-foreground">{t('concentration.providerConcEmpty')}</p>
         ) : (
           <div className="rounded-md border divide-y">
             {providerConcentration.map((p) => (
               <div key={p.key} className="px-3 py-2 text-sm flex items-center justify-between gap-2">
                 <span className="font-medium">{p.name}</span>
                 <span className="text-xs text-muted-foreground tabular-nums">
-                  {p.supportedFunctions} function(s) · weighted {p.weightedScore}
+                  {t('concentration.providerConcMeta', { count: p.supportedFunctions, score: p.weightedScore })}
                 </span>
               </div>
             ))}
@@ -298,29 +283,29 @@ export function ConcentrationPage() {
       {/* nth-party dependencies + confirm */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <h2 className="text-sm font-semibold">nth-party dependencies ({dependencies.length})</h2>
+          <h2 className="text-sm font-semibold">{t('concentration.depsTitle', { count: dependencies.length })}</h2>
           <Button
             size="sm"
             variant="outline"
             disabled={noProviderChoices}
-            title={scanButtonTitle}
+            title={noProviderChoices ? t('concentration.scanTitleNoVendors') : t('concentration.scanTitle')}
             onClick={() => setExtractOpen(true)}
           >
-            <ScanSearch className="h-3.5 w-3.5 mr-1" /> Scan vendor docs
+            <ScanSearch className="h-3.5 w-3.5 mr-1" /> {t('concentration.scanDocs')}
           </Button>
         </div>
         {noDependencies ? (
-          <p className="text-sm text-muted-foreground">No sub-provider edges yet.</p>
+          <p className="text-sm text-muted-foreground">{t('concentration.depsEmpty')}</p>
         ) : (
           <div className="rounded-md border overflow-x-auto">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Provider</TableHead>
-                  <TableHead>Sub-provider</TableHead>
-                  <TableHead>Source</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Action</TableHead>
+                  <TableHead>{t('concentration.colProvider')}</TableHead>
+                  <TableHead>{t('concentration.colSubProvider')}</TableHead>
+                  <TableHead>{t('concentration.colSource')}</TableHead>
+                  <TableHead>{t('concentration.colStatus')}</TableHead>
+                  <TableHead className="text-right">{t('concentration.colAction')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -331,19 +316,19 @@ export function ConcentrationPage() {
                     <TableCell className="text-xs text-muted-foreground">{d.source ?? '—'}</TableCell>
                     <TableCell>
                       {d.confirmed ? (
-                        <Badge variant="outline" className="text-[10px] bg-green-100 text-green-700 border-green-200">confirmed</Badge>
+                        <Badge variant="outline" className="text-[10px] bg-green-100 text-green-700 border-green-200">{t('concentration.confirmed')}</Badge>
                       ) : (
-                        <Badge variant="outline" className="text-[10px] bg-amber-100 text-amber-700 border-amber-200">unconfirmed</Badge>
+                        <Badge variant="outline" className="text-[10px] bg-amber-100 text-amber-700 border-amber-200">{t('concentration.unconfirmed')}</Badge>
                       )}
                     </TableCell>
                     <TableCell className="text-right">
                       {d.confirmed ? (
                         <Button size="sm" variant="ghost" className="h-7 text-xs text-muted-foreground" disabled={confirmDep.isPending} onClick={() => confirmDep.mutate({ id: d.id, confirmed: false })}>
-                          unconfirm
+                          {t('concentration.unconfirm')}
                         </Button>
                       ) : (
                         <Button size="sm" variant="ghost" className="h-7 px-2 text-green-600" disabled={confirmDep.isPending} onClick={() => confirmDep.mutate({ id: d.id, confirmed: true })}>
-                          <Check className="h-3.5 w-3.5 mr-1" /> Confirm
+                          <Check className="h-3.5 w-3.5 mr-1" /> {t('concentration.confirm')}
                         </Button>
                       )}
                     </TableCell>
@@ -358,19 +343,17 @@ export function ConcentrationPage() {
       {/* Critical / important functions — derived from the Register (read-only) */}
       <div>
         <div className="flex items-center justify-between mb-2">
-          <h2 className="text-sm font-semibold">Critical &amp; important functions ({functions.length})</h2>
+          <h2 className="text-sm font-semibold">{t('concentration.functionsTitle', { count: functions.length })}</h2>
           <Button asChild size="sm" variant="outline">
-            <Link href="/register">Manage in Register</Link>
+            <Link href="/register">{t('concentration.manageInRegister')}</Link>
           </Button>
         </div>
-        <p className="text-xs text-muted-foreground mb-2">
-          Functions and their providers are derived from the register&apos;s business functions and their
-          contractual arrangements — manage them in the Register, not here.
-        </p>
+        <p className="text-xs text-muted-foreground mb-2">{t('concentration.functionsHint')}</p>
         {noFunctions ? (
           <p className="text-sm text-muted-foreground">
-            No critical or important functions yet. Define business functions and their arrangements in the{' '}
-            <Link href="/register" className="underline underline-offset-2">Register</Link>.
+            {t('concentration.functionsEmptyPre')}
+            <Link href="/register" className="underline underline-offset-2">{t('register.openRegister')}</Link>
+            {t('concentration.functionsEmptyPost')}
           </p>
         ) : (
           <div className="rounded-md border divide-y">
@@ -380,7 +363,7 @@ export function ConcentrationPage() {
                   <span className="font-medium">{f.name}</span>
                   <Badge variant={f.criticality === 'critical' ? 'destructive' : 'outline'} className="text-[10px] capitalize">{f.criticality}</Badge>
                 </div>
-                <span className="text-xs text-muted-foreground">{f.dependsOn?.length ?? 0} provider(s)</span>
+                <span className="text-xs text-muted-foreground">{t('concentration.functionProviders', { count: f.dependsOn?.length ?? 0 })}</span>
               </div>
             ))}
           </div>
@@ -390,17 +373,17 @@ export function ConcentrationPage() {
       {/* Extract sub-providers dialog (RTV-72) */}
       <Dialog open={extractOpen} onOpenChange={(o) => { setExtractOpen(o); if (!o) setExtractWs(''); }}>
         <DialogContent className="sm:max-w-md">
-          <DialogHeader><DialogTitle>Scan a vendor&apos;s documents for sub-providers</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{t('concentration.dialogTitle')}</DialogTitle></DialogHeader>
           <div className="space-y-3">
             <p className="text-xs text-muted-foreground">
-              Retrieva reads the vendor&apos;s indexed evidence (SOC&nbsp;2, contracts, sub-processor lists) and
-              proposes nth-party dependency edges. Proposed edges are <strong>unconfirmed</strong> and do not
-              affect concentration scoring until you confirm them in the table.
+              {t('concentration.dialogBodyPre')}
+              <strong>{t('concentration.dialogBodyBold')}</strong>
+              {t('concentration.dialogBodyPost')}
             </p>
             <div className="space-y-1.5">
-              <Label>Vendor</Label>
+              <Label>{t('concentration.vendor')}</Label>
               {noProviderChoices ? (
-                <p className="text-xs text-muted-foreground">No vendors yet.</p>
+                <p className="text-xs text-muted-foreground">{t('concentration.noVendors')}</p>
               ) : (
                 <div className="max-h-56 overflow-y-auto rounded-md border divide-y">
                   {providerChoices.map((p) => (
@@ -419,9 +402,9 @@ export function ConcentrationPage() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => { setExtractOpen(false); setExtractWs(''); }}>Cancel</Button>
+            <Button variant="outline" onClick={() => { setExtractOpen(false); setExtractWs(''); }}>{t('concentration.cancel')}</Button>
             <Button disabled={extractDisabled} onClick={() => extractDeps.mutate(extractWs)}>
-              {extractLabel}
+              {extractDeps.isPending ? t('concentration.scanning') : t('concentration.extract')}
             </Button>
           </DialogFooter>
         </DialogContent>
