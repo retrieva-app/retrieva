@@ -12,6 +12,8 @@ interface ProvidersProps {
   initialUser?: User | null;
   authResolved?: boolean;
   initialLanguage?: string;
+  /** CSP nonce — passed to next-themes so its anti-FOUC inline script is nonce-allowed. */
+  nonce?: string;
 }
 
 export function Providers({
@@ -19,6 +21,7 @@ export function Providers({
   initialUser,
   authResolved = false,
   initialLanguage,
+  nonce,
 }: ProvidersProps) {
   return (
     <ThemeProvider
@@ -26,6 +29,7 @@ export function Providers({
       defaultTheme="dark"
       enableSystem
       disableTransitionOnChange
+      nonce={nonce}
     >
       <I18nProvider initialLanguage={initialLanguage}>
         <QueryProvider>

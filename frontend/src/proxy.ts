@@ -76,8 +76,79 @@ function adminRedirect(request: NextRequest, accessToken: string | undefined): N
   return NextResponse.redirect(new URL('/', request.url));
 }
 
+// --- Security headers / Content-Security-Policy (XSS defence-in-depth) ---------------------
+// The frontend is the HTML surface browsers render, so the CSP lives here (the backend's
+// helmet CSP only guards the JSON API). script-src is the real XSS control: 'self' + a
+// per-request nonce + 'strict-dynamic' (lets Next's nonce'd bootstrap load its own chunks);
+// NO 'unsafe-inline' for scripts. style-src keeps 'unsafe-inline' (Tailwind/Next inject inline
+// styles; style-based XSS is low-risk and CSP style-nonces are fragile with Next).
+
+const STATIC_SECURITY_HEADERS: Record<string, string> = {
+  'X-Frame-Options': 'DENY', // clickjacking (mirrors frame-ancestors 'none')
+  'X-Content-Type-Options': 'nosniff', // no MIME sniffing to text/html
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-DNS-Prefetch-Control': 'off',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+};
+
+// The browser calls the API (and websocket/SSE) cross-origin via window.__ENV__.API_URL — the SAME
+// env resolution as runtime-env.ts (API_URL → NEXT_PUBLIC_API_URL → the localhost dev fallback). The
+// connect-src MUST list those origins or every fetch/XHR/EventSource/WebSocket is blocked (proven live).
+function connectSrc(): string {
+  const api = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3007/api/v1';
+  const ws = process.env.WS_URL || process.env.NEXT_PUBLIC_WS_URL || api;
+  const origins = new Set<string>(["'self'"]);
+  for (const u of [api, ws]) {
+    try {
+      origins.add(new URL(u).origin);
+    } catch {
+      /* ignore an unparseable URL */
+    }
+  }
+  // EventSource/SSE is http(s) (covered above); websockets need the ws/wss scheme of the same host.
+  try {
+    const host = new URL(ws).host;
+    origins.add(`ws://${host}`);
+    origins.add(`wss://${host}`);
+  } catch {
+    /* ignore */
+  }
+  return [...origins].join(' ');
+}
+
+function buildCsp(nonce: string): string {
+  const dev = process.env.NODE_ENV !== 'production';
+  // dev needs 'unsafe-eval' for Next HMR / React Refresh; prod stays strict. (HMR's websocket is
+  // same-origin → covered by 'self'.)
+  const scriptExtra = dev ? " 'unsafe-eval'" : '';
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${scriptExtra}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    `connect-src ${connectSrc()}`,
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    'upgrade-insecure-requests',
+  ].join('; ');
+}
+
+function applySecurityHeaders(res: NextResponse, csp: string): NextResponse {
+  res.headers.set('Content-Security-Policy', csp);
+  for (const [k, v] of Object.entries(STATIC_SECURITY_HEADERS)) res.headers.set(k, v);
+  return res;
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Per-request nonce → the CSP script-src and (via the request header) Next's SSR, so the
+  // inline window.__ENV__ bootstrap in layout.tsx and Next's own scripts are nonce-allowed.
+  const nonce = btoa(crypto.randomUUID());
+  const csp = buildCsp(nonce);
 
   // Get tokens from cookies. The access token cookie lives 15 min; the refresh
   // token cookie lives 7 days. A present refresh token means the client can
@@ -90,7 +161,7 @@ export function proxy(request: NextRequest) {
 
   if (matchesPathBoundary(authOnlyPaths, pathname)) {
     const redirect = authOnlyRedirect(request, accessToken);
-    if (redirect) return redirect;
+    if (redirect) return applySecurityHeaders(redirect, csp);
   }
 
   // If protected path and the user has NO way to authenticate (neither a valid
@@ -101,15 +172,23 @@ export function proxy(request: NextRequest) {
     const loginUrl = new URL('/login', request.url);
     // Store the original URL to redirect back after login
     loginUrl.searchParams.set('callbackUrl', pathname);
-    return NextResponse.redirect(loginUrl);
+    return applySecurityHeaders(NextResponse.redirect(loginUrl), csp);
   }
 
   if (matchesPath(adminPaths, pathname)) {
     const redirect = adminRedirect(request, accessToken);
-    if (redirect) return redirect;
+    if (redirect) return applySecurityHeaders(redirect, csp);
   }
 
-  return NextResponse.next();
+  // Pass-through: propagate the nonce + CSP on the REQUEST headers so Next's SSR reads them
+  // and stamps the nonce onto its own scripts; set the CSP + headers on the response too.
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-nonce', nonce);
+  requestHeaders.set('Content-Security-Policy', csp);
+  return applySecurityHeaders(
+    NextResponse.next({ request: { headers: requestHeaders } }),
+    csp,
+  );
 }
 
 export const config = {

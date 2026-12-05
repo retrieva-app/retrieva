@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import './globals.css';
 import { Providers } from '@/shared/providers';
 import { getServerSessionUser } from '@/shared/server/auth-session';
@@ -77,7 +77,11 @@ async function RootLayoutContent({
   children: React.ReactNode;
   initialUserPromise: Promise<Awaited<ReturnType<typeof getServerSessionUser>>>;
 }>) {
-  const [initialUser, lang] = await Promise.all([initialUserPromise, resolveServerLanguage()]);
+  const [initialUser, lang, nonce] = await Promise.all([
+    initialUserPromise,
+    resolveServerLanguage(),
+    headers().then((h) => h.get('x-nonce') ?? undefined),
+  ]);
 
   return (
     <html lang={lang} suppressHydrationWarning>
@@ -89,6 +93,7 @@ async function RootLayoutContent({
             time and injects window.__ENV__ before hydration. One image serves every
             environment (Kargo promotes the same artifact dev->prod). Read via getApiUrl(). */}
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `window.__ENV__=${JSON.stringify({
               API_URL: process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? '',
@@ -102,7 +107,7 @@ async function RootLayoutContent({
             })};`,
           }}
         />
-        <Providers initialUser={initialUser ?? undefined} authResolved={!!initialUser} initialLanguage={lang}>
+        <Providers initialUser={initialUser ?? undefined} authResolved={!!initialUser} initialLanguage={lang} nonce={nonce}>
           {children}
         </Providers>
       </body>
