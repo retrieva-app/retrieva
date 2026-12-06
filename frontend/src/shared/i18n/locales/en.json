@@ -388,20 +388,20 @@
   },
   "landing": {
     "badge": "DORA Regulation (EU) 2022/2554",
-    "heroTitle": "Your DORA third-party risk, run by AI agents — signed off by you.",
-    "heroSubtitle": "You bring your ICT vendors and the evidence you hold; AI agents assess them against DORA, chase the missing evidence, watch for incidents, and draft the Register, contract amendments and exit plans. Your risk officer reviews each draft and signs off — Retrieva never connects to your systems, you keep accountability, and you get an audit-ready outcome instead of another tool to fill in.",
+    "heroTitle": "Your DORA third-party risk, run by AI agents, signed off by you.",
+    "heroSubtitle": "You bring your ICT vendors and the evidence you hold; AI agents assess them against DORA, chase the missing evidence, watch for incidents, and draft the Register, contract amendments and exit plans. Your risk officer reviews each draft and signs off. Retrieva never connects to your systems, you keep accountability, and you get an audit-ready outcome instead of another tool to fill in.",
     "lifecycle": {
       "heading": "Wherever you are in the DORA lifecycle",
-      "subtitle": "Three jobs, one platform — onboard a new provider, bring the estate you already run, or keep it all compliant.",
+      "subtitle": "Three jobs, one platform: onboard a new provider, bring the estate you already run, or keep it all compliant.",
       "a": {
         "tag": "A · New provider",
         "title": "Before you sign",
-        "desc": "Drop in the draft ICT contract. Retrieva gap-checks it against the Article 30 clauses, runs due diligence on the vendor, and gives your risk officer a go/no-go — before you commit a single field."
+        "desc": "Drop in the draft ICT contract. Retrieva gap-checks it against the Article 30 clauses, runs due diligence on the vendor, and gives your risk officer a go/no-go, before you commit a single field."
       },
       "b": {
         "tag": "B · Existing estate",
         "title": "Assess what you already run",
-        "desc": "Bulk-import your vendors and assess each against DORA from the evidence you hold — the Register of Information and the concentration map fall straight out of the graph."
+        "desc": "Bulk-import your vendors and assess each against DORA from the evidence you hold. The Register of Information and the concentration map fall straight out of the graph."
       },
       "c": {
         "tag": "C · Ongoing & exit",
@@ -409,15 +409,15 @@
         "desc": "Continuous surveillance watches provider incidents and CVEs, a material change reopens the assessment automatically, and every critical-or-important provider gets a documented exit blueprint."
       }
     },
-    "featuresHeading": "Every DORA capability — run by the agents, supervised by you",
+    "featuresHeading": "Every DORA capability, run by the agents, supervised by you",
     "features": {
       "gapAnalysis": {
         "title": "Evidence-grounded assessment",
-        "desc": "The engine grades each control against the evidence you actually have — every verdict cited to its source passage. Absence of proof is flagged for review, never faked as a pass."
+        "desc": "The engine grades each control against the evidence you actually have. Every verdict cited to its source passage. Absence of proof is flagged for review, never faked as a pass."
       },
       "questionnaires": {
         "title": "Vendor Questionnaires",
-        "desc": "When a vendor won’t share reports, send a tokenized security questionnaire (no account needed) — invite them to self-attest and get LLM-scored, defensible results."
+        "desc": "When a vendor won’t share reports, send a tokenized security questionnaire (no account needed), invite them to self-attest and get LLM-scored, defensible results."
       },
       "copilot": {
         "title": "DORA Copilot",
@@ -429,60 +429,60 @@
       },
       "roi": {
         "title": "Register of Information",
-        "desc": "The DORA Art. 28(3) Register (RT.01.01–RT.04.01) falls out of your live graph — no spreadsheet to maintain. Export EBA-compliant XLSX/CSV in one click."
+        "desc": "The DORA Art. 28(3) Register (RT.01.01–RT.04.01) falls out of your live graph, no spreadsheet to maintain. Export EBA-compliant XLSX/CSV in one click."
       },
       "riskRegister": {
         "title": "Risk register & remediation",
-        "desc": "Approved gaps become owned, severity-tiered risks that move through a remediation loop (open → mitigating → mitigated → accepted → closed) — every transition audited."
+        "desc": "Approved gaps become owned, severity-tiered risks that move through a remediation loop (open → mitigating → mitigated → accepted → closed), every transition audited."
       },
       "reports": {
         "title": "Regulator-Ready Reports",
-        "desc": "Generate a downloadable Word (.docx) DORA gap-analysis report per vendor — formatted for review and audit."
+        "desc": "Generate a downloadable Word (.docx) DORA gap-analysis report per vendor, formatted for review and audit."
       },
       "security": {
         "title": "Enterprise-grade security",
-        "desc": "MFA, least-privilege RBAC with entity isolation, PII detection, encrypted secrets, and a full audit log — built for regulated financial entities."
+        "desc": "MFA, least-privilege RBAC with entity isolation, PII detection, encrypted secrets, and a full audit log, built for regulated financial entities."
       },
       "concentration": {
         "title": "Concentration & nth-party graph",
-        "desc": "Map critical functions → providers → their subprocessors, and surface concentration risk and single points of failure across your whole portfolio (DORA Art. 28(4)/29) — the cross-vendor question a spreadsheet can’t answer."
+        "desc": "Map critical functions → providers → their subprocessors, and surface concentration risk and single points of failure across your whole portfolio (DORA Art. 28(4)/29), the cross-vendor question a spreadsheet can’t answer."
       },
       "multiEntity": {
         "title": "Groups & multi-entity",
-        "desc": "Run DORA for an entire group across its country entities — Belgium, Germany, France — from one account, with a consolidated Register and strict per-branch access isolation. Or a single organisation. One platform, both shapes."
+        "desc": "Run DORA for an entire group across its country entities (Belgium, Germany, France) from one account, with a consolidated Register and strict per-branch access isolation. Or a single organisation. One platform, both shapes."
       },
       "intake": {
         "title": "AI contract intake",
-        "desc": "Drop in an ICT contract: Retrieva parses it, proposes the arrangement, and shows exactly which DORA controls its clauses touch — before you commit a single field."
+        "desc": "Drop in an ICT contract: Retrieva parses it, proposes the arrangement, and shows exactly which DORA controls its clauses touch, before you commit a single field."
       },
       "coverage": {
         "title": "Honest coverage, not a fake %",
-        "desc": "See real control/evidence coverage with an evidence-derived confidence — never a vanity “compliance %”. The number is defensible because it’s grounded in cited evidence."
+        "desc": "See real control/evidence coverage with an evidence-derived confidence, never a vanity “compliance %”. The number is defensible because it’s grounded in cited evidence."
       },
       "humanReview": {
         "title": "Human-in-the-loop decisions",
-        "desc": "AI drafts; your ICT risk officer decides. Maker-checker separation of duties, mandatory override reasons, and an immutable audit trail — DORA management-body accountability by design."
+        "desc": "AI drafts; your ICT risk officer decides. Maker-checker separation of duties, mandatory override reasons, and an immutable audit trail: DORA management-body accountability by design."
       },
       "selfHost": {
         "title": "Self-hostable",
-        "desc": "Run Retrieva inside your own environment — signed images, bring-your-own datastores and models. Self-hosted with local models, no contract or evidence text leaves your perimeter."
+        "desc": "Run Retrieva inside your own environment: signed images, bring-your-own datastores and models. Self-hosted with local models, no contract or evidence text leaves your perimeter."
       }
     },
-    "ingestionHeading": "Get the evidence — even when vendors won’t hand it over",
-    "ingestionSubtitle": "Vendors stall, hide behind NDAs, or never reply. Retrieva assesses with whatever evidence exists — and turns what’s missing into a tracked risk, which is exactly what DORA requires.",
+    "ingestionHeading": "Get the evidence, even when vendors won’t hand it over",
+    "ingestionSubtitle": "Vendors stall, hide behind NDAs, or never reply. Retrieva assesses with whatever evidence exists, and turns what’s missing into a tracked risk, which is exactly what DORA requires.",
     "ingestionCardTitle": "Multi-source evidence",
     "ingestionCardSubtitle": "No single upload required",
     "ingestionItems": {
-      "files": "Upload what you have — contracts, SOC 2, ISO, DPA (PDF/DOCX/XLSX).",
-      "questionnaire": "Can’t get the documents? Send the vendor a tokenized questionnaire (no account) — they self-attest, Retrieva scores it",
-      "gap": "Vendor provides nothing? That becomes a finding — “control unverified” — recorded as risk in your Register"
+      "files": "Upload what you have: contracts, SOC 2, ISO, DPA (PDF/DOCX/XLSX).",
+      "questionnaire": "Can’t get the documents? Send the vendor a tokenized questionnaire (no account), they self-attest, Retrieva scores it",
+      "gap": "Vendor provides nothing? That becomes a finding, “control unverified”, recorded as risk in your Register"
     },
     "ingestionFootnote": "You stay accountable for every provider; Retrieva makes the gaps explicit and tracked, not hidden.",
     "howItWorksHeading": "How It Works",
     "steps": {
       "index": {
         "title": "Bring your evidence",
-        "desc": "Drop in your ICT contracts and the evidence you hold — SOC 2, ISO, DPAs. No spreadsheets, no data entry, and no integration into your systems; the agents take it from here."
+        "desc": "Drop in your ICT contracts and the evidence you hold: SOC 2, ISO, DPAs. No spreadsheets, no data entry, and no integration into your systems; the agents take it from here."
       },
       "assess": {
         "title": "Agents go to work",
@@ -490,30 +490,30 @@
       },
       "invite": {
         "title": "Agents draft the artefacts",
-        "desc": "The Register, contract amendments, exit plans and surveillance events — drafted continuously as your estate changes."
+        "desc": "The Register, contract amendments, exit plans and surveillance events, drafted continuously as your estate changes."
       },
       "ask": {
         "title": "You review & sign off",
-        "desc": "Every draft lands in your decision inbox. Agents propose; you dispose — and own the verdict, with maker-checker and a full audit trail."
+        "desc": "Every draft lands in your decision inbox. Agents propose; you dispose, and own the verdict, with maker-checker and a full audit trail."
       },
       "export": {
         "title": "Outcomes delivered",
-        "desc": "An audit-ready Register of Information, Art. 30 contract amendments and documented exit strategies — defensible in a regulator review."
+        "desc": "An audit-ready Register of Information, Art. 30 contract amendments and documented exit strategies, defensible in a regulator review."
       }
     },
     "problem": {
       "heading": "DORA vendor reviews are slow, manual, and never finished",
-      "subtitle": "Every ICT third party (Articles 28–30) has to be assessed — and re-assessed — continuously. By hand, that doesn't scale.",
+      "subtitle": "Every ICT third party (Articles 28–30) has to be assessed and re-assessed, continuously. By hand, that doesn't scale.",
       "points": {
-        "manual": "An analyst reads a 50-page contract against a checklist — for every single vendor.",
+        "manual": "An analyst reads a 50-page contract against a checklist, for every single vendor.",
         "slow": "Weeks per assessment, inconsistent between analysts, and expensive when you outsource it.",
-        "endless": "New vendors, renewals, annual reviews — the work never stops.",
+        "endless": "New vendors, renewals, annual reviews, the work never stops.",
         "accountable": "DORA has applied since January 2025, and the financial entity stays accountable for every provider."
       }
     },
     "differentiation": {
       "heading": "Not another GRC suite. Not ChatGPT.",
-      "subtitle": "The DORA Register of Information is a graph, not a list — here's what that means, capability by capability.",
+      "subtitle": "The DORA Register of Information is a graph, not a list. Here's what that means, capability by capability.",
       "table": {
         "cols": {
           "capability": "Capability",
@@ -536,11 +536,11 @@
       }
     },
     "credibility": {
-      "heading": "Grounded in the regulation — not the model's memory",
+      "heading": "Grounded in the regulation, not the model's memory",
       "subtitle": "Every finding is traceable back to the source text. Built to be audited, not to impress.",
       "points": {
         "grounded": "Built on the verbatim DORA articles plus the RTS/ITS (EUR-Lex), versioned and dated so you know exactly which text was used.",
-        "cited": "Every gap and every answer is cited back to its source — auditable evidence, not a confident guess.",
+        "cited": "Every gap and every answer is cited back to its source: auditable evidence, not a confident guess.",
         "signoff": "Article 30 contract review checks the mandatory clauses, and your expert signs off clause by clause."
       }
     },
@@ -550,11 +550,11 @@
       "points": {
         "isolation": {
           "title": "Strict tenant isolation",
-          "desc": "Each vendor's documents are walled off — enforced at both the database and the vector layers, so nothing leaks across workspaces."
+          "desc": "Each vendor's documents are walled off, enforced at both the database and the vector layers, so nothing leaks across workspaces."
         },
         "selfHosted": {
           "title": "EU-region models, gateway-governed",
-          "desc": "Embeddings and LLM calls run on EU-region models behind a governed gateway — PII masked, budgeted — and the whole stack is self-hostable with your own models for zero third-party egress."
+          "desc": "Embeddings and LLM calls run on EU-region models behind a governed gateway (PII masked, budgeted) and the whole stack is self-hostable with your own models for zero third-party egress."
         },
         "encryption": {
           "title": "Encrypted & hardened",
@@ -562,7 +562,7 @@
         },
         "erasure": {
           "title": "Real erasure",
-          "desc": "Delete a vendor and its data goes with it — documents, vectors, assessments and files are purged."
+          "desc": "Delete a vendor and its data goes with it. Documents, vectors, assessments and files are purged."
         }
       }
     },
@@ -575,7 +575,7 @@
         },
         "replace": {
           "q": "Do I have to replace my GRC tool?",
-          "a": "No. Retrieva does the evidence-heavy part — reading documents and producing cited DORA gap reports — and complements your existing registry or GRC."
+          "a": "No. Retrieva does the evidence-heavy part (reading documents and producing cited DORA gap reports) and complements your existing registry or GRC."
         },
         "frameworks": {
           "q": "What does it cover?",
@@ -587,18 +587,18 @@
         },
         "speed": {
           "q": "How fast do I get value?",
-          "a": "Upload a contract or a vendor's security documents and get a cited DORA gap report in minutes — not days."
+          "a": "Upload a contract or a vendor's security documents and get a cited DORA gap report in minutes, not days."
         }
       }
     },
     "finalCta": {
       "heading": "Turn a stack of vendor documents into a defensible DORA file.",
-      "subtitle": "Upload the evidence, get a cited gap report, review and sign. Start free — no credit card.",
+      "subtitle": "Upload the evidence, get a cited gap report, review and sign. Start free, no credit card.",
       "primary": "Get started",
       "secondary": "Sign in"
     },
     "footer": {
-      "tagline": "DORA compliance intelligence — read the evidence, cite the gaps, sign off.",
+      "tagline": "DORA compliance intelligence: read the evidence, cite the gaps, sign off.",
       "product": "Product",
       "resources": "Resources",
       "company": "Company",
@@ -616,37 +616,37 @@
       "pass": "6.5%",
       "passLabel": "of firms passed all of them",
       "fail": "93.5%",
-      "failLabel": "failed — spreadsheets can’t model the graph",
+      "failLabel": "failed: spreadsheets can’t model the graph",
       "footnote": "Top failures: incomplete contract data, missing subcontractor (nth-party) info, wrong CIF classification. Source: EBA 2024 DORA Dry Run summary."
     },
     "agents": {
       "heading": "Your always-on agents",
-      "subtitle": "A supervised AI workforce that runs third-party risk end to end. Agents propose; your analyst disposes — nothing is applied without a human sign-off.",
+      "subtitle": "A supervised AI workforce that runs third-party risk end to end. Agents propose; your analyst disposes. Nothing is applied without a human sign-off.",
       "tag": "Always on",
       "roi": {
         "title": "Autonomous Register engine",
-        "desc": "Builds the EBA Register of Information (RT.01–RT.04) from the contracts and estate you bring, and keeps it current — it falls out of the graph, no spreadsheet to maintain."
+        "desc": "Builds the EBA Register of Information (RT.01–RT.04) from the contracts and estate you bring, and keeps it current. It falls out of the graph, no spreadsheet to maintain."
       },
       "dd": {
         "title": "Intelligent due diligence & DDQs",
-        "desc": "Assesses each vendor against DORA, scores the evidence you have, flags contradictions, and chases what’s missing with tokenized questionnaires — no vendor account needed."
+        "desc": "Assesses each vendor against DORA, scores the evidence you have, flags contradictions, and chases what’s missing with tokenized questionnaires, no vendor account needed."
       },
       "contracts": {
         "title": "Contract redliner (Art. 30)",
-        "desc": "Reads each ICT contract and drafts the Art. 30 amendment clauses for every missing or weak DORA obligation — and tracks notice periods and price-review windows."
+        "desc": "Reads each ICT contract and drafts the Art. 30 amendment clauses for every missing or weak DORA obligation, and tracks notice periods and price-review windows."
       },
       "exit": {
         "title": "Dynamic exit strategy",
-        "desc": "Drafts documented exit blueprints (DORA Art. 28(8)) for every critical-or-important function — the plan to switch providers without disruption."
+        "desc": "Drafts documented exit blueprints (DORA Art. 28(8)) for every critical-or-important function, the plan to switch providers without disruption."
       },
       "surveillance": {
         "title": "Continuous CTPP surveillance",
-        "desc": "Watches provider incidents and CVEs, scores the impact, and maps the blast radius across your portfolio — informing your risk view, never auto-rating."
+        "desc": "Watches provider incidents and CVEs, scores the impact, and maps the blast radius across your portfolio, informing your risk view, never auto-rating."
       }
     },
     "tour": {
       "heading": "See the agents at work",
-      "subtitle": "A 90-second tour — you bring your estate and documents, the agents assess, draft and surveil, you review and sign off, and an audit-ready Register comes out.",
+      "subtitle": "A 90-second tour: you bring your estate and documents, the agents assess, draft and surveil, you review and sign off, and an audit-ready Register comes out.",
       "play": "Watch the product tour",
       "duration": "90 seconds"
     }

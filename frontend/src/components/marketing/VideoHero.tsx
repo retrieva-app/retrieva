@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Radar, ShieldCheck, UserCheck, FileSpreadsheet, FileText, CheckCircle2, AlertTriangle, Check, X } from 'lucide-react';
 
 /**
- * On-brand animated "product loop" — a dark app-window mock that cycles the AI-native workflow the
+ * On-brand animated "product loop", a dark app-window mock that cycles the AI-native workflow the
  * product actually runs: agents extract providers from your contracts → agents assess & draft against DORA → you review
  * and sign off in the decision inbox → the Register is delivered. "Agents propose, you dispose" shown,
  * not just told. No video toolchain; pure React/CSS. Under prefers-reduced-motion it freezes on the
@@ -106,16 +106,16 @@ const Chip = ({ children }: { children: React.ReactNode }) => (
 
 function DiscoverPanel() {
   const found = [
-    'OpenAI — API',
-    'Azure — Cloud infra',
-    'Datadog — Monitoring',
-    'SignFlow — e-Signature',
+    'OpenAI API',
+    'Azure Cloud infra',
+    'Datadog Monitoring',
+    'SignFlow e-Signature',
   ];
   return (
     <div>
       <div className="mb-4 flex items-center gap-2 rounded-xl border border-dashed border-primary/40 bg-primary/[0.04] p-4 text-sm text-muted-foreground">
         <Radar className="h-4 w-4 text-primary" />
-        Read your uploaded contracts — 4 ICT providers (incl. subprocessors) extracted, proposed to the Register
+        Read your uploaded contracts: 4 ICT providers (incl. subprocessors) extracted, proposed to the Register
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
         {found.map((f) => (
@@ -128,10 +128,10 @@ function DiscoverPanel() {
 
 function AssessPanel() {
   const rows = [
-    { c: 'Art. 28(2) — contractual arrangements', s: 'ok' },
-    { c: 'Art. 28(4) — concentration assessment', s: 'ok' },
-    { c: 'Art. 30(2)(d) — exit strategy', s: 'warn' },
-    { c: 'Art. 30(2)(e) — subcontracting chain', s: 'gap' },
+    { c: 'Art. 28(2): contractual arrangements', s: 'ok' },
+    { c: 'Art. 28(4): concentration assessment', s: 'ok' },
+    { c: 'Art. 30(2)(d): exit strategy', s: 'warn' },
+    { c: 'Art. 30(2)(e): subcontracting chain', s: 'gap' },
   ];
   return (
     <ul className="space-y-2">
@@ -156,7 +156,7 @@ function InboxPanel() {
       </div>
       <div className="rounded-xl border border-border bg-background/40 p-4">
         <div className="mb-2 flex items-center justify-between">
-          <span className="text-sm font-medium text-foreground">Azure — exit strategy</span>
+          <span className="text-sm font-medium text-foreground">Azure exit strategy</span>
           <span className="rounded-md bg-destructive/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-destructive">
             Gap · Art. 30(2)(d)
           </span>

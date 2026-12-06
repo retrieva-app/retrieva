@@ -37,25 +37,25 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://retrieva.online'),
-  title: 'Retrieva — DORA Compliance Platform',
+  title: 'Retrieva: DORA Compliance Platform',
   description:
-    'A production SaaS that automates third-party ICT-risk assessment for financial entities — document analysis against DORA, AI-scored questionnaires, a compliance copilot, and one-click EBA Register of Information export.',
+    'A production SaaS that automates third-party ICT-risk assessment for financial entities: document analysis against DORA, AI-scored questionnaires, a compliance copilot, and one-click EBA Register of Information export.',
   openGraph: {
     type: 'website',
     url: 'https://retrieva.online',
     siteName: 'Retrieva',
-    title: 'Retrieva — DORA Compliance Platform',
+    title: 'Retrieva: DORA Compliance Platform',
     description:
-      'Automate third-party ICT-risk assessment for financial entities — DORA document analysis, AI-scored questionnaires, a compliance copilot, and one-click EBA Register of Information export.',
+      'Automate third-party ICT-risk assessment for financial entities: DORA document analysis, AI-scored questionnaires, a compliance copilot, and one-click EBA Register of Information export.',
     images: [
-      { url: '/og-image.png', width: 1200, height: 630, alt: 'Retrieva — DORA compliance, AI-powered' },
+      { url: '/og-image.png', width: 1200, height: 630, alt: 'Retrieva: DORA compliance, AI-powered' },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Retrieva — DORA Compliance Platform',
+    title: 'Retrieva: DORA Compliance Platform',
     description:
-      'DORA compliance, AI-powered — third-party ICT-risk assessment, AI-scored questionnaires, one-click EBA Register.',
+      'DORA compliance, AI-powered: third-party ICT-risk assessment, AI-scored questionnaires, one-click EBA Register.',
     images: ['/og-image.png'],
   },
 };
@@ -88,7 +88,7 @@ async function RootLayoutContent({
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}
       >
-        {/* Runtime env — this layout renders dynamically (auth-session uses cookies()
+        {/* Runtime env: this layout renders dynamically (auth-session uses cookies()
             + noStore()), so the SERVER reads API_URL from the container env at request
             time and injects window.__ENV__ before hydration. One image serves every
             environment (Kargo promotes the same artifact dev->prod). Read via getApiUrl(). */}
@@ -97,7 +97,7 @@ async function RootLayoutContent({
           dangerouslySetInnerHTML={{
             __html: `window.__ENV__=${JSON.stringify({
               API_URL: process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? '',
-              // Scope-down flags (AUD-P1) — default OFF, mirror the backend env gates so the nav only
+              // Scope-down flags (AUD-P1): default OFF, mirror the backend env gates so the nav only
               // shows what the backend serves. Reversible per deployment (no rebuild). See runtime-env.ts.
               FEATURES: {
                 chat: String(process.env.CHAT_ENABLED).toLowerCase() === 'true',

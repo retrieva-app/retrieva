@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { Check, UserCheck, Bot, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-// Service-ladder pricing (redesign 2026-10; experts-claim corrected 2026-10) — Retrieva is an
+// Service-ladder pricing (redesign 2026-10; experts-claim corrected 2026-10), Retrieva is an
 // AI-native SERVICE, not a SaaS tool. The client hands over raw data; the agents do ~95%; the
 // client's OWN DORA/ICT-risk officer always signs off (there is no Retrieva-staffed expert team).
 // The tier chooses the SERVICE LEVEL (self-serve → hands-on → enterprise). Priced by the estate.
@@ -14,9 +14,9 @@ interface Plan {
   tagline: string;
   price: string;
   priceNote: string;
-  /** who reviews the AI's output and signs off — always the CLIENT's own officer. */
+  /** who reviews the AI's output and signs off, always the CLIENT's own officer. */
   reviewer: string;
-  /** the service-level SLA for the tier (onboarding/support/availability — not a compliance outcome). */
+  /** the service-level SLA for the tier (onboarding/support/availability, not a compliance outcome). */
   sla: string;
   estate: string;
   onboarding: string;
@@ -31,12 +31,12 @@ interface Plan {
 const PLANS: Plan[] = [
   {
     name: 'Supervised',
-    tagline: 'The AI agent workforce — your team reviews and signs off',
+    tagline: 'The AI agent workforce, your team reviews and signs off',
     price: 'From €499',
     priceNote: '/mo · scales with your estate',
     estate: 'Scales with your third-party estate',
     reviewer: 'Your ICT risk officer',
-    sla: 'Self-managed — you own the sign-off',
+    sla: 'Self-managed: you own the sign-off',
     onboarding: '20-day free trial',
     highlighted: false,
     ctaLabel: 'Start free trial',
@@ -44,7 +44,7 @@ const PLANS: Plan[] = [
   },
   {
     name: 'Managed',
-    tagline: 'AI agents + your expert — we set it up and run it with you',
+    tagline: 'AI agents + your expert, we set it up and run it with you',
     price: "Let's scope it",
     priceNote: 'hands-on engagement',
     estate: 'Scales with your third-party estate',
@@ -54,7 +54,7 @@ const PLANS: Plan[] = [
     highlighted: true,
     badge: 'Hands-on',
     managedNote:
-      'You hand over raw data; the agents do ~95%. We set Retrieva up for your estate, wire your source systems, and run it with you — guided onboarding, a dedicated success manager, and priority support. Your own DORA / ICT-risk officer reviews and signs off; you keep accountability.',
+      'You hand over raw data; the agents do ~95%. We set Retrieva up for your estate, wire your source systems, and run it with you: guided onboarding, a dedicated success manager, and priority support. Your own DORA / ICT-risk officer reviews and signs off; you keep accountability.',
     ctaLabel: 'Talk to us',
     ctaHref: '/contact',
   },
@@ -75,7 +75,7 @@ const PLANS: Plan[] = [
   },
 ];
 
-// The AI workforce runs on EVERY tier — these are real, shipped capabilities (verified in the
+// The AI workforce runs on EVERY tier, these are real, shipped capabilities (verified in the
 // codebase). What changes up the ladder is WHO reviews/signs off/defends and the outcome SLA.
 const INCLUDED: { title: string; detail: string }[] = [
   { title: 'Autonomous intake & assessment', detail: 'Agents extract your ICT third parties from the contracts you bring and grade them against DORA' },
@@ -83,7 +83,7 @@ const INCLUDED: { title: string; detail: string }[] = [
   { title: 'Contract redlining (Art. 30)', detail: 'Draft amendment clauses for every missing obligation' },
   { title: 'Exit strategies', detail: 'Documented exit blueprints (Art. 28(8)) for CIFs' },
   { title: 'Continuous CTPP surveillance', detail: 'Provider incidents + CVEs, blast-radius mapped' },
-  { title: 'Vendor due-diligence & DDQs', detail: 'Tokenized questionnaires, scored — no vendor account' },
+  { title: 'Vendor due-diligence & DDQs', detail: 'Tokenized questionnaires, scored (no vendor account)' },
   { title: 'Nth-party & concentration graph', detail: 'Subcontractor chains and single points of failure' },
   { title: 'Maker-checker + immutable audit', detail: 'Segregation of duties, append-only trail' },
 ];
@@ -110,13 +110,13 @@ export function PricingSection() {
           Priced around the outcome, not seats
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto">
-          You hand over raw data; the AI agents do ~95% of the work. Choose how much you want to own —
+          You hand over raw data; the AI agents do ~95% of the work. Choose how much you want to own:
           run the agents yourself, or have us set Retrieva up and run it with you. Your own DORA /
           ICT-risk officer always keeps the sign-off. You pay for the size of your estate, never per seat.
         </p>
       </div>
 
-      {/* 3 service tiers — the ladder from supervised-platform to fully-managed. */}
+      {/* 3 service tiers: the ladder from supervised-platform to fully-managed. */}
       <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
         {PLANS.map((plan, index) => (
           <motion.div
@@ -181,15 +181,15 @@ export function PricingSection() {
         ))}
       </div>
 
-      {/* The AI workforce — included on every tier; the ladder only changes the human layer. */}
+      {/* The AI workforce, included on every tier; the ladder only changes the human layer. */}
       <div className="mt-14 rounded-2xl border bg-card/50 p-8 max-w-6xl mx-auto">
         <div className="text-center mb-8 max-w-2xl mx-auto">
           <ShieldCheck className="h-8 w-8 text-primary mx-auto mb-3" />
           <h3 className="font-display text-lg font-semibold mb-1">Every tier runs the full AI agent workforce</h3>
           <p className="text-sm text-muted-foreground">
-            The agents — intake, assessment, DDQs, contract redlining, exit strategy, surveillance —
+            The agents (intake, assessment, DDQs, contract redlining, exit strategy, surveillance)
             run on every tier. <span className="text-foreground font-medium">Managed and Enterprise add
-            hands-on onboarding, a dedicated success manager and a priority SLA</span> — we help you run
+            hands-on onboarding, a dedicated success manager and a priority SLA</span>. We help you run
             it; your own officer keeps the sign-off. You never lose a capability by running a smaller estate.
           </p>
         </div>

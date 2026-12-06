@@ -388,20 +388,20 @@
   },
   "landing": {
     "badge": "Règlement DORA (UE) 2022/2554",
-    "heroTitle": "Votre risque tiers DORA, piloté par des agents IA — validé par vous.",
-    "heroSubtitle": "Vous apportez vos prestataires TIC et les preuves que vous détenez ; des agents IA les évaluent au regard de DORA, récupèrent les preuves manquantes, surveillent les incidents et rédigent le registre, les avenants et les plans de sortie. Votre responsable des risques examine chaque brouillon et le valide — Retrieva ne se connecte jamais à vos systèmes, vous gardez la responsabilité, et vous obtenez un résultat prêt pour l’audit plutôt qu’un outil de plus à remplir.",
+    "heroTitle": "Votre risque tiers DORA, piloté par des agents IA, validé par vous.",
+    "heroSubtitle": "Vous apportez vos prestataires TIC et les preuves que vous détenez ; des agents IA les évaluent au regard de DORA, récupèrent les preuves manquantes, surveillent les incidents et rédigent le registre, les avenants et les plans de sortie. Votre responsable des risques examine chaque brouillon et le valide. Retrieva ne se connecte jamais à vos systèmes, vous gardez la responsabilité, et vous obtenez un résultat prêt pour l’audit plutôt qu’un outil de plus à remplir.",
     "lifecycle": {
       "heading": "Quel que soit votre stade dans le cycle DORA",
-      "subtitle": "Trois usages, une seule plateforme — intégrer un nouveau prestataire, reprendre le parc existant, ou tout maintenir en conformité.",
+      "subtitle": "Trois usages, une seule plateforme : intégrer un nouveau prestataire, reprendre le parc existant, ou tout maintenir en conformité.",
       "a": {
         "tag": "A · Nouveau prestataire",
         "title": "Avant de signer",
-        "desc": "Déposez le projet de contrat TIC. Retrieva le confronte aux clauses de l’article 30, mène la due diligence du prestataire et donne à votre risk officer un feu vert/rouge — avant le moindre engagement."
+        "desc": "Déposez le projet de contrat TIC. Retrieva le confronte aux clauses de l’article 30, mène la due diligence du prestataire et donne à votre risk officer un feu vert/rouge, avant le moindre engagement."
       },
       "b": {
         "tag": "B · Parc existant",
         "title": "Évaluez ce que vous exploitez déjà",
-        "desc": "Importez vos prestataires en masse et évaluez chacun face à DORA à partir des preuves que vous détenez — le registre d’information et la carte de concentration découlent directement du graphe."
+        "desc": "Importez vos prestataires en masse et évaluez chacun face à DORA à partir des preuves que vous détenez. Le registre d’information et la carte de concentration découlent directement du graphe."
       },
       "c": {
         "tag": "C · Suivi & sortie",
@@ -409,15 +409,15 @@
         "desc": "La surveillance continue suit incidents et CVE des prestataires, un changement significatif rouvre automatiquement l’évaluation, et chaque prestataire critique-ou-important obtient un plan de sortie documenté."
       }
     },
-    "featuresHeading": "Chaque capacité DORA — pilotée par les agents, supervisée par vous",
+    "featuresHeading": "Chaque capacité DORA, pilotée par les agents, supervisée par vous",
     "features": {
       "gapAnalysis": {
         "title": "Évaluation fondée sur les preuves",
-        "desc": "Le moteur évalue chaque contrôle au regard des preuves réellement disponibles — chaque verdict cité à sa source. L’absence de preuve est signalée pour revue, jamais présentée comme conforme."
+        "desc": "Le moteur évalue chaque contrôle au regard des preuves réellement disponibles. Chaque verdict cité à sa source. L’absence de preuve est signalée pour revue, jamais présentée comme conforme."
       },
       "questionnaires": {
         "title": "Questionnaires fournisseurs",
-        "desc": "Quand un fournisseur ne partage pas ses rapports, envoyez un questionnaire de sécurité à jeton (sans compte) — invitez-le à s’auto-attester et obtenez des résultats notés par IA, défendables."
+        "desc": "Quand un fournisseur ne partage pas ses rapports, envoyez un questionnaire de sécurité à jeton (sans compte), invitez-le à s’auto-attester et obtenez des résultats notés par IA, défendables."
       },
       "copilot": {
         "title": "Copilote DORA",
@@ -429,60 +429,60 @@
       },
       "roi": {
         "title": "Registre d’information",
-        "desc": "Le Registre DORA Art. 28(3) (RT.01.01–RT.04.01) découle de votre graphe vivant — aucun tableur à maintenir. Export XLSX/CSV conforme EBA en un clic."
+        "desc": "Le Registre DORA Art. 28(3) (RT.01.01–RT.04.01) découle de votre graphe vivant, aucun tableur à maintenir. Export XLSX/CSV conforme EBA en un clic."
       },
       "riskRegister": {
         "title": "Registre des risques & remédiation",
-        "desc": "Les écarts approuvés deviennent des risques attribués et hiérarchisés qui suivent une boucle de remédiation (ouvert → en cours → atténué → accepté → clôturé) — chaque transition auditée."
+        "desc": "Les écarts approuvés deviennent des risques attribués et hiérarchisés qui suivent une boucle de remédiation (ouvert → en cours → atténué → accepté → clôturé), chaque transition auditée."
       },
       "reports": {
         "title": "Rapports prêts pour le régulateur",
-        "desc": "Générez par prestataire un rapport d'analyse d'écarts DORA téléchargeable au format Word (.docx) — mis en forme pour la revue et l'audit."
+        "desc": "Générez par prestataire un rapport d'analyse d'écarts DORA téléchargeable au format Word (.docx), mis en forme pour la revue et l'audit."
       },
       "security": {
         "title": "Sécurité de niveau entreprise",
-        "desc": "MFA, RBAC à moindre privilège avec isolation par entité, détection de PII, secrets chiffrés et journal d’audit complet — conçu pour les entités financières réglementées."
+        "desc": "MFA, RBAC à moindre privilège avec isolation par entité, détection de PII, secrets chiffrés et journal d’audit complet, conçu pour les entités financières réglementées."
       },
       "concentration": {
         "title": "Graphe de concentration & nème-partie",
-        "desc": "Cartographiez fonctions critiques → prestataires → leurs sous-traitants, et révélez le risque de concentration et les points uniques de défaillance sur tout votre portefeuille (DORA Art. 28(4)/29) — la question inter-fournisseurs qu’un tableur ne peut pas traiter."
+        "desc": "Cartographiez fonctions critiques → prestataires → leurs sous-traitants, et révélez le risque de concentration et les points uniques de défaillance sur tout votre portefeuille (DORA Art. 28(4)/29), la question inter-fournisseurs qu’un tableur ne peut pas traiter."
       },
       "multiEntity": {
         "title": "Groupes & multi-entités",
-        "desc": "Pilotez DORA pour tout un groupe et ses entités par pays — Belgique, Allemagne, France — depuis un seul compte, avec un Registre consolidé et une isolation stricte par filiale. Ou une organisation unique. Une plateforme, les deux modèles."
+        "desc": "Pilotez DORA pour tout un groupe et ses entités par pays (Belgique, Allemagne, France) depuis un seul compte, avec un Registre consolidé et une isolation stricte par filiale. Ou une organisation unique. Une plateforme, les deux modèles."
       },
       "intake": {
         "title": "Intake de contrat par IA",
-        "desc": "Déposez un contrat ICT : Retrieva l’analyse, propose l’arrangement et montre exactement quels contrôles DORA ses clauses touchent — avant même de saisir un champ."
+        "desc": "Déposez un contrat ICT : Retrieva l’analyse, propose l’arrangement et montre exactement quels contrôles DORA ses clauses touchent, avant même de saisir un champ."
       },
       "coverage": {
         "title": "Une couverture honnête, pas un faux %",
-        "desc": "Une vraie couverture contrôles/preuves avec une confiance dérivée des preuves — jamais un « % de conformité » cosmétique. Un chiffre défendable car ancré dans des preuves citées."
+        "desc": "Une vraie couverture contrôles/preuves avec une confiance dérivée des preuves, jamais un « % de conformité » cosmétique. Un chiffre défendable car ancré dans des preuves citées."
       },
       "humanReview": {
         "title": "Décision humaine dans la boucle",
-        "desc": "L’IA propose ; votre responsable des risques ICT décide. Séparation des tâches (maker-checker), motifs d’override obligatoires et journal d’audit inaltérable — la responsabilité de l’organe de direction DORA par conception."
+        "desc": "L’IA propose ; votre responsable des risques ICT décide. Séparation des tâches (maker-checker), motifs d’override obligatoires et journal d’audit inaltérable : la responsabilité de l’organe de direction DORA par conception."
       },
       "selfHost": {
         "title": "Auto-hébergeable",
-        "desc": "Exécutez Retrieva dans votre propre environnement — images signées, bases de données et modèles à votre choix. En auto-hébergement avec modèles locaux, aucun texte de contrat ou de preuve ne quitte votre périmètre."
+        "desc": "Exécutez Retrieva dans votre propre environnement : images signées, bases de données et modèles à votre choix. En auto-hébergement avec modèles locaux, aucun texte de contrat ou de preuve ne quitte votre périmètre."
       }
     },
-    "ingestionHeading": "Obtenez les preuves — même quand les fournisseurs ne les fournissent pas",
-    "ingestionSubtitle": "Les fournisseurs tardent, se retranchent derrière des NDA, ou ne répondent jamais. Retrieva évalue avec les preuves disponibles — et transforme ce qui manque en risque suivi, exactement ce qu’exige DORA.",
+    "ingestionHeading": "Obtenez les preuves, même quand les fournisseurs ne les fournissent pas",
+    "ingestionSubtitle": "Les fournisseurs tardent, se retranchent derrière des NDA, ou ne répondent jamais. Retrieva évalue avec les preuves disponibles, et transforme ce qui manque en risque suivi, exactement ce qu’exige DORA.",
     "ingestionCardTitle": "Preuves multi-sources",
     "ingestionCardSubtitle": "Aucun téléversement unique requis",
     "ingestionItems": {
-      "files": "Téléversez ce que vous avez — contrats, SOC 2, ISO, DPA (PDF/DOCX/XLSX).",
-      "questionnaire": "Documents indisponibles ? Envoyez au fournisseur un questionnaire à jeton (sans compte) — il s’auto-atteste, Retrieva le note",
-      "gap": "Le fournisseur ne fournit rien ? Cela devient un constat — « contrôle non vérifié » — inscrit comme risque dans votre Registre"
+      "files": "Téléversez ce que vous avez : contrats, SOC 2, ISO, DPA (PDF/DOCX/XLSX).",
+      "questionnaire": "Documents indisponibles ? Envoyez au fournisseur un questionnaire à jeton (sans compte), il s’auto-atteste, Retrieva le note",
+      "gap": "Le fournisseur ne fournit rien ? Cela devient un constat, « contrôle non vérifié », inscrit comme risque dans votre Registre"
     },
     "ingestionFootnote": "Vous restez responsable de chaque prestataire ; Retrieva rend les lacunes explicites et suivies, jamais masquées.",
     "howItWorksHeading": "Comment ça marche",
     "steps": {
       "index": {
         "title": "Apportez vos preuves",
-        "desc": "Déposez vos contrats TIC et les preuves que vous détenez — SOC 2, ISO, DPA. Pas de tableur, pas de saisie, et aucune connexion à vos systèmes ; les agents prennent le relais."
+        "desc": "Déposez vos contrats TIC et les preuves que vous détenez : SOC 2, ISO, DPA. Pas de tableur, pas de saisie, et aucune connexion à vos systèmes ; les agents prennent le relais."
       },
       "assess": {
         "title": "Les agents se mettent au travail",
@@ -490,30 +490,30 @@
       },
       "invite": {
         "title": "Les agents rédigent les artefacts",
-        "desc": "Le registre, les avenants, les plans de sortie et les événements de surveillance — rédigés en continu à mesure que votre périmètre évolue."
+        "desc": "Le registre, les avenants, les plans de sortie et les événements de surveillance, rédigés en continu à mesure que votre périmètre évolue."
       },
       "ask": {
         "title": "Vous examinez et validez",
-        "desc": "Chaque brouillon arrive dans votre file de décision. Les agents proposent ; vous décidez — et assumez le verdict, avec séparation des rôles et piste d’audit complète."
+        "desc": "Chaque brouillon arrive dans votre file de décision. Les agents proposent ; vous décidez, et assumez le verdict, avec séparation des rôles et piste d’audit complète."
       },
       "export": {
         "title": "Des résultats livrés",
-        "desc": "Un registre d’information prêt pour l’audit, des amendements de contrat Art. 30 et des stratégies de sortie documentées — défendables lors d’un contrôle."
+        "desc": "Un registre d’information prêt pour l’audit, des amendements de contrat Art. 30 et des stratégies de sortie documentées, défendables lors d’un contrôle."
       }
     },
     "problem": {
       "heading": "Évaluer ses fournisseurs DORA, c'est lent, manuel, et jamais terminé",
-      "subtitle": "Chaque tiers ICT (articles 28 à 30) doit être évalué — et réévalué — en continu. À la main, ça ne tient pas à l'échelle.",
+      "subtitle": "Chaque tiers ICT (articles 28 à 30) doit être évalué et réévalué, en continu. À la main, ça ne tient pas à l'échelle.",
       "points": {
-        "manual": "Un analyste lit un contrat de 50 pages contre une checklist — pour chaque fournisseur.",
+        "manual": "Un analyste lit un contrat de 50 pages contre une checklist, pour chaque fournisseur.",
         "slow": "Des semaines par évaluation, incohérent d'un analyste à l'autre, et cher dès qu'on l'externalise.",
-        "endless": "Nouveaux fournisseurs, renouvellements, revues annuelles — le travail ne s'arrête jamais.",
+        "endless": "Nouveaux fournisseurs, renouvellements, revues annuelles, le travail ne s'arrête jamais.",
         "accountable": "DORA s'applique depuis janvier 2025, et l'entité financière reste responsable de chaque prestataire."
       }
     },
     "differentiation": {
       "heading": "Ni une énième suite GRC. Ni ChatGPT.",
-      "subtitle": "Le Registre d'Information DORA est un graphe, pas une liste — voici ce que ça change, capacité par capacité.",
+      "subtitle": "Le Registre d'Information DORA est un graphe, pas une liste. Voici ce que ça change, capacité par capacité.",
       "table": {
         "cols": {
           "capability": "Capacité",
@@ -536,11 +536,11 @@
       }
     },
     "credibility": {
-      "heading": "Ancré sur le règlement — pas sur la mémoire du modèle",
+      "heading": "Ancré sur le règlement, pas sur la mémoire du modèle",
       "subtitle": "Chaque constat est traçable jusqu'au texte source. Conçu pour être audité, pas pour impressionner.",
       "points": {
-        "grounded": "Construit sur le texte verbatim des articles DORA + les RTS/ITS (EUR-Lex), versionné et daté — vous savez exactement quel texte a servi.",
-        "cited": "Chaque écart et chaque réponse est cité jusqu'à sa source — une preuve auditable, pas une supposition assurée.",
+        "grounded": "Construit sur le texte verbatim des articles DORA + les RTS/ITS (EUR-Lex), versionné et daté, vous savez exactement quel texte a servi.",
+        "cited": "Chaque écart et chaque réponse est cité jusqu'à sa source : une preuve auditable, pas une supposition assurée.",
         "signoff": "La revue de contrat (Art. 30) vérifie les clauses obligatoires, et votre expert signe clause par clause."
       }
     },
@@ -550,11 +550,11 @@
       "points": {
         "isolation": {
           "title": "Isolation tenant stricte",
-          "desc": "Les documents de chaque fournisseur sont cloisonnés — appliqué à la fois côté base de données et côté vecteurs, rien ne fuit entre espaces."
+          "desc": "Les documents de chaque fournisseur sont cloisonnés, appliqué à la fois côté base de données et côté vecteurs, rien ne fuit entre espaces."
         },
         "selfHosted": {
           "title": "Modèles EU, gateway gouverné",
-          "desc": "Embeddings et appels LLM tournent sur des modèles EU-region derrière un gateway gouverné — PII masquée, budgets — et tout le stack est auto-hébergeable avec vos propres modèles pour un egress tiers nul."
+          "desc": "Embeddings et appels LLM tournent sur des modèles EU-region derrière un gateway gouverné (PII masquée, budgets) et tout le stack est auto-hébergeable avec vos propres modèles pour un egress tiers nul."
         },
         "encryption": {
           "title": "Chiffré & durci",
@@ -562,7 +562,7 @@
         },
         "erasure": {
           "title": "Effacement réel",
-          "desc": "Supprimez un fournisseur et ses données partent avec — documents, vecteurs, évaluations et fichiers sont purgés."
+          "desc": "Supprimez un fournisseur et ses données partent avec : documents, vecteurs, évaluations et fichiers sont purgés."
         }
       }
     },
@@ -575,7 +575,7 @@
         },
         "replace": {
           "q": "Dois-je remplacer mon outil GRC ?",
-          "a": "Non. Retrieva fait la partie lourde — lire les documents et produire des rapports d'écarts DORA cités — et complète votre registre ou GRC existant."
+          "a": "Non. Retrieva fait la partie lourde (lire les documents et produire des rapports d'écarts DORA cités) et complète votre registre ou GRC existant."
         },
         "frameworks": {
           "q": "Qu'est-ce que ça couvre ?",
@@ -587,18 +587,18 @@
         },
         "speed": {
           "q": "En combien de temps j'ai de la valeur ?",
-          "a": "Uploadez un contrat ou les documents sécurité d'un fournisseur et obtenez un rapport d'écarts DORA cité en minutes — pas en jours."
+          "a": "Uploadez un contrat ou les documents sécurité d'un fournisseur et obtenez un rapport d'écarts DORA cité en minutes, pas en jours."
         }
       }
     },
     "finalCta": {
       "heading": "Transformez une pile de documents fournisseur en dossier DORA défendable.",
-      "subtitle": "Uploadez les preuves, obtenez un rapport d'écarts cité, relisez et signez. Démarrez gratuitement — sans carte bancaire.",
+      "subtitle": "Uploadez les preuves, obtenez un rapport d'écarts cité, relisez et signez. Démarrez gratuitement, sans carte bancaire.",
       "primary": "Commencer",
       "secondary": "Se connecter"
     },
     "footer": {
-      "tagline": "Intelligence de conformité DORA — lire les preuves, citer les écarts, signer.",
+      "tagline": "Intelligence de conformité DORA : lire les preuves, citer les écarts, signer.",
       "product": "Produit",
       "resources": "Ressources",
       "company": "Entreprise",
@@ -616,37 +616,37 @@
       "pass": "6,5 %",
       "passLabel": "des entités ont tout réussi",
       "fail": "93,5 %",
-      "failLabel": "ont échoué — le tableur ne modélise pas le graphe",
+      "failLabel": "ont échoué : le tableur ne modélise pas le graphe",
       "footnote": "Échecs les plus fréquents : données de contrat incomplètes, informations sous-traitants (nème-partie) manquantes, classification FCI erronée. Source : synthèse EBA 2024 DORA Dry Run."
     },
     "agents": {
       "heading": "Vos agents permanents",
-      "subtitle": "Une main-d’œuvre IA supervisée qui gère le risque tiers de bout en bout. Les agents proposent ; votre analyste décide — rien n’est appliqué sans validation humaine.",
+      "subtitle": "Une main-d’œuvre IA supervisée qui gère le risque tiers de bout en bout. Les agents proposent ; votre analyste décide. Rien n’est appliqué sans validation humaine.",
       "tag": "Actif en continu",
       "roi": {
         "title": "Moteur de registre autonome",
-        "desc": "Construit le registre d’information EBA (RT.01–RT.04) à partir des contrats et du parc que vous apportez, et le maintient à jour — il découle du graphe, sans tableur à entretenir."
+        "desc": "Construit le registre d’information EBA (RT.01–RT.04) à partir des contrats et du parc que vous apportez, et le maintient à jour. Il découle du graphe, sans tableur à entretenir."
       },
       "dd": {
         "title": "Due diligence & DDQ intelligentes",
-        "desc": "Évalue chaque fournisseur au regard de DORA, note les preuves disponibles, détecte les contradictions et relance ce qui manque via des questionnaires à jeton — sans compte fournisseur."
+        "desc": "Évalue chaque fournisseur au regard de DORA, note les preuves disponibles, détecte les contradictions et relance ce qui manque via des questionnaires à jeton, sans compte fournisseur."
       },
       "contracts": {
         "title": "Rédaction d’avenants (Art. 30)",
-        "desc": "Lit chaque contrat TIC et rédige les clauses d’avenant Art. 30 pour chaque obligation DORA manquante ou faible — et suit les préavis et fenêtres de révision tarifaire."
+        "desc": "Lit chaque contrat TIC et rédige les clauses d’avenant Art. 30 pour chaque obligation DORA manquante ou faible, et suit les préavis et fenêtres de révision tarifaire."
       },
       "exit": {
         "title": "Stratégie de sortie dynamique",
-        "desc": "Rédige des plans de sortie documentés (DORA Art. 28(8)) pour chaque fonction critique ou importante — le plan pour changer de prestataire sans rupture."
+        "desc": "Rédige des plans de sortie documentés (DORA Art. 28(8)) pour chaque fonction critique ou importante, le plan pour changer de prestataire sans rupture."
       },
       "surveillance": {
         "title": "Surveillance TIC critiques continue",
-        "desc": "Suit les incidents fournisseurs et les CVE, évalue l’impact et cartographie le rayon d’exposition de votre portefeuille — pour informer votre vue du risque, jamais pour noter automatiquement."
+        "desc": "Suit les incidents fournisseurs et les CVE, évalue l’impact et cartographie le rayon d’exposition de votre portefeuille, pour informer votre vue du risque, jamais pour noter automatiquement."
       }
     },
     "tour": {
       "heading": "Voyez les agents à l’œuvre",
-      "subtitle": "Un tour de 90 secondes — vous apportez votre parc et vos documents, les agents évaluent, rédigent et surveillent, vous examinez et validez, et un registre prêt pour l’audit en ressort.",
+      "subtitle": "Un tour de 90 secondes : vous apportez votre parc et vos documents, les agents évaluent, rédigent et surveillent, vous examinez et validez, et un registre prêt pour l’audit en ressort.",
       "play": "Voir la démo produit",
       "duration": "90 secondes"
     }

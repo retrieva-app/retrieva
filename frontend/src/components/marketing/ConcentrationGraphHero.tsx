@@ -3,7 +3,7 @@
 /**
  * The hero visual IS the product: a vendor → subprocessor concentration graph.
  * Two critical functions depend on three providers, which converge on ONE shared
- * substrate (the concentration) — flagged as a single point of failure. This is the
+ * substrate (the concentration), flagged as a single point of failure. This is the
  * subject-true "most characteristic thing in Retrieva's world" (the moat + logo motif),
  * not a generic big-number hero. One orchestrated load animation (edges draw, nodes
  * settle, the risk node pulses); fully static under prefers-reduced-motion.
@@ -20,9 +20,9 @@ export function ConcentrationGraphHero({ className }: { className?: string }) {
     { id: 'p3', x: 300, y: 150, label: 'Snowflake' },
   ];
   // shared substrate = SPOF: a cloud REGION the three providers all run on (OpenAI is hosted on Azure;
-  // Datadog + Snowflake also offer Azure deployments) — a real hidden nth-party concentration, and kept
+  // Datadog + Snowflake also offer Azure deployments), a real hidden nth-party concentration, and kept
   // distinct from the named provider nodes so the "everything converges on ONE substrate" reads clearly.
-  const sub = { id: 's1', x: 185, y: 262, label: 'Azure — West EU' };
+  const sub = { id: 's1', x: 185, y: 262, label: 'Azure West EU' };
   const edges = [
     ['f1', 'p1'], ['f1', 'p2'], ['f2', 'p2'], ['f2', 'p3'],
     ['p1', 's1'], ['p2', 's1'], ['p3', 's1'], // everything converges → concentration

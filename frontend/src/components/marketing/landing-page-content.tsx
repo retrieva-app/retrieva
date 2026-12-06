@@ -66,7 +66,7 @@ export function LandingPageContent() {
         </div>
       </header>
 
-      {/* Hero — the message + the live concentration graph */}
+      {/* Hero: the message + the live concentration graph */}
       <section className="container mx-auto px-4 pt-20 pb-24">
         <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-8 items-center">
           <motion.div
@@ -104,7 +104,7 @@ export function LandingPageContent() {
         </div>
       </section>
 
-      {/* The agents — the supervised AI workforce (the core differentiator) */}
+      {/* The agents: the supervised AI workforce (the core differentiator) */}
       <section className="border-y border-border/60 bg-card/40 py-24">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center max-w-2xl mx-auto mb-14">
@@ -149,7 +149,7 @@ export function LandingPageContent() {
                 </p>
               </div>
             ))}
-            {/* The trust boundary — the human sign-off completes the workforce. */}
+            {/* The trust boundary: the human sign-off completes the workforce. */}
             <div className="rounded-2xl border border-primary/30 bg-primary/[0.04] p-6">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary mb-4">
                 <UserCheck className="h-6 w-6" />
@@ -167,7 +167,7 @@ export function LandingPageContent() {
 
       <VideoHero />
 
-      {/* By the numbers — regulator-proven market validation */}
+      {/* By the numbers: regulator-proven market validation */}
       <section className="border-y border-border/60 bg-card/40 py-20">
         <div className="container mx-auto px-4 max-w-5xl text-center">
           <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tight mb-2">
@@ -214,7 +214,7 @@ export function LandingPageContent() {
         </div>
       </section>
 
-      {/* DORA lifecycle — the three jobs-to-be-done (A/B/C), situational framing before the feature grid */}
+      {/* DORA lifecycle: the three jobs-to-be-done (A/B/C), situational framing before the feature grid */}
       <section className="container mx-auto px-4 py-24">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-3">
@@ -248,7 +248,7 @@ export function LandingPageContent() {
         </div>
       </section>
 
-      {/* Features — concentration graph is featured (the moat) */}
+      {/* Features: concentration graph is featured (the moat) */}
       <section className="container mx-auto px-4 py-24">
         <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-center mb-14">
           {t('landing.featuresHeading')}
@@ -324,7 +324,7 @@ export function LandingPageContent() {
         </div>
       </section>
 
-      {/* How it works — a real sequence, so numbered */}
+      {/* How it works: a real sequence, so numbered */}
       <section className="py-24">
         <div className="container mx-auto px-4">
           <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-center mb-14">
@@ -340,7 +340,7 @@ export function LandingPageContent() {
         </div>
       </section>
 
-      {/* See it work — <ProductTour/> is built + ready (src/components/marketing/ProductTour.tsx);
+      {/* See it work: <ProductTour/> is built + ready (src/components/marketing/ProductTour.tsx);
           re-enable here once the ProductExplainer is re-rendered (the committed render predates the
           agent reframe). `cd videos && npm run render:explainer` → drop into /public/videos. */}
 
@@ -414,7 +414,7 @@ export function LandingPageContent() {
         </div>
       </section>
 
-      {/* Final CTA — dark panel with graph glow */}
+      {/* Final CTA: dark panel with graph glow */}
       <section className="container mx-auto px-4 pb-24">
         <div className="relative overflow-hidden rounded-3xl border border-primary/30 bg-card p-12 text-center">
           <div
@@ -476,7 +476,7 @@ export function LandingPageContent() {
             </div>
           </div>
           <div className="mt-10 border-t border-border/60 pt-6 text-center text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Retrieva — {t('landing.footer.rights')}
+            © {new Date().getFullYear()} Retrieva · {t('landing.footer.rights')}
           </div>
         </div>
       </footer>
@@ -536,7 +536,7 @@ type CellState = 'yes' | 'no' | 'partial';
 function ComparisonTable() {
   const { t } = useTranslation();
   // Capability rows chosen to be DORA-specific and complementary to the stats
-  // and feature sections — a scannable matrix, not a restatement of prose.
+  // and feature sections, a scannable matrix, not a restatement of prose.
   const rows: { k: string; s: CellState; g: CellState; r: CellState }[] = [
     { k: 'relationalRoi', s: 'no', g: 'partial', r: 'yes' },
     { k: 'nthParty', s: 'no', g: 'partial', r: 'yes' },
