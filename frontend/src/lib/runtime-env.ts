@@ -25,15 +25,13 @@ export function getApiUrl(): string {
 // one image serves every environment and the hide is reversible by setting the env var (no rebuild).
 //
 //   chat        ↔ backend CHAT_ENABLED                      → /chat, /conversations
-//   evaluations ↔ backend EVALUATIONS_PROCUREMENT_ENABLED   → /evaluations
 //   billing     ↔ backend BILLING_ENABLED                   → /settings/billing
 export interface FeatureFlags {
   chat: boolean;
-  evaluations: boolean;
   billing: boolean;
 }
 
-const DEFAULT_FLAGS: FeatureFlags = { chat: false, evaluations: false, billing: false };
+const DEFAULT_FLAGS: FeatureFlags = { chat: false, billing: false };
 
 export function getFeatureFlags(): FeatureFlags {
   if (typeof window !== 'undefined' && window.__ENV__?.FEATURES) {
@@ -42,7 +40,6 @@ export function getFeatureFlags(): FeatureFlags {
   // SSR / pre-hydration: read the same env the layout injects (default OFF).
   return {
     chat: String(process.env.CHAT_ENABLED).toLowerCase() === 'true',
-    evaluations: String(process.env.EVALUATIONS_PROCUREMENT_ENABLED).toLowerCase() === 'true',
     billing: String(process.env.BILLING_ENABLED).toLowerCase() === 'true',
   };
 }

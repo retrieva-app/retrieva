@@ -20,37 +20,36 @@ afterEach(() => {
 describe('getFeatureFlags (AUD-P1)', () => {
   it('defaults every flag OFF when no window.__ENV__.FEATURES is injected', () => {
     if (typeof window !== 'undefined') delete (window as { __ENV__?: unknown }).__ENV__;
-    expect(getFeatureFlags()).toEqual({ chat: false, evaluations: false, billing: false });
+    expect(getFeatureFlags()).toEqual({ chat: false, billing: false });
   });
 
   it('reads injected flags from window.__ENV__.FEATURES (merged over defaults)', () => {
     (win().window as { __ENV__?: unknown }).__ENV__ = { FEATURES: { chat: true } };
     const flags = getFeatureFlags();
     expect(flags.chat).toBe(true); // injected
-    expect(flags.evaluations).toBe(false); // default preserved for unset keys
-    expect(flags.billing).toBe(false);
+    expect(flags.billing).toBe(false); // default preserved for unset keys
   });
 });
 
 describe('filterNavByFeatures (AUD-P1)', () => {
   const items: NavItem[] = [
     { title: 'core', href: '/overview', icon }, // untagged → always visible
-    { title: 'eval', href: '/evaluations', icon, feature: 'evaluations' },
+    { title: 'bill', href: '/billing', icon, feature: 'billing' },
     { title: 'chat', href: '/chat', icon, feature: 'chat' },
   ];
 
   it('drops feature-tagged items when their flag is OFF; keeps untagged', () => {
-    const visible = filterNavByFeatures(items, { chat: false, evaluations: false, billing: false });
+    const visible = filterNavByFeatures(items, { chat: false, billing: false });
     expect(visible.map((i) => i.href)).toEqual(['/overview']);
   });
 
   it('keeps a feature-tagged item when its flag is ON', () => {
-    const visible = filterNavByFeatures(items, { chat: true, evaluations: false, billing: false });
+    const visible = filterNavByFeatures(items, { chat: true, billing: false });
     expect(visible.map((i) => i.href)).toEqual(['/overview', '/chat']);
   });
 
   it('all flags ON ⇒ every item visible', () => {
-    const visible = filterNavByFeatures(items, { chat: true, evaluations: true, billing: true });
+    const visible = filterNavByFeatures(items, { chat: true, billing: true });
     expect(visible).toHaveLength(3);
   });
 });

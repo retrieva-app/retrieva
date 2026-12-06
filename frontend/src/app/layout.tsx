@@ -101,7 +101,6 @@ async function RootLayoutContent({
               // shows what the backend serves. Reversible per deployment (no rebuild). See runtime-env.ts.
               FEATURES: {
                 chat: String(process.env.CHAT_ENABLED).toLowerCase() === 'true',
-                evaluations: String(process.env.EVALUATIONS_PROCUREMENT_ENABLED).toLowerCase() === 'true',
                 billing: String(process.env.BILLING_ENABLED).toLowerCase() === 'true',
               },
             })};`,

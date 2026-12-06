@@ -53,7 +53,6 @@ export const desktopNavSections: NavSection[] = [
     label: 'nav.sections.onboard',
     items: [
       { title: 'nav.items.addEstate', href: '/discovery', icon: PackageSearch },
-      { title: 'nav.items.onboardTool', href: '/evaluations', icon: PackageSearch, feature: 'evaluations' },
     ],
   },
   {
