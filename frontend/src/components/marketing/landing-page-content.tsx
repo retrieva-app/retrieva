@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { track } from '@vercel/analytics';
 import { useTranslation } from 'react-i18next';
 import {
   AlertTriangle,
@@ -59,8 +60,8 @@ export function LandingPageContent() {
             <Link href="/login">
               <Button variant="ghost">{t('common.signIn')}</Button>
             </Link>
-            <Link href="/register">
-              <Button>{t('common.getStarted')}</Button>
+            <Link href="/register" onClick={() => track('cta_click', { cta: 'start_free', location: 'nav' })}>
+              <Button>{t('common.startFree')}</Button>
             </Link>
           </div>
         </div>
@@ -78,18 +79,22 @@ export function LandingPageContent() {
               <ShieldCheck className="h-3.5 w-3.5 text-primary" />
               {t('landing.badge')}
             </div>
-            <h1 className="font-display text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.05] tracking-tight mb-6 text-balance">
+            <h1 className="font-display text-4xl md:text-5xl xl:text-6xl font-bold leading-[1.05] tracking-tight mb-4 text-balance">
               {t('landing.heroTitle')}
             </h1>
+            <p className="text-sm font-medium text-primary mb-4">{t('landing.heroPersona')}</p>
             <p className="text-lg text-muted-foreground max-w-xl mb-8 leading-relaxed">
               {t('landing.heroSubtitle')}
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link href="/register">
-                <Button size="lg">{t('common.startFree')}</Button>
+              <Link href="/contact" onClick={() => track('cta_click', { cta: 'book_diagnostic', location: 'hero' })}>
+                <Button size="lg" className="gap-2">
+                  {t('common.bookDiagnostic')}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
               </Link>
-              <Link href="/login">
-                <Button size="lg" variant="outline">{t('common.signIn')}</Button>
+              <Link href="/register" onClick={() => track('cta_click', { cta: 'start_free', location: 'hero' })}>
+                <Button size="lg" variant="outline">{t('common.startFree')}</Button>
               </Link>
             </div>
           </motion.div>
@@ -337,6 +342,15 @@ export function LandingPageContent() {
             <StepCard number="4" icon={<UserCheck className="h-6 w-6" />} title={t('landing.steps.ask.title')} description={t('landing.steps.ask.desc')} />
             <StepCard number="5" icon={<FileSpreadsheet className="h-6 w-6" />} title={t('landing.steps.export.title')} description={t('landing.steps.export.desc')} />
           </div>
+          <div className="mt-14 text-center">
+            <p className="font-display text-lg md:text-xl font-semibold mb-5 max-w-2xl mx-auto">{t('landing.midCta')}</p>
+            <Link href="/contact" onClick={() => track('cta_click', { cta: 'book_diagnostic', location: 'mid' })}>
+              <Button size="lg" className="gap-2">
+                {t('common.bookDiagnostic')}
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -429,13 +443,13 @@ export function LandingPageContent() {
               {t('landing.finalCta.subtitle')}
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link href="/register">
+              <Link href="/contact" onClick={() => track('cta_click', { cta: 'book_diagnostic', location: 'final' })}>
                 <Button size="lg" className="gap-2">
                   {t('landing.finalCta.primary')}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <Link href="/login">
+              <Link href="/register" onClick={() => track('cta_click', { cta: 'start_free', location: 'final' })}>
                 <Button size="lg" variant="outline">{t('landing.finalCta.secondary')}</Button>
               </Link>
             </div>

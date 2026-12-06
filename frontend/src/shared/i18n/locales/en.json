@@ -2,7 +2,8 @@
   "common": {
     "signIn": "Sign In",
     "getStarted": "Get Started",
-    "startFree": "Start Free",
+    "startFree": "Start free",
+    "bookDiagnostic": "Book a DORA diagnostic",
     "pricing": "Pricing",
     "contactSales": "Contact Sales",
     "startFreeTrial": "Start free trial",
@@ -389,7 +390,9 @@
   "landing": {
     "badge": "DORA Regulation (EU) 2022/2554",
     "heroTitle": "Your DORA third-party risk, run by AI agents, signed off by you.",
-    "heroSubtitle": "You bring your ICT vendors and the evidence you hold; AI agents assess them against DORA, chase the missing evidence, watch for incidents, and draft the Register, contract amendments and exit plans. Your risk officer reviews each draft and signs off. Retrieva never connects to your systems, you keep accountability, and you get an audit-ready outcome instead of another tool to fill in.",
+    "heroPersona": "For ICT-risk, compliance and procurement teams at DORA-regulated financial entities.",
+    "heroSubtitle": "Upload one vendor's contract and the evidence you already hold, and get a cited DORA gap report in minutes. AI agents assess every ICT third party against Articles 28 to 30 and draft the Register, contract amendments and exit plans; your risk officer reviews each one and signs off, so you keep accountability and an audit-ready file.",
+    "midCta": "See Retrieva on your own data: bring one vendor contract, get a cited DORA gap report.",
     "lifecycle": {
       "heading": "Wherever you are in the DORA lifecycle",
       "subtitle": "Three jobs, one platform: onboard a new provider, bring the estate you already run, or keep it all compliant.",
@@ -593,9 +596,9 @@
     },
     "finalCta": {
       "heading": "Turn a stack of vendor documents into a defensible DORA file.",
-      "subtitle": "Upload the evidence, get a cited gap report, review and sign. Start free, no credit card.",
-      "primary": "Get started",
-      "secondary": "Sign in"
+      "subtitle": "Book a 20-minute diagnostic: bring one vendor contract and see a cited DORA gap report on your own data. Or start free, no credit card.",
+      "primary": "Book a DORA diagnostic",
+      "secondary": "Start free"
     },
     "footer": {
       "tagline": "DORA compliance intelligence: read the evidence, cite the gaps, sign off.",

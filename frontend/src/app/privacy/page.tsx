@@ -44,12 +44,13 @@ const SECTIONS: Section[] = [
   {
     h: '4. Cookies & local storage',
     p: [
-      'Retrieva uses only strictly-necessary cookies and functional browser storage. We do not use advertising, analytics or third-party tracking cookies — so no cookie-consent banner is required. We still list everything here for transparency:',
+      'Retrieva uses only strictly-necessary cookies, functional browser storage, and a cookieless, privacy-friendly analytics (described below). We do not use advertising or third-party tracking cookies, and we set no cookies for analytics, so no cookie-consent banner is required. We list everything here for transparency:',
     ],
     list: [
       'accessToken / refreshToken — httpOnly session cookies that keep you signed in. Strictly necessary; exempt from consent under the ePrivacy Directive.',
       'Language, theme and active-workspace preferences — stored in your browser’s local storage (not cookies), set by your own actions. Functional only.',
-      'If we ever introduce analytics or marketing cookies, we will ask for your prior consent first and update this policy.',
+      'Vercel Web Analytics: the cookieless, privacy-friendly analytics from our hosting provider. It counts aggregate page views and interface events to help us improve the product; it sets no cookies, collects no personal data, and does no cross-site tracking, so it needs no consent under the ePrivacy Directive.',
+      'If we ever introduce advertising or cookie-based tracking, we will ask for your prior consent first and update this policy.',
     ],
   },
   {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
 import { cookies, headers } from 'next/headers';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
 import { Providers } from '@/shared/providers';
 import { getServerSessionUser } from '@/shared/server/auth-session';
 import { SUPPORTED_LANGUAGES, LANGUAGE_STORAGE_KEY } from '@/shared/i18n/constants';
@@ -109,6 +110,9 @@ async function RootLayoutContent({
         <Providers initialUser={initialUser ?? undefined} authResolved={!!initialUser} initialLanguage={lang} nonce={nonce}>
           {children}
         </Providers>
+        {/* Vercel Web Analytics: cookieless, first-party (served from /_vercel/insights on Vercel),
+            no PII. Inert off-Vercel. Funnel events are fired via track() on the CTAs. */}
+        <Analytics />
       </body>
     </html>
   );

@@ -40,29 +40,36 @@ export default function ContactPage() {
 
         <div className="text-center">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary/10 text-primary mb-6">
-            <Mail className="h-7 w-7" />
+            <ShieldCheck className="h-7 w-7" />
           </div>
 
-          <h1 className="text-3xl font-bold mb-4">Talk to Sales</h1>
-          <p className="text-muted-foreground max-w-sm mx-auto mb-8">
-            Interested in Enterprise? Tell us about your organisation and we&apos;ll get back to you
-            within one business day.
+          <h1 className="text-3xl font-bold mb-4">Book a DORA diagnostic</h1>
+          <p className="text-muted-foreground max-w-md mx-auto mb-8">
+            In a 20-minute call, bring one vendor contract export (PDF or DOCX). We run it through
+            Retrieva live and show you a cited DORA gap report against Articles 28 to 30. No prep, and
+            nothing to send in advance. Evaluating Managed or Enterprise? We scope it with you on the
+            same call.
           </p>
 
-          <a
-            href="mailto:sales@retrieva.online?subject=Enterprise%20inquiry%20%E2%80%94%20Retrieva"
-          >
+          <a href="mailto:sales@retrieva.online?subject=DORA%20diagnostic%20request&body=Hi%20Retrieva%2C%0A%0AI%27d%20like%20to%20book%20a%2020-minute%20DORA%20diagnostic.%0A%0ACompany%3A%0ARole%3A%0AOne%20vendor%20I%27d%20bring%3A%0A">
             <Button size="lg" className="gap-2 mb-3">
               <Mail className="h-4 w-4" />
-              Email Sales
+              Request your diagnostic
             </Button>
           </a>
 
-          <p className="text-sm text-muted-foreground mb-6">sales@retrieva.online</p>
-
-          <p className="text-sm text-muted-foreground">
-            We typically respond within 1 business day.
+          <p className="text-sm text-muted-foreground mb-8">
+            sales@retrieva.online · we reply within 1 business day.
           </p>
+
+          <div className="mx-auto max-w-md text-left rounded-xl border bg-card/50 p-5 text-sm text-muted-foreground">
+            <div className="font-semibold text-foreground mb-3">What happens next</div>
+            <ol className="space-y-2 list-decimal pl-5">
+              <li>We pick a 20-minute slot by email.</li>
+              <li>You bring one vendor contract (PDF or DOCX). Nothing else to prepare.</li>
+              <li>On the call we produce a cited gap report on your data and agree the next step.</li>
+            </ol>
+          </div>
         </div>
       </main>
 

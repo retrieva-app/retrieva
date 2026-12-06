@@ -3,6 +3,7 @@
     "signIn": "Se connecter",
     "getStarted": "Commencer",
     "startFree": "Commencer gratuitement",
+    "bookDiagnostic": "Réserver un diagnostic DORA",
     "pricing": "Tarifs",
     "contactSales": "Contacter le service commercial",
     "startFreeTrial": "Démarrer l'essai gratuit",
@@ -389,7 +390,9 @@
   "landing": {
     "badge": "Règlement DORA (UE) 2022/2554",
     "heroTitle": "Votre risque tiers DORA, piloté par des agents IA, validé par vous.",
-    "heroSubtitle": "Vous apportez vos prestataires TIC et les preuves que vous détenez ; des agents IA les évaluent au regard de DORA, récupèrent les preuves manquantes, surveillent les incidents et rédigent le registre, les avenants et les plans de sortie. Votre responsable des risques examine chaque brouillon et le valide. Retrieva ne se connecte jamais à vos systèmes, vous gardez la responsabilité, et vous obtenez un résultat prêt pour l’audit plutôt qu’un outil de plus à remplir.",
+    "heroPersona": "Pour les équipes risques TIC, conformité et achats des entités financières soumises à DORA.",
+    "heroSubtitle": "Déposez le contrat d'un fournisseur et les preuves que vous détenez déjà, et obtenez un rapport d'écarts DORA cité en quelques minutes. Des agents IA évaluent chaque tiers TIC au regard des articles 28 à 30 et rédigent le registre, les avenants et les plans de sortie ; votre responsable des risques relit chacun et valide, vous gardez la responsabilité et un dossier prêt pour l'audit.",
+    "midCta": "Voyez Retrieva sur vos propres données : apportez un contrat fournisseur, obtenez un rapport d'écarts DORA cité.",
     "lifecycle": {
       "heading": "Quel que soit votre stade dans le cycle DORA",
       "subtitle": "Trois usages, une seule plateforme : intégrer un nouveau prestataire, reprendre le parc existant, ou tout maintenir en conformité.",
@@ -593,9 +596,9 @@
     },
     "finalCta": {
       "heading": "Transformez une pile de documents fournisseur en dossier DORA défendable.",
-      "subtitle": "Uploadez les preuves, obtenez un rapport d'écarts cité, relisez et signez. Démarrez gratuitement, sans carte bancaire.",
-      "primary": "Commencer",
-      "secondary": "Se connecter"
+      "subtitle": "Réservez un diagnostic de 20 minutes : apportez un contrat fournisseur et voyez un rapport d'écarts DORA cité sur vos propres données. Ou démarrez gratuitement, sans carte bancaire.",
+      "primary": "Réserver un diagnostic DORA",
+      "secondary": "Commencer gratuitement"
     },
     "footer": {
       "tagline": "Intelligence de conformité DORA : lire les preuves, citer les écarts, signer.",
