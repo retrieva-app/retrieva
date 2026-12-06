@@ -10,7 +10,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import { PackageSearch, CheckCircle2, Loader2, ArrowRight, UploadCloud } from 'lucide-react';
+import { PackageSearch, CheckCircle2, XCircle, Loader2, ArrowRight, UploadCloud } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { PageHeader } from '@/components/ui/page-header';
@@ -22,6 +22,7 @@ import { getErrorMessage } from '@/shared/api/client';
 import {
   useDiscoveryProposalsQuery,
   useConfirmProposalMutation,
+  useDismissProposalMutation,
 } from '@/features/discovery/queries/use-discovery';
 import type { DiscoveryProposal, DiscoveryProposalStatus } from '@/features/discovery/api/discovery';
 import { EstateUploadDialog } from './estate-upload-dialog';
@@ -42,14 +43,70 @@ function proposalNote(p: DiscoveryProposal): string {
   return bits.join(' · ');
 }
 
+type ProposalActionsProps = {
+  p: DiscoveryProposal;
+  onConfirm: (p: DiscoveryProposal) => void;
+  onDismiss: (p: DiscoveryProposal) => void;
+  confirm: ReturnType<typeof useConfirmProposalMutation>;
+  dismiss: ReturnType<typeof useDismissProposalMutation>;
+};
+
+/** Status-driven actions for one proposal: View (confirmed), or Confirm + Dismiss (pending). */
+function ProposalActions({ p, onConfirm, onDismiss, confirm, dismiss }: ProposalActionsProps) {
+  const confirming = confirm.isPending && confirm.variables === p.id;
+  const dismissing = dismiss.isPending && dismiss.variables === p.id;
+
+  if (p.status === 'confirmed' && p.arrangementId) {
+    return (
+      <Button asChild variant="outline" size="sm">
+        <Link href={`/arrangements/${p.arrangementId}`}>
+          View arrangement
+          <ArrowRight className="ml-1 h-3.5 w-3.5" />
+        </Link>
+      </Button>
+    );
+  }
+
+  if (p.status !== 'pending') return null;
+
+  return (
+    <>
+      <Button size="sm" onClick={() => onConfirm(p)} disabled={confirming}>
+        {confirming ? (
+          <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+        ) : (
+          <CheckCircle2 className="mr-1.5 h-3.5 w-3.5" />
+        )}
+        Confirm
+      </Button>
+      <Button variant="ghost" size="sm" onClick={() => onDismiss(p)} disabled={dismissing}>
+        {dismissing ? (
+          <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+        ) : (
+          <XCircle className="mr-1.5 h-3.5 w-3.5" />
+        )}
+        Dismiss
+      </Button>
+    </>
+  );
+}
+
 export function DiscoveryPage() {
   const { data: proposals, isLoading } = useDiscoveryProposalsQuery();
   const confirm = useConfirmProposalMutation();
+  const dismiss = useDismissProposalMutation();
   const [uploadOpen, setUploadOpen] = useState(false);
 
   const onConfirm = (p: DiscoveryProposal) => {
     confirm.mutate(p.id, {
       onSuccess: () => toast.success(`Added ${p.externalName || 'proposal'} to the register`),
+      onError: (e) => toast.error(getErrorMessage(e)),
+    });
+  };
+
+  const onDismiss = (p: DiscoveryProposal) => {
+    dismiss.mutate(p.id, {
+      onSuccess: () => toast.success(`Dismissed ${p.externalName || 'proposal'}`),
       onError: (e) => toast.error(getErrorMessage(e)),
     });
   };
@@ -123,27 +180,13 @@ export function DiscoveryPage() {
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2">
-                      {p.status === 'confirmed' && p.arrangementId ? (
-                        <Button asChild variant="outline" size="sm">
-                          <Link href={`/arrangements/${p.arrangementId}`}>
-                            View arrangement
-                            <ArrowRight className="ml-1 h-3.5 w-3.5" />
-                          </Link>
-                        </Button>
-                      ) : p.status === 'pending' ? (
-                        <Button
-                          size="sm"
-                          onClick={() => onConfirm(p)}
-                          disabled={confirm.isPending && confirm.variables === p.id}
-                        >
-                          {confirm.isPending && confirm.variables === p.id ? (
-                            <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
-                          ) : (
-                            <CheckCircle2 className="mr-1.5 h-3.5 w-3.5" />
-                          )}
-                          Confirm
-                        </Button>
-                      ) : null}
+                      <ProposalActions
+                        p={p}
+                        onConfirm={onConfirm}
+                        onDismiss={onDismiss}
+                        confirm={confirm}
+                        dismiss={dismiss}
+                      />
                     </div>
                   </CardContent>
                 </Card>

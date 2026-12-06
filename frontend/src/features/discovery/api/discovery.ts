@@ -85,6 +85,13 @@ export const discoveryApi = {
     const res = await apiClient.post<ApiResponse<ConfirmProposalResult>>(`/discovery/proposals/${id}/confirm`);
     return res.data;
   },
+  // Drop a proposal from the inbox (no arrangement is created). Returns the updated row.
+  dismiss: async (id: string) => {
+    const res = await apiClient.post<ApiResponse<{ proposal: DiscoveryProposal }>>(
+      `/discovery/proposals/${id}/dismiss`
+    );
+    return res.data;
+  },
 
   // Preview the column mapping (one LLM call on a sample) — nothing persisted.
   genericPreview: async (input: { file?: File; rows?: unknown[] }) => {

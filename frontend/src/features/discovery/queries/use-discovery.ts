@@ -21,3 +21,14 @@ export function useConfirmProposalMutation() {
     },
   });
 }
+
+/** Dismiss a proposal → drops it from the inbox (no arrangement created). Invalidates the proposal list. */
+export function useDismissProposalMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => discoveryApi.dismiss(id),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['discovery-proposals'] });
+    },
+  });
+}
