@@ -609,7 +609,10 @@
       "getStarted": "Commencer",
       "signin": "Se connecter",
       "contact": "Contact",
-      "rights": "Tous droits réservés."
+      "rights": "Tous droits réservés.",
+      "privacy": "Confidentialité",
+      "terms": "Conditions",
+      "legal": "Mentions légales"
     },
     "stats": {
       "heading": "Le régulateur a déjà prouvé le problème",

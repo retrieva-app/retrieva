@@ -82,6 +82,11 @@ export default function ContactPage() {
               Built for DORA (Regulation EU 2022/2554) compliance.
             </span>
           </p>
+          <nav className="mt-3 flex items-center justify-center gap-4 text-xs">
+            <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
+            <Link href="/terms" className="hover:text-foreground">Terms</Link>
+            <Link href="/legal" className="hover:text-foreground">Legal notice</Link>
+          </nav>
         </div>
       </footer>
     </div>

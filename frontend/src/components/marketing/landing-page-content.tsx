@@ -489,8 +489,13 @@ export function LandingPageContent() {
               </ul>
             </div>
           </div>
-          <div className="mt-10 border-t border-border/60 pt-6 text-center text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Retrieva · {t('landing.footer.rights')}
+          <div className="mt-10 border-t border-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+            <span>© {new Date().getFullYear()} Retrieva · {t('landing.footer.rights')}</span>
+            <nav className="flex items-center gap-4">
+              <Link href="/privacy" className="hover:text-foreground">{t('landing.footer.privacy')}</Link>
+              <Link href="/terms" className="hover:text-foreground">{t('landing.footer.terms')}</Link>
+              <Link href="/legal" className="hover:text-foreground">{t('landing.footer.legal')}</Link>
+            </nav>
           </div>
         </div>
       </footer>

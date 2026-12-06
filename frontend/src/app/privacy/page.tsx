@@ -156,7 +156,8 @@ export default function PrivacyPage() {
         </div>
 
         <p className="mt-12 text-sm text-muted-foreground">
-          See also our <Link href="/terms" className="text-primary hover:underline">Terms of Service</Link>.
+          See also our <Link href="/terms" className="text-primary hover:underline">Terms of Service</Link>
+          {' '}and <Link href="/legal" className="text-primary hover:underline">Legal Notice</Link>.
         </p>
       </main>
 

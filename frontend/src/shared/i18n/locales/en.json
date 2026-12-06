@@ -609,7 +609,10 @@
       "getStarted": "Get started",
       "signin": "Sign in",
       "contact": "Contact",
-      "rights": "All rights reserved."
+      "rights": "All rights reserved.",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "legal": "Legal notice"
     },
     "stats": {
       "heading": "The regulator already proved the problem",

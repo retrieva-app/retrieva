@@ -13,6 +13,7 @@ const publicPaths = [
   '/contact', // public marketing — must be reachable without an account
   '/privacy', // legal — linked from login/register, must be reachable without an account
   '/terms', // legal — linked from login/register, must be reachable without an account
+  '/legal', // legal notice (mentions légales): public, must be reachable without an account
   '/q', // public vendor questionnaire form (no auth required)
   '/v', // public vendor evidence-upload form (token-based, no auth required)
 ];
