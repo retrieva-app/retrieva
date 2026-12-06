@@ -109,6 +109,41 @@ export function LandingPageContent() {
         </div>
       </section>
 
+      {/* The three DORA third-party workflows: the "what this does for you" framing, right under the hero */}
+      <section className="container mx-auto px-4 py-24">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-3">
+            {t('landing.lifecycle.heading')}
+          </h2>
+          <p className="text-muted-foreground text-lg">{t('landing.lifecycle.subtitle')}</p>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
+          {[
+            { k: 'a', icon: <FileSignature className="h-6 w-6" /> },
+            { k: 'b', icon: <Database className="h-6 w-6" /> },
+            { k: 'c', icon: <Radar className="h-6 w-6" /> },
+            { k: 'd', icon: <DoorOpen className="h-6 w-6" /> },
+          ].map(({ k, icon }) => (
+            <div key={k} className="rounded-2xl border border-border bg-card/50 p-7 transition-colors hover:border-primary/40">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  {icon}
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                  {t(`landing.lifecycle.${k}.tag`)}
+                </span>
+              </div>
+              <h3 className="font-display font-semibold text-lg mb-2 tracking-tight">
+                {t(`landing.lifecycle.${k}.title`)}
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {t(`landing.lifecycle.${k}.desc`)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* The agents: the supervised AI workforce (the core differentiator) */}
       <section className="border-y border-border/60 bg-card/40 py-24">
         <div className="container mx-auto px-4 max-w-6xl">
@@ -216,40 +251,6 @@ export function LandingPageContent() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* DORA lifecycle: the three jobs-to-be-done (A/B/C), situational framing before the feature grid */}
-      <section className="container mx-auto px-4 py-24">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-3">
-            {t('landing.lifecycle.heading')}
-          </h2>
-          <p className="text-muted-foreground text-lg">{t('landing.lifecycle.subtitle')}</p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-5 max-w-6xl mx-auto">
-          {[
-            { k: 'a', icon: <FileSignature className="h-6 w-6" /> },
-            { k: 'b', icon: <Database className="h-6 w-6" /> },
-            { k: 'c', icon: <Radar className="h-6 w-6" /> },
-          ].map(({ k, icon }) => (
-            <div key={k} className="rounded-2xl border border-border bg-card/50 p-7 transition-colors hover:border-primary/40">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  {icon}
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-primary">
-                  {t(`landing.lifecycle.${k}.tag`)}
-                </span>
-              </div>
-              <h3 className="font-display font-semibold text-lg mb-2 tracking-tight">
-                {t(`landing.lifecycle.${k}.title`)}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t(`landing.lifecycle.${k}.desc`)}
-              </p>
-            </div>
-          ))}
         </div>
       </section>
 

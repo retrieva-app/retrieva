@@ -394,22 +394,27 @@
     "heroSubtitle": "Upload one vendor's contract and the evidence you already hold, and get a cited DORA gap report in minutes. AI agents assess every ICT third party against Articles 28 to 30 and draft the Register, contract amendments and exit plans; your risk officer reviews each one and signs off, so you keep accountability and an audit-ready file.",
     "midCta": "See Retrieva on your own data: bring one vendor contract, get a cited DORA gap report.",
     "lifecycle": {
-      "heading": "Wherever you are in the DORA lifecycle",
-      "subtitle": "Three jobs, one platform: onboard a new provider, bring the estate you already run, or keep it all compliant.",
+      "heading": "Across the whole DORA third-party lifecycle",
+      "subtitle": "Onboard a new provider, run your existing estate, monitor material change, and plan the exit: Retrieva runs the workflow you're in.",
       "a": {
-        "tag": "A · New provider",
-        "title": "Before you sign",
-        "desc": "Drop in the draft ICT contract. Retrieva gap-checks it against the Article 30 clauses, runs due diligence on the vendor, and gives your risk officer a go/no-go, before you commit a single field."
+        "tag": "New ICT provider",
+        "title": "Due diligence before you onboard",
+        "desc": "Perform due diligence and get an approval decision before onboarding. Drop in the draft ICT contract; Retrieva gap-checks it against the Article 30 clauses, runs vendor due diligence, and gives your risk officer a go/no-go before you commit a single field."
       },
       "b": {
-        "tag": "B · Existing estate",
-        "title": "Assess what you already run",
-        "desc": "Bulk-import your vendors and assess each against DORA from the evidence you hold. The Register of Information and the concentration map fall straight out of the graph."
+        "tag": "Existing ICT provider",
+        "title": "Find the gaps, manage remediation",
+        "desc": "Identify compliance gaps across the estate you already run and work them to closure. Bulk-import your vendors, assess each against DORA from the evidence you hold, and track every finding through a remediation loop. The Register of Information and concentration map fall out of the graph."
       },
       "c": {
-        "tag": "C · Ongoing & exit",
-        "title": "Keep it compliant, plan the exit",
-        "desc": "Continuous surveillance watches provider incidents and CVEs, a material change reopens the assessment automatically, and every critical-or-important provider gets a documented exit blueprint."
+        "tag": "Change monitoring",
+        "title": "Detect material change, reassess",
+        "desc": "Detect material changes and trigger impact analysis or reassessment. Continuous surveillance watches provider incidents and CVEs, and a material change reopens the assessment automatically, so your register never drifts out of date."
+      },
+      "d": {
+        "tag": "Exit planning",
+        "title": "Plan the exit before you need it",
+        "desc": "Produce the documented exit strategy DORA Article 28(8) requires for every critical-or-important provider: a plan to switch provider or bring the service back in-house without disruption."
       }
     },
     "featuresHeading": "Every DORA capability, run by the agents, supervised by you",
