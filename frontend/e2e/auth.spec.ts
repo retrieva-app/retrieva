@@ -67,7 +67,7 @@ test.describe('Login page', () => {
     await mockWorkspaceList(page);
     await mockConversationList(page);
 
-    await page.getByLabel('Email').fill('e2e@retrieva.online');
+    await page.getByLabel('Email').fill('e2e@kanmegne.com');
     await page.getByLabel('Password').fill('ValidPass1!');
     await page.getByRole('button', { name: 'Sign in' }).click();
 

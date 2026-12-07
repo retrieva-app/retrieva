@@ -503,7 +503,8 @@ export function LandingPageContent() {
             <div>
               <div className="font-display font-semibold text-sm mb-3">{t('landing.footer.company')}</div>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="mailto:contact@retrieva.online" className="hover:text-foreground">{t('landing.footer.contact')}</a></li>
+                <li><a href="mailto:retrieva@kanmegne.com" className="hover:text-foreground">{t('landing.footer.contact')}</a></li>
+                <li><a href="mailto:retrieva@kanmegne.com" className="hover:text-foreground">retrieva@kanmegne.com</a></li>
               </ul>
             </div>
           </div>

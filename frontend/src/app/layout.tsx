@@ -37,13 +37,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://retrieva.online'),
+  metadataBase: new URL('https://retrieva.kanmegne.com'),
   title: 'Retrieva: DORA Compliance Platform',
   description:
     'A production SaaS that automates third-party ICT-risk assessment for financial entities: document analysis against DORA, AI-scored questionnaires, a compliance copilot, and one-click EBA Register of Information export.',
   openGraph: {
     type: 'website',
-    url: 'https://retrieva.online',
+    url: 'https://retrieva.kanmegne.com',
     siteName: 'Retrieva',
     title: 'Retrieva: DORA Compliance Platform',
     description:

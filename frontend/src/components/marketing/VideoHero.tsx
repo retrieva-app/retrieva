@@ -48,7 +48,7 @@ export function VideoHero() {
           <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
           <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
           <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
-          <span className="ml-3 font-mono text-xs text-muted-foreground">retrieva.online · workspace</span>
+          <span className="ml-3 font-mono text-xs text-muted-foreground">retrieva.kanmegne.com · workspace</span>
         </div>
 
         <div className="grid sm:grid-cols-[220px_1fr]">

@@ -24,7 +24,7 @@ const SECTIONS: Section[] = [
     h: '1. Publisher of the website (Éditeur)',
     p: [
       'This website is published by [legal entity name / sole trader], [legal form, e.g. SAS or auto-entrepreneur], [share capital if a company], with its registered office at [registered address].',
-      'Registration: [SIREN / RCS number]. Intra-community VAT: [VAT number]. Contact: contact@retrieva.online.',
+      'Registration: [SIREN / RCS number]. Intra-community VAT: [VAT number]. Contact: retrieva@kanmegne.com.',
     ],
   },
   {
@@ -61,7 +61,7 @@ const SECTIONS: Section[] = [
   {
     h: '7. Contact',
     p: [
-      'For any legal or privacy question: contact@retrieva.online (general) or privacy@retrieva.online (data protection).',
+      'For any legal or privacy question: retrieva@kanmegne.com.',
       'This document is a template and should be reviewed by qualified counsel before production use; every bracketed field must be completed with the publisher\'s real legal details.',
     ],
   },

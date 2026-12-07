@@ -91,7 +91,7 @@ const SECTIONS: Section[] = [
   },
   {
     h: '12. Contact',
-    p: ['Questions about these Terms: contact@retrieva.online.'],
+    p: ['Questions about these Terms: retrieva@kanmegne.com.'],
   },
 ];
 

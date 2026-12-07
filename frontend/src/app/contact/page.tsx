@@ -51,7 +51,7 @@ export default function ContactPage() {
             same call.
           </p>
 
-          <a href="mailto:sales@retrieva.online?subject=DORA%20diagnostic%20request&body=Hi%20Retrieva%2C%0A%0AI%27d%20like%20to%20book%20a%2020-minute%20DORA%20diagnostic.%0A%0ACompany%3A%0ARole%3A%0AOne%20vendor%20I%27d%20bring%3A%0A">
+          <a href="mailto:retrieva@kanmegne.com?subject=DORA%20diagnostic%20request&body=Hi%20Retrieva%2C%0A%0AI%27d%20like%20to%20book%20a%2020-minute%20DORA%20diagnostic.%0A%0ACompany%3A%0ARole%3A%0AOne%20vendor%20I%27d%20bring%3A%0A">
             <Button size="lg" className="gap-2 mb-3">
               <Mail className="h-4 w-4" />
               Request your diagnostic
@@ -59,7 +59,7 @@ export default function ContactPage() {
           </a>
 
           <p className="text-sm text-muted-foreground mb-8">
-            sales@retrieva.online · we reply within 1 business day.
+            retrieva@kanmegne.com · we reply within 1 business day.
           </p>
 
           <div className="mx-auto max-w-md text-left rounded-xl border bg-card/50 p-5 text-sm text-muted-foreground">

@@ -6,7 +6,7 @@ Retrieva automates third-party ICT risk assessments under **DORA (Regulation EU 
 vendor documentation, get a structured compliance gap report in minutes, and ask follow-up questions to
 an AI copilot grounded on your documents and the built-in DORA knowledge base.
 
-**Docs:** [andrelair-platform.github.io/retrieva](https://andrelair-platform.github.io/retrieva/) · **Live:** [retrieva.online](https://retrieva.online)
+**Docs:** [andrelair-platform.github.io/retrieva](https://andrelair-platform.github.io/retrieva/) · **Live:** [retrieva.kanmegne.com](https://retrieva.kanmegne.com)
 
 > **Repo layout (post-split, RFC #474).** This repository is the **frontend** (Next.js) + the docs +
 > the local-run `docker-compose.yml`. The **backend** (Express 5 + Drizzle/PostgreSQL + LangChain RAG API)
@@ -137,7 +137,7 @@ docker compose down -v && docker compose up   # full clean reset (wipes volumes)
 
 > **Deployment:** the **one-command `docker-compose` stack** above is the reference / self-host path.
 > The **managed deployment target** is **Vercel** (frontend) + **Fly.io** (backend) + **Neon**
-> (PostgreSQL) — the same env-agnostic image, config injected at runtime. Live at **retrieva.online**.
+> (PostgreSQL) — the same env-agnostic image, config injected at runtime. Live at **retrieva.kanmegne.com**.
 
 ---
 

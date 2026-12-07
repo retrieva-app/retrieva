@@ -234,7 +234,7 @@ export function Scene09CTA() {
             color: COLORS.blue,
             letterSpacing: '0.01em',
           }}>
-            retrieva.online
+            retrieva.kanmegne.com
           </span>
           <span style={{
             display: 'inline-block',

@@ -20,7 +20,7 @@ const MOCK_ACCESS_TOKEN = 'mock-e2e-access-token';
 export const MOCK_USER = {
   id: 'user-e2e-001',
   name: 'E2E Tester',
-  email: 'e2e@retrieva.online',
+  email: 'e2e@kanmegne.com',
   role: 'admin' as const,
   isEmailVerified: true,
   organizationId: 'org-e2e-001',

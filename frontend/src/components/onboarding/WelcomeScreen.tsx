@@ -49,7 +49,7 @@ export function WelcomeScreen() {
       title: 'Read the playbook',
       description: 'A step-by-step guide to everything Retrieva can do for your team.',
       cta: 'Open playbook',
-      onClick: () => dismiss(() => window.open('https://retrieva.online', '_blank')),
+      onClick: () => dismiss(() => window.open('https://retrieva.kanmegne.com', '_blank')),
     },
   ];
 

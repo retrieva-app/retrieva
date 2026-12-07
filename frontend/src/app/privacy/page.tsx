@@ -20,7 +20,7 @@ const SECTIONS: Section[] = [
     h: '1. Who we are (data controller)',
     p: [
       'Retrieva ("Retrieva", "we", "us") is a third-party ICT-risk management platform for financial entities, operated by [legal entity name], [registered address], [company registration number].',
-      'For any privacy question or to exercise your rights, contact us at privacy@retrieva.online.',
+      'For any privacy question or to exercise your rights, contact us at retrieva@kanmegne.com.',
     ],
   },
   {
@@ -63,7 +63,7 @@ const SECTIONS: Section[] = [
       'Resend — delivery of transactional emails (verification, resets, alerts).',
       'Cloudflare — DNS, CDN and inbound email routing.',
       'AI model providers (EU-region) — embeddings and language-model inference are called through a governed gateway (with PII masking and budgets). The platform is also self-hostable with your own models for zero third-party egress.',
-      'A full, current list of sub-processors is available on request at privacy@retrieva.online.',
+      'A full, current list of sub-processors is available on request at retrieva@kanmegne.com.',
     ],
   },
   {
@@ -90,7 +90,7 @@ const SECTIONS: Section[] = [
   {
     h: '9. Your rights',
     p: [
-      'Under the GDPR you may request access, rectification, erasure, restriction, portability, and object to certain processing. Exercise any right by emailing privacy@retrieva.online; we will respond within the statutory time limits.',
+      'Under the GDPR you may request access, rectification, erasure, restriction, portability, and object to certain processing. Exercise any right by emailing retrieva@kanmegne.com; we will respond within the statutory time limits.',
       'You also have the right to lodge a complaint with your supervisory authority (in France, the CNIL).',
     ],
   },
