@@ -27,6 +27,8 @@ import {
 import { billingApi } from '@/shared/api/billing';
 import { organizationsApi } from '@/shared/api/organizations';
 import { navigateWindowTo } from '@/lib/navigation';
+import { useArrangementsQuery } from '@/features/arrangements/queries/use-arrangements-query';
+import { PlanPicker } from './plan-picker';
 
 function getDaysLeft(trialEndsAt: string | null | undefined): number | null {
   if (!trialEndsAt) return null;
@@ -163,6 +165,9 @@ export function BillingSettingsPage() {
     },
   });
 
+  const { data: arrangements } = useArrangementsQuery();
+  const providerCount = arrangements?.length;
+
   const { daysLeft, flags, planLabel, portalButtonLabel } = billingView(orgData, t);
   const trialDaysLeftVisible = showTrialDaysLeft(flags.isTrialing, daysLeft);
   const trialEndedVisible = showTrialEnded(flags.isTrialing, daysLeft);
@@ -199,6 +204,15 @@ export function BillingSettingsPage() {
           {renderStatusDetails({ flags, trialDaysLeftVisible, trialEndedVisible, daysLeft, t })}
         </CardContent>
       </Card>
+
+      {/* Choose a plan (self-serve) — shown until the org is on an active paid plan */}
+      {!flags.isActive && (
+        <Card className="mb-6">
+          <CardContent className="pt-6">
+            <PlanPicker providerCount={providerCount} />
+          </CardContent>
+        </Card>
+      )}
 
       {/* Manage Billing */}
       <Card>
