@@ -487,6 +487,10 @@
     },
     "ingestionFootnote": "You stay accountable for every provider; Retrieva makes the gaps explicit and tracked, not hidden.",
     "howItWorksHeading": "How It Works",
+    "seeItWork": {
+      "heading": "See it work",
+      "subtitle": "A 54-second tour: the concentration graph, the four workflows, agents that assess and cite, and an audit-ready Register out the other end."
+    },
     "steps": {
       "index": {
         "title": "Bring your evidence",

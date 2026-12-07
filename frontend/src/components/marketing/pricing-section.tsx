@@ -24,6 +24,8 @@ interface Plan {
   badge?: string;
   /** the managed-service promise (Managed/Enterprise only). */
   managedNote?: string;
+  /** Supervised only: the visible price ladder by estate size. */
+  bands?: { label: string; estate: string; price: string }[];
   ctaLabel: string;
   ctaHref: string;
 }
@@ -33,29 +35,34 @@ const PLANS: Plan[] = [
     name: 'Supervised',
     tagline: 'The AI agent workforce, your team reviews and signs off',
     price: 'From €499',
-    priceNote: '/mo · scales with your estate',
-    estate: 'Scales with your third-party estate',
+    priceNote: '/mo · billed by third-party estate · 2 months free annually',
+    estate: 'Up to 250 providers',
     reviewer: 'Your ICT risk officer',
     sla: 'Self-managed: you own the sign-off',
-    onboarding: '20-day free trial',
+    onboarding: '20-day free trial, no card',
     highlighted: false,
+    bands: [
+      { label: 'Starter', estate: 'Up to 25 providers', price: '€499/mo' },
+      { label: 'Growth', estate: '26 to 100 providers', price: '€999/mo' },
+      { label: 'Scale', estate: '101 to 250 providers', price: '€1,999/mo' },
+    ],
     ctaLabel: 'Start free trial',
     ctaHref: '/register',
   },
   {
     name: 'Managed',
-    tagline: 'AI agents + your expert, we set it up and run it with you',
+    tagline: 'AI agents + our team set it up and run it with you',
     price: "Let's scope it",
-    priceNote: 'hands-on engagement',
+    priceNote: 'guided engagement · annual',
     estate: 'Scales with your third-party estate',
     reviewer: 'Your DORA / ICT-risk officer',
     sla: 'Guided onboarding + priority SLA',
     onboarding: 'Guided onboarding',
     highlighted: true,
-    badge: 'Hands-on',
+    badge: 'Recommended',
     managedNote:
-      'You hand over raw data; the agents do ~95%. We set Retrieva up for your estate, wire your source systems, and run it with you: guided onboarding, a dedicated success manager, and priority support. Your own DORA / ICT-risk officer reviews and signs off; you keep accountability.',
-    ctaLabel: 'Talk to us',
+      'For compliance teams without the capacity to self-run. You hand over raw data; the agents do ~95%. We set Retrieva up for your estate, wire your source systems, and run it with you: guided onboarding, a dedicated success manager, and priority support. Your own DORA / ICT-risk officer reviews and signs off; you keep accountability.',
+    ctaLabel: 'Book a DORA diagnostic',
     ctaHref: '/contact',
   },
   {
@@ -102,6 +109,20 @@ function FeatureRow({ label, value }: FeatureRowProps) {
   );
 }
 
+function PriceLadder({ bands }: { bands: NonNullable<Plan['bands']> }) {
+  return (
+    <div className="mt-3 rounded-lg border border-border/60 bg-muted/20 p-2.5 space-y-1.5">
+      {bands.map((b) => (
+        <div key={b.label} className="flex items-center justify-between gap-2 text-[11px]">
+          <span className="font-medium text-foreground">{b.label}</span>
+          <span className="text-muted-foreground">{b.estate}</span>
+          <span className="font-mono font-semibold text-foreground">{b.price}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function PricingSection() {
   return (
     <section className="container mx-auto px-4 py-24">
@@ -110,6 +131,7 @@ export function PricingSection() {
           Priced around the outcome, not seats
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto">
+          Built for compliance teams at regulated financial entities doing DORA without a big GRC team.
           You hand over raw data; the AI agents do ~95% of the work. Choose how much you want to own:
           run the agents yourself, or have us set Retrieva up and run it with you. Your own DORA /
           ICT-risk officer always keeps the sign-off. You pay for the size of your estate, never per seat.
@@ -141,6 +163,7 @@ export function PricingSection() {
             <div className="mb-5">
               <div className="font-display text-3xl font-bold tracking-tight">{plan.price}</div>
               <p className="text-xs text-muted-foreground mt-1">{plan.priceNote}</p>
+              {plan.bands && <PriceLadder bands={plan.bands} />}
             </div>
 
             <div className="flex-1">

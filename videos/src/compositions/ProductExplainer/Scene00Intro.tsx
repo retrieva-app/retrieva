@@ -10,6 +10,7 @@ import { COLORS, FONTS, FONT_SIZES, RADIUS } from '../../lib/brand';
 import { computeSpring } from '../../lib/spring';
 import { Logo } from '../../components/Logo';
 import { Badge } from '../../components/Badge';
+import { Icon } from '../../components/Icon';
 import { ComplianceRing } from '../../components/ComplianceRing';
 import { StatPill } from '../../components/StatPill';
 
@@ -167,7 +168,7 @@ export function Scene00Intro() {
           borderRadius: RADIUS.lg,
           opacity: computeSpring(frame, fps, 55, 'smooth', 0, 1),
         }}>
-          <span style={{ fontSize: 16 }}>⚠️</span>
+          <span style={{ display: 'flex', flexShrink: 0 }}><Icon name="alertTriangle" size={16} color={COLORS.orange} /></span>
           <span style={{ fontFamily: FONTS.sans, fontSize: 13, color: COLORS.textMuted, lineHeight: 1.4 }}>
             <span style={{ color: COLORS.orange, fontWeight: 600 }}>DORA Art. 2 </span>
             — applicable to 22,000+ financial entities since{' '}

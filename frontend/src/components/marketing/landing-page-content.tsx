@@ -355,9 +355,26 @@ export function LandingPageContent() {
         </div>
       </section>
 
-      {/* See it work: <ProductTour/> is built + ready (src/components/marketing/ProductTour.tsx);
-          re-enable here once the ProductExplainer is re-rendered (the committed render predates the
-          agent reframe). `cd videos && npm run render:explainer` → drop into /public/videos. */}
+      {/* See it work: the restoried product explainer (videos/ Remotion render), click-to-play with VO */}
+      <section className="container mx-auto px-4 pb-24">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-3">
+            {t('landing.seeItWork.heading')}
+          </h2>
+          <p className="text-muted-foreground text-lg">{t('landing.seeItWork.subtitle')}</p>
+        </div>
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
+          <video
+            className="w-full"
+            controls
+            preload="metadata"
+            poster="/videos/product-explainer-poster.jpg"
+            src="/videos/product-explainer.mp4"
+          >
+            <track kind="captions" />
+          </video>
+        </div>
+      </section>
 
       {/* Regulatory credibility */}
       <section className="container mx-auto px-4 py-24 max-w-3xl">

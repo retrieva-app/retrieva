@@ -16,11 +16,11 @@ import { DemoOverlay } from './compositions/DemoOverlay';
 export function RemotionRoot() {
   return (
     <>
-      {/* Product Explainer — 81s @ 30fps */}
+      {/* Product Explainer — 54s @ 30fps (jobs-led restory + voiceover) */}
       <Composition
         id="ProductExplainer"
         component={ProductExplainer}
-        durationInFrames={2430}
+        durationInFrames={1620}
         fps={FPS}
         width={CANVAS.wide.width}
         height={CANVAS.wide.height}

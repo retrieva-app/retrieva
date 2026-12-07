@@ -4,6 +4,7 @@ import { COLORS, FONTS, FONT_SIZES, RADIUS, SHADOWS } from '../../lib/brand';
 import { computeSpring } from '../../lib/spring';
 import { SectionTitle } from '../../components/SectionTitle';
 import { Badge } from '../../components/Badge';
+import { Icon } from '../../components/Icon';
 
 const ALERTS = [
   {
@@ -92,11 +93,10 @@ export function Scene06Alerts() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   color: alert.color,
-                  fontSize: 20,
                   flexShrink: 0,
                 }}
               >
-                🔔
+                <Icon name="bell" size={20} color={alert.color} />
               </div>
 
               <div style={{ flex: 1, minWidth: 0 }}>

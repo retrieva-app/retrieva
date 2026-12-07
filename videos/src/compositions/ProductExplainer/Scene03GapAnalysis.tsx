@@ -10,6 +10,7 @@ import { computeSpring } from '../../lib/spring';
 import { SectionTitle } from '../../components/SectionTitle';
 import { GapBadge } from '../../components/GapBadge';
 import { ComplianceRing } from '../../components/ComplianceRing';
+import { Icon } from '../../components/Icon';
 
 const CLAUSES = [
   { article: 'Art. 5',  title: 'ICT Risk Governance',          status: 'covered'  as const },
@@ -155,8 +156,9 @@ export function Scene03GapAnalysis() {
             borderRadius: RADIUS.full,
             opacity: computeSpring(frame, fps, 120, 'smooth', 0, 1),
           }}>
-            <span style={{ fontFamily: FONTS.sans, fontSize: 12, color: COLORS.blue, fontWeight: 600 }}>
-              ⚡ Analysis complete in &lt; 2 minutes
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: FONTS.sans, fontSize: 12, color: COLORS.blue, fontWeight: 600 }}>
+              <Icon name="zap" size={14} color={COLORS.blue} />
+              Analysis complete in &lt; 2 minutes
             </span>
           </div>
         </div>
@@ -190,7 +192,7 @@ export function Scene03GapAnalysis() {
             marginTop: 8,
             opacity: computeSpring(frame, fps, 180, 'smooth', 0, 1),
           }}>
-            <span style={{ fontSize: 16 }}>📋</span>
+            <span style={{ display: 'flex' }}><Icon name="clipboard" size={16} color={COLORS.green} /></span>
             <span style={{ fontFamily: FONTS.sans, fontSize: 12, color: COLORS.textMuted }}>
               Export EBA Art. 28(3) RoI — one click
             </span>

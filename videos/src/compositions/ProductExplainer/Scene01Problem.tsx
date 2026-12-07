@@ -7,24 +7,25 @@ import React from 'react';
 import { useCurrentFrame, useVideoConfig } from 'remotion';
 import { COLORS, FONTS, FONT_SIZES, RADIUS, SHADOWS } from '../../lib/brand';
 import { computeSpring } from '../../lib/spring';
+import { Icon, type IconName } from '../../components/Icon';
 
 const PAINS = [
   {
-    icon: '📊',
+    icon: 'barChart',
     color: COLORS.orange,
     title: 'Hand-built spreadsheets',
     desc: '50+ vendors mapped to DORA by hand, tab by tab. One change cascades into broken formulas and missing clauses.',
     stat: '3–8 weeks per cycle',
   },
   {
-    icon: '📧',
+    icon: 'mail',
     color: COLORS.orange,
     title: 'Manual vendor reviews',
     desc: 'Assessing each provider against 28 DORA articles by hand — chasing responses for months, no audit trail, no scoring.',
     stat: '60% response rate',
   },
   {
-    icon: '🚨',
+    icon: 'siren',
     color: COLORS.red,
     title: 'Regulatory exposure',
     desc: 'Review by hand and one missed gap slips through — enough to trigger enforcement action from your NCA.',
@@ -107,7 +108,7 @@ export function Scene01Problem() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ fontSize: 28 }}>{pain.icon}</span>
+                <Icon name={pain.icon as IconName} size={28} color={pain.color} />
                 <span style={{
                   fontFamily: FONTS.sans,
                   fontSize: FONT_SIZES.base,
@@ -168,7 +169,7 @@ export function Scene01Problem() {
         opacity: computeSpring(frame, fps, 90, 'smooth', 0, 1),
         transform: `translateY(${computeSpring(frame, fps, 90, 'smooth', 12, 0)}px)`,
       }}>
-        <span style={{ fontSize: 20, flexShrink: 0 }}>⚖️</span>
+        <span style={{ flexShrink: 0, display: 'flex' }}><Icon name="scale" size={20} color={COLORS.orange} /></span>
         <span style={{ fontFamily: FONTS.sans, fontSize: 14, color: COLORS.textMuted, lineHeight: 1.5 }}>
           <span style={{ color: COLORS.orange, fontWeight: 700 }}>DORA Regulation Art. 2</span>
           {' '}— Supervisory penalties of up to{' '}

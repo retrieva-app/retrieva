@@ -487,6 +487,10 @@
     },
     "ingestionFootnote": "Vous restez responsable de chaque prestataire ; Retrieva rend les lacunes explicites et suivies, jamais masquées.",
     "howItWorksHeading": "Comment ça marche",
+    "seeItWork": {
+      "heading": "Voyez-le à l'œuvre",
+      "subtitle": "Un tour de 54 secondes : le graphe de concentration, les quatre workflows, des agents qui évaluent et citent, et un registre prêt pour l'audit en sortie."
+    },
     "steps": {
       "index": {
         "title": "Apportez vos preuves",
