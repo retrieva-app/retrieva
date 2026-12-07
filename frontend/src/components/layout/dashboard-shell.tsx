@@ -7,6 +7,7 @@ import { MobileSidebar } from '@/components/layout/mobile-sidebar';
 import { ModalOutlet } from '@/components/layout/modal-outlet';
 import { Sidebar } from '@/components/layout/sidebar';
 import { TrialBanner } from '@/components/layout/trial-banner';
+import { OverLimitGuard } from '@/components/layout/over-limit-guard';
 
 const WelcomeScreen = lazy(() =>
   import('@/components/onboarding/WelcomeScreen').then((m) => ({ default: m.WelcomeScreen })),
@@ -48,6 +49,7 @@ export function DashboardShell({ children, initialUser: user }: DashboardShellPr
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header />
         <TrialBanner />
+        <OverLimitGuard />
         <main id="main-content" tabIndex={-1} className="flex-1 overflow-auto">
           {children}
         </main>

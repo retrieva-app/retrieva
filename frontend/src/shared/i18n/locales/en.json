@@ -393,6 +393,12 @@
     "ended": "Your free trial has ended. Choose a plan to continue.",
     "cta": "Choose a plan"
   },
+  "planLimit": {
+    "banner": "You have {{count}} providers; your {{plan}} plan covers {{limit}}. Upgrade to stay within your plan.",
+    "modalTitle": "You're over your plan",
+    "cta": "Upgrade plan",
+    "later": "Later"
+  },
   "landing": {
     "badge": "DORA Regulation (EU) 2022/2554",
     "heroTitle": "Your DORA third-party risk, run by AI agents, signed off by you.",

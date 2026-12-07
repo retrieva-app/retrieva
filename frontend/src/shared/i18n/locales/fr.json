@@ -393,6 +393,12 @@
     "ended": "Votre essai gratuit est terminé. Choisissez une offre pour continuer.",
     "cta": "Choisir une offre"
   },
+  "planLimit": {
+    "banner": "Vous avez {{count}} prestataires ; votre offre {{plan}} en couvre {{limit}}. Passez à une offre supérieure.",
+    "modalTitle": "Vous dépassez votre offre",
+    "cta": "Changer d'offre",
+    "later": "Plus tard"
+  },
   "landing": {
     "badge": "Règlement DORA (UE) 2022/2554",
     "heroTitle": "Votre risque tiers DORA, piloté par des agents IA, validé par vous.",
