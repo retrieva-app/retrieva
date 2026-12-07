@@ -387,6 +387,12 @@
       }
     }
   },
+  "trialBanner": {
+    "daysLeft": "Il reste {{count}} jours d'essai gratuit. Choisissez une offre pour garder votre registre actif.",
+    "lastDay": "Votre essai gratuit se termine aujourd'hui. Choisissez une offre pour garder votre registre actif.",
+    "ended": "Votre essai gratuit est terminé. Choisissez une offre pour continuer.",
+    "cta": "Choisir une offre"
+  },
   "landing": {
     "badge": "Règlement DORA (UE) 2022/2554",
     "heroTitle": "Votre risque tiers DORA, piloté par des agents IA, validé par vous.",

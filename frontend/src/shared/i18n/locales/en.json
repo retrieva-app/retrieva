@@ -387,6 +387,12 @@
       }
     }
   },
+  "trialBanner": {
+    "daysLeft": "{{count}} days left in your free trial. Choose a plan to keep your register live.",
+    "lastDay": "Your free trial ends today. Choose a plan to keep your register live.",
+    "ended": "Your free trial has ended. Choose a plan to continue.",
+    "cta": "Choose a plan"
+  },
   "landing": {
     "badge": "DORA Regulation (EU) 2022/2554",
     "heroTitle": "Your DORA third-party risk, run by AI agents, signed off by you.",
