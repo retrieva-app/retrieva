@@ -39,7 +39,8 @@ export function TrialBanner() {
   const { data: org } = useQuery({ queryKey: ['org'], queryFn: organizationsApi.getMe });
 
   if (!getFeatureFlags().billing) return null;
-  const state = resolveState(t, org?.planStatus, daysLeftUntil(org?.trialEndsAt));
+  const organization = org?.data?.organization;
+  const state = resolveState(t, organization?.planStatus, daysLeftUntil(organization?.trialEndsAt));
   if (!state) return null;
 
   return (
