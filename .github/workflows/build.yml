@@ -1,10 +1,9 @@
 # =============================================================================
-# Build & Push — minicloud org standard (retrieva FRONTEND, single image)
-# After the monorepo split (RFC #474) this repo is frontend-only; the backend
-# builds from andrelair-platform/retrieva-backend. Pushes to Harbor (dev) + ghcr
-# (durable prod); signs + SBOMs on main. Deployment is GitOps (ArgoCD) + Kargo.
-# Org secrets (visibility: all): TS_OAUTH_*, MINICLOUD_CA_CERT, HARBOR_USER/
-# PASSWORD, GITOPS_TOKEN, GPG_PRIVATE_KEY.
+# Build & Push — retrieva FRONTEND (single image)
+# This repo is frontend-only; the backend builds from retrieva-app/retrieva-backend.
+# Pushes to ghcr.io/retrieva-app on main; keyless cosign + SBOM. No Harbor/Tailscale/
+# Kargo (the minicloud cluster was retired) — the image is consumed by the Docker-Compose
+# deploy. Only the default GITHUB_TOKEN is needed (the package links to this repo).
 # =============================================================================
 name: Build
 
@@ -16,7 +15,7 @@ on:
   workflow_dispatch:
 
 env:
-  GHCR_ORG: ghcr.io/andrelair-platform
+  GHCR_ORG: ghcr.io/retrieva-app
   IMAGE: retrieva-frontend
   # The frontend reads the API/WS URL at RUNTIME (window.__ENV__, injected by the layout),
   # so ONE image serves dev + prod and Kargo can promote the same artifact. Only the

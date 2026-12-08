@@ -2,7 +2,7 @@
 # Continuous Integration Pipeline — retrieva FRONTEND (Next.js)
 # =============================================================================
 # Post-split (RFC #474): this repo is frontend-only; backend CI lives in
-# andrelair-platform/retrieva-backend. Runs on PRs to main (+ dev pushes).
+# retrieva-app/retrieva-backend. Runs on PRs to main (+ dev pushes).
 name: CI
 
 on:
@@ -63,7 +63,9 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           directory: ./frontend/coverage
           flags: frontend
-          fail_ci_if_error: true
+          # Coverage upload is a nice-to-have, not a gate — the new org has no CODECOV_TOKEN,
+          # so a failed/ skipped upload must not fail CI.
+          fail_ci_if_error: false
 
   frontend-e2e:
     name: Frontend E2E Tests
