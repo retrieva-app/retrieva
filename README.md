@@ -6,11 +6,11 @@ Retrieva automates third-party ICT risk assessments under **DORA (Regulation EU 
 vendor documentation, get a structured compliance gap report in minutes, and ask follow-up questions to
 an AI copilot grounded on your documents and the built-in DORA knowledge base.
 
-**Docs:** [andrelair-platform.github.io/retrieva](https://andrelair-platform.github.io/retrieva/) · **Live:** [retrieva.kanmegne.com](https://retrieva.kanmegne.com)
+**Docs:** [retrieva-app.github.io/retrieva](https://retrieva-app.github.io/retrieva/) · **Live:** [retrieva.kanmegne.com](https://retrieva.kanmegne.com)
 
 > **Repo layout (post-split, RFC #474).** This repository is the **frontend** (Next.js) + the docs +
 > the local-run `docker-compose.yml`. The **backend** (Express 5 + Drizzle/PostgreSQL + LangChain RAG API)
-> lives in **[andrelair-platform/retrieva-backend](https://github.com/andrelair-platform/retrieva-backend)**.
+> lives in **[retrieva-app/retrieva-backend](https://github.com/retrieva-app/retrieva-backend)**.
 > The one-command local run below builds both.
 
 ---
@@ -29,8 +29,8 @@ Everything (database, vector store, queue, AI models, backend, frontend) runs in
 
 ```bash
 mkdir retrieva-eval && cd retrieva-eval
-git clone https://github.com/andrelair-platform/retrieva.git
-git clone https://github.com/andrelair-platform/retrieva-backend.git
+git clone https://github.com/retrieva-app/retrieva.git
+git clone https://github.com/retrieva-app/retrieva-backend.git
 ```
 
 You should have:
@@ -111,7 +111,7 @@ docker compose down -v && docker compose up   # full clean reset (wipes volumes)
 
 ![Retrieva — C4 container view](docs/static/img/architecture/retrieva-container.png)
 
-> **C4 container view**, generated from code ([`docs/diagrams/retrieva_container.py`](docs/diagrams/retrieva_container.py) — mingrammer `diagrams` + Graphviz). Full write-up: **[Solution Architecture → C4 Container](https://andrelair-platform.github.io/retrieva/architecture/solution-architecture)**.
+> **C4 container view**, generated from code ([`docs/diagrams/retrieva_container.py`](docs/diagrams/retrieva_container.py) — mingrammer `diagrams` + Graphviz). Full write-up: **[Solution Architecture → C4 Container](https://retrieva-app.github.io/retrieva/architecture/solution-architecture)**.
 
 <details>
 <summary>Text view</summary>
@@ -192,7 +192,7 @@ npm run lint
 npm test
 ```
 
-Backend development lives in **[retrieva-backend](https://github.com/andrelair-platform/retrieva-backend)**
+Backend development lives in **[retrieva-backend](https://github.com/retrieva-app/retrieva-backend)**
 (its own README, tests and scripts).
 
 ---
@@ -200,7 +200,7 @@ Backend development lives in **[retrieva-backend](https://github.com/andrelair-p
 ## Documentation
 
 Full documentation (architecture, security, strategy, and the API reference)
-is published at **[andrelair-platform.github.io/retrieva](https://andrelair-platform.github.io/retrieva/)**.
+is published at **[retrieva-app.github.io/retrieva](https://retrieva-app.github.io/retrieva/)**.
 
 ## License
 
