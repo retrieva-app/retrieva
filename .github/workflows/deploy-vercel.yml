@@ -1,0 +1,89 @@
+# =============================================================================
+# Deploy — Retrieva FRONTEND → Vercel
+# The Next.js frontend (./frontend) is hosted on Vercel (CDN/edge, 0 box RAM — see
+# deploy/PLAN.md "Hosting placement"). This is the CD pipeline:
+#   push main → PRODUCTION deploy (https://retrieva.kanmegne.com)
+#   pull_request → PREVIEW deploy (per-PR URL)
+# The API base + feature flags are read at RUNTIME from the server env (layout.tsx →
+# window.__ENV__), so they are set in the Vercel project's env (API_URL, CHAT_ENABLED,
+# BILLING_ENABLED) — NOT baked here. The backend lives on the box at
+# https://api.retrieva.kanmegne.com (Cloudflare Tunnel).
+#
+# ─── Required repo secrets ───────────────────────────────────────────────────
+#   VERCEL_TOKEN       Vercel access token (account/team scoped)
+#   VERCEL_ORG_ID      Vercel org/team id   (from `.vercel/project.json` after `vercel link`)
+#   VERCEL_PROJECT_ID  Vercel project id
+# The Vercel PROJECT must be created once with Root Directory = `frontend`
+# (`vercel link` / dashboard) and the env vars above set per Production/Preview.
+# =============================================================================
+name: Deploy Vercel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/deploy-vercel.yml'
+  pull_request:
+    paths:
+      - 'frontend/**'
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+jobs:
+  deploy:
+    name: Build & deploy to Vercel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Vercel CLI
+        run: npm i -g vercel@latest
+
+      - name: Resolve environment
+        id: env
+        run: |
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            echo "target=production" >> "$GITHUB_OUTPUT"
+            echo "prod_flag=--prod" >> "$GITHUB_OUTPUT"
+          else
+            echo "target=preview" >> "$GITHUB_OUTPUT"
+            echo "prod_flag=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pull Vercel environment
+        run: vercel pull --yes --environment=${{ steps.env.outputs.target }} --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build
+        run: vercel build ${{ steps.env.outputs.prod_flag }} --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy (prebuilt)
+        id: deploy
+        run: |
+          URL=$(vercel deploy --prebuilt ${{ steps.env.outputs.prod_flag }} --token=${{ secrets.VERCEL_TOKEN }})
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "🚀 Deployed (${{ steps.env.outputs.target }}): $URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment preview URL on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const url = '${{ steps.deploy.outputs.url }}';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `▲ **Vercel preview:** ${url}`,
+            });

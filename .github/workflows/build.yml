@@ -1,17 +1,14 @@
 # =============================================================================
-# Build & Push — retrieva FRONTEND (single image)
-# This repo is frontend-only; the backend builds from retrieva-app/retrieva-backend.
-# Pushes to ghcr.io/retrieva-app on main; keyless cosign + SBOM. No Harbor/Tailscale/
-# Kargo (the minicloud cluster was retired) — the image is consumed by the Docker-Compose
-# deploy. Only the default GITHUB_TOKEN is needed (the package links to this repo).
+# Build & Push — retrieva FRONTEND (Docker image) — MANUAL / OPTIONAL
+# The frontend now deploys to VERCEL (see deploy-vercel.yml) — that is the live CD path.
+# This Docker-image build is kept ONLY as an optional self-host fallback (image →
+# ghcr.io/retrieva-app/retrieva-frontend), so it is gated to `workflow_dispatch` and no
+# longer runs on every push (that would be a redundant second pipeline alongside Vercel).
+# Keyless cosign + SBOM. Only the default GITHUB_TOKEN is needed (package links to repo).
 # =============================================================================
-name: Build
+name: Build (self-host image, manual)
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - '*.md'
   workflow_dispatch:
 
 env:
