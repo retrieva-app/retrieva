@@ -8,7 +8,7 @@
     "frontend"
   ],
   "scripts": {
-    "prepare": "husky",
+    "prepare": "husky || true",
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
     "frontend": "npm --prefix frontend",
