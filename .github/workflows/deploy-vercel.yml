@@ -41,11 +41,9 @@ jobs:
   deploy:
     name: Build & deploy to Vercel
     runs-on: ubuntu-latest
-    # The Next.js app is in ./frontend and the Vercel project's Root Directory is `.`,
-    # so the Vercel CLI steps must run from frontend/ (where package.json + next.config live).
-    defaults:
-      run:
-        working-directory: frontend
+    # Run from the REPO ROOT (npm-workspace monorepo). The Vercel project's Root Directory
+    # is set to `frontend`, which vercel build/deploy resolve relative to the cwd — so the
+    # cwd MUST be the repo root (cwd=frontend would double-nest to frontend/frontend).
     steps:
       - uses: actions/checkout@v5
 
