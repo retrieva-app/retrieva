@@ -1,0 +1,53 @@
+# Dependabot — version updates (security updates are enabled in repo Settings → Security).
+# Weekly + grouped minor/patch into one PR per ecosystem (fewer, batched PRs — matches the
+# anti-burst discipline). Major bumps come as separate PRs. No auto-merge: review + merge deliberately.
+# Conventional commit prefixes so PR titles pass commitlint.
+version: 2
+updates:
+  # npm — workspace ROOT (package.json + package-lock.json; frontend/ is a workspace member,
+  # so the single root lockfile covers it).
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # GitHub Actions used by the workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    labels: ["dependencies", "github-actions"]
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  # Docker — the frontend image is an OPTIONAL self-host fallback (the live frontend is on Vercel),
+  # kept patched anyway.
+  - package-ecosystem: "docker"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    labels: ["dependencies", "docker"]
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      docker:
+        patterns: ["*"]
