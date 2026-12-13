@@ -19,6 +19,7 @@ import {
   PackageSearch,
   Gauge,
   Users,
+  HelpCircle,
 } from 'lucide-react';
 
 import { getFeatureFlags, type FeatureFlags } from '@/lib/runtime-env';
@@ -29,6 +30,8 @@ export interface NavItem {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   workspaceRoles?: Array<'owner' | 'member' | 'viewer'>;
+  /** External link (e.g. the docs playbook) — opens in a new tab instead of client-routing. */
+  external?: boolean;
   /** Scope-down (AUD-P1): hide this item unless the named feature flag is ON (default OFF). The
    *  out-of-scope surfaces mirror the backend env gates — see runtime-env.ts getFeatureFlags(). */
   feature?: keyof FeatureFlags;
@@ -126,6 +129,13 @@ export const bottomNavItems: NavItem[] = [
   // clicks deep under the Settings gear.
   { title: 'nav.items.team', href: '/settings/team', icon: Users },
   { title: 'nav.items.settings', href: '/settings', icon: Settings },
+  // The end-user & organisation playbook (docs site, separate from the app). Opens in a new tab.
+  {
+    title: 'nav.items.help',
+    href: 'https://retrieva-app.github.io/documentation/guide/',
+    icon: HelpCircle,
+    external: true,
+  },
 ];
 
 /** Scope-down (AUD-P1): drop nav items whose feature flag is OFF (default). Items with no `feature` tag

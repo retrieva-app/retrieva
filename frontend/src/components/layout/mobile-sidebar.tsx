@@ -75,7 +75,10 @@ export function MobileSidebar() {
                   variant={isActive ? 'secondary' : 'ghost'}
                   className="w-full justify-start"
                 >
-                  <Link href={item.href}>
+                  <Link
+                    href={item.href}
+                    {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
                     <item.icon className="mr-2 h-4 w-4" />
                     <span>{t(item.title)}</span>
                   </Link>
@@ -99,7 +102,10 @@ export function MobileSidebar() {
                   variant={isActive ? 'secondary' : 'ghost'}
                   className="w-full justify-start"
                 >
-                  <Link href={item.href}>
+                  <Link
+                    href={item.href}
+                    {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
                     <item.icon className="mr-2 h-4 w-4" />
                     <span>{t(item.title)}</span>
                   </Link>

@@ -197,6 +197,7 @@ function NavLink({
     <Link
       href={item.href}
       title={collapsed ? t(item.title) : undefined}
+      {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className={cn(
         'relative flex items-center rounded-sm text-sm transition-colors duration-150',
         collapsed ? 'justify-center p-2.5' : 'gap-3 px-3 py-2',

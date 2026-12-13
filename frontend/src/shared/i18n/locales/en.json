@@ -178,7 +178,8 @@
       "contractAmendments": "Contract Amendments",
       "onboardTool": "Onboard a Tool",
       "auditReadiness": "Audit Readiness",
-      "team": "Team"
+      "team": "Team",
+      "help": "Help & Playbook"
     },
     "titles": {
       "riskRegister": "Risk Register",
