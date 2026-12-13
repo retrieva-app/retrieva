@@ -132,7 +132,8 @@ export const bottomNavItems: NavItem[] = [
   // The end-user & organisation playbook (docs site, separate from the app). Opens in a new tab.
   {
     title: 'nav.items.help',
-    href: 'https://retrieva-app.github.io/documentation/guide/',
+    // no trailing slash — the docs site uses trailingSlash:false, so /guide/ 404s
+    href: 'https://retrieva-app.github.io/documentation/guide',
     icon: HelpCircle,
     external: true,
   },
