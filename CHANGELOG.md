@@ -4,6 +4,20 @@ All notable changes to retrieva (frontend) are documented here.
 
 This file is maintained by [release-please](https://github.com/googleapis/release-please).
 
+## [1.3.0](https://github.com/retrieva-app/retrieva/compare/retrieva-v1.2.0...retrieva-v1.3.0) (2026-12-13)
+
+
+### Features
+
+* **demo:** playwright video harness for the end-to-end demo ([e9abc11](https://github.com/retrieva-app/retrieva/commit/e9abc110251b18afd66185ddff6207a245b3dd39))
+* **demo:** synced spoken voiceover + fix the assessment-workspace scene ([fddcd53](https://github.com/retrieva-app/retrieva/commit/fddcd537da52e2a882f14ca19feaec0c5155c1f0))
+* **nav:** add a help & playbook link to the app nav ([7f02fd8](https://github.com/retrieva-app/retrieva/commit/7f02fd8503fad52e72ac2c98788900fa01268e43))
+
+
+### Bug Fixes
+
+* **nav:** drop the trailing slash on the help link ([0ee2bfe](https://github.com/retrieva-app/retrieva/commit/0ee2bfec62d82661f903e9a87e75bbe4b1972588))
+
 ## [1.2.0](https://github.com/retrieva-app/retrieva/compare/retrieva-v1.1.0...retrieva-v1.2.0) (2026-12-08)
 
 
