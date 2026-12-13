@@ -16,7 +16,7 @@
     "render:all": "npm run render:explainer && npm run render:explainer:720p && npm run render:social && npm run render:spotlight:gap && npm run render:spotlight:questionnaires && npm run render:spotlight:copilot && npm run render:spotlight:alerts && npm run render:spotlight:register && npm run render:spotlight:security"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.290",
+    "@remotion/cli": "4.0.549",
     "@remotion/renderer": "4.0.290",
     "remotion": "4.0.290"
   },
