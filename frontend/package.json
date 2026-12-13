@@ -10,6 +10,7 @@
     "build": "next build",
     "start": "next start",
     "demo:video": "playwright test --config=playwright.demo.config.ts",
+    "demo:voiceover": "python3 e2e/demo/build-voiceover.py",
     "lint": "eslint",
     "test": "vitest",
     "test:run": "vitest run",

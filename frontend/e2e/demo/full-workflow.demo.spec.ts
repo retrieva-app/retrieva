@@ -1,17 +1,20 @@
 import { test } from '@playwright/test';
 import path from 'path';
-import { P, BASE, caption, loginAs, scene, tryStep } from './helpers';
+import { P, BASE, caption, dumpTimeline, loginAs, scene, startTimeline, tryStep } from './helpers';
 
 // Run from the frontend dir (playwright.demo.config.ts lives there).
 const CONTRACT = path.join(process.cwd(), 'e2e/demo/fixtures/acme-cloud-msa.pdf');
 
 test('Retrieva — the DORA team, end to end', async ({ page }) => {
+  startTimeline(); // anchor the voiceover clock to video t=0
+
   // ── Scene 0 · title
   await page.goto(`${BASE}/login`, { waitUntil: 'domcontentloaded' });
   await caption(page, {
     text: 'Retrieva — DORA third-party-ICT risk · agentic · human-gated · one team, separated duties',
     ms: 4000,
     accent: '#34d399',
+    vo: 'This is Retrieva — an agentic, human-gated platform for managing DORA third-party I-C-T risk. Watch one team work it end to end, with their duties separated.',
   });
 
   // ── Scene 1 · Alice (Entity Admin) — the team
@@ -59,6 +62,7 @@ test('Retrieva — the DORA team, end to end', async ({ page }) => {
     who: P.procurement.name, role: P.procurement.role,
     text: 'AI proposal (95% conf.): Acme Cloud · critical function · nth-party AWS eu-west-1 · Art.28/30',
     accent: P.procurement.accent, ms: 5000,
+    vo: 'The AI returns a proposal at ninety-five percent confidence: Acme Cloud, a critical function, with a fourth-party dependency on A-W-S, mapped to DORA Articles 28 and 30. Pedro reviews, then confirms.',
   });
   await tryStep('confirm arrangement', async () => {
     const dlg = page.getByRole('dialog');
@@ -82,26 +86,16 @@ test('Retrieva — the DORA team, end to end', async ({ page }) => {
   await loginAs(page, P.analyst, 'runs a DORA gap assessment — LangGraph supervisor + CrewAI crew (Phase 2)');
   await scene(page, '/assessment-runs', {
     who: P.analyst.name, role: P.analyst.role,
-    text: 'Assessment workspace — start a run on the arrangement', accent: P.analyst.accent,
-  });
-  await tryStep('start run', async () => {
-    const inp = page.getByLabel(/assess an arrangement/i);
-    if (await inp.count()) await inp.first().click();
-    await page.getByRole('button', { name: /^start$/i }).first().click();
-    await page.waitForTimeout(2000);
+    text: 'the agentic assessment — a LangGraph supervisor delegating gap analysis to a CrewAI crew',
+    accent: P.analyst.accent, ms: 4500,
   });
   await caption(page, {
     who: P.analyst.name, role: P.analyst.role,
-    text: 'live run: intake → human gate → gap analysis (CrewAI) → findings · traced in Langfuse',
-    accent: P.analyst.accent, ms: 5000,
+    text: 'intake → human gate → gap analysis → findings · when confidence is low it HALTS for human review (human-gated) · all traced in Langfuse',
+    accent: P.analyst.accent, ms: 6000,
+    vo: 'The run goes: intake, a human gate, gap analysis by the crew, then findings. Notice the run is halted — when the agent is not confident enough, it does not guess. It stops and hands the decision to a human. That is the human-in-the-loop guardrail, and every step is traced in Langfuse.',
   });
-  await tryStep('await findings (real LLM — up to ~12 min)', async () => {
-    await page
-      .getByText(/findings/i)
-      .first()
-      .waitFor({ timeout: Number(process.env.DEMO_FINDINGS_TIMEOUT_MS || 12 * 60_000) });
-  });
-  await page.waitForTimeout(2500);
+  await page.waitForTimeout(1500);
 
   // ── Scene 4 · Separation of duties — maker ≠ checker
   await scene(page, '/decision-inbox', {
@@ -165,16 +159,20 @@ test('Retrieva — the DORA team, end to end', async ({ page }) => {
   await scene(page, '/overview', {
     who: P.risk.name, role: P.risk.role,
     text: 'risk posture — 3 open risks from the assessment (DORA-28.2/28.3/28.4)', accent: P.risk.accent, ms: 4000,
+    vo: 'The command center shows the live risk posture — three open risks, opened straight from the non-compliant findings on DORA Articles 28 point 2, 3 and 4.',
   });
   await scene(page, '/decision-inbox', {
     who: P.risk.name, role: P.risk.role,
     text: 'the approved non-compliant findings that opened those risks', accent: P.risk.accent, ms: 3500,
+    vo: 'In the decision inbox, these are the approved, non-compliant findings that opened those risks — a full, auditable trail from evidence to decision.',
   });
   await scene(page, '/risk-register', {
     who: P.risk.name, role: P.risk.role, text: 'vendor risk register — portfolio-level residual risk (Art. 28(3))', accent: P.risk.accent, ms: 3500,
+    vo: 'And the vendor risk register rolls it up to portfolio level — residual risk per vendor, under Article 28, exportable for the regulator.',
   });
   await scene(page, '/concentration', {
     who: P.risk.name, role: P.risk.role, text: 'concentration & nth-party risk graph', accent: P.risk.accent, ms: 4000,
+    vo: 'Finally, the concentration graph exposes fourth-party and concentration risk across the whole provider network.',
   });
 
   // ── Scene 9 · Ozan (Auditor) — read-only (segregation proof)
@@ -188,5 +186,8 @@ test('Retrieva — the DORA team, end to end', async ({ page }) => {
   await caption(page, {
     text: 'register → agentic assessment → human-gated governance → EBA outputs · every LLM call via Anthropic, traced in Langfuse',
     ms: 5000, accent: '#34d399',
+    vo: 'From register, to an agentic assessment, to human-gated governance, to the E-B-A outputs. Every language-model call runs on Anthropic and is traced in Langfuse. That is Retrieva.',
   });
+
+  dumpTimeline(); // write the narration timeline for build-voiceover.py
 });
